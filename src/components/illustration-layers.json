@@ -1,0 +1,526 @@
+{
+  "hero-snow.webp": {
+    "src": "/works/editions-26/motion-warm-snow.webp",
+    "width": 2410,
+    "height": 731,
+    "layers": [
+      {
+        "x": 233,
+        "y": 383,
+        "r": -13,
+        "left": 2038,
+        "width": 368,
+        "height": 358,
+        "focus": "/works/editions-26/focus-warm-snow-0.webp",
+        "name": [
+          "海盐羊",
+          "Sea Salt Sheep"
+        ]
+      },
+      {
+        "x": 886,
+        "y": 150,
+        "r": 14,
+        "left": 1815,
+        "width": 219,
+        "height": 219,
+        "focus": "/works/editions-26/focus-warm-snow-1.webp",
+        "name": [
+          "金星闪闪",
+          "Twinkle"
+        ]
+      },
+      {
+        "x": 984,
+        "y": 466,
+        "r": 13,
+        "left": 1449,
+        "width": 362,
+        "height": 357,
+        "focus": "/works/editions-26/focus-warm-snow-2.webp",
+        "name": [
+          "青团羊",
+          "Qingtuan Sheep"
+        ]
+      },
+      {
+        "x": 247,
+        "y": 742,
+        "r": -10,
+        "left": 1054,
+        "width": 391,
+        "height": 386,
+        "focus": "/works/editions-26/focus-warm-snow-3.webp",
+        "name": [
+          "奶盖羊",
+          "Milk Foam Sheep"
+        ]
+      },
+      {
+        "x": 891,
+        "y": 763,
+        "r": 12,
+        "left": 657,
+        "width": 393,
+        "height": 382,
+        "focus": "/works/editions-26/focus-warm-snow-4.webp",
+        "name": [
+          "番茄羊",
+          "Tomato Sheep"
+        ]
+      },
+      {
+        "x": 582,
+        "y": 475,
+        "r": -4,
+        "left": 0,
+        "width": 653,
+        "height": 731,
+        "name": [
+          "彩灯羊喜喜",
+          "Sunny"
+        ]
+      }
+    ],
+    "revision": "0c10f51018d9"
+  },
+  "hero-dragon.webp": {
+    "src": "/works/editions-26/motion-nine-dragons.webp",
+    "width": 2342,
+    "height": 763,
+    "layers": [
+      {
+        "x": 906,
+        "y": 284,
+        "r": 11,
+        "left": 2031,
+        "width": 307,
+        "height": 411,
+        "focus": "/works/editions-26/focus-nine-dragons-0.webp",
+        "name": [
+          "蒲牢",
+          "Pulao"
+        ]
+      },
+      {
+        "x": 282,
+        "y": 292,
+        "r": -10,
+        "left": 1600,
+        "width": 427,
+        "height": 404,
+        "focus": "/works/editions-26/focus-nine-dragons-1.webp",
+        "name": [
+          "狻猊",
+          "Suanni"
+        ]
+      },
+      {
+        "x": 930,
+        "y": 706,
+        "r": 6,
+        "left": 1144,
+        "width": 452,
+        "height": 453,
+        "focus": "/works/editions-26/focus-nine-dragons-2.webp",
+        "name": [
+          "螭吻",
+          "Chiwen"
+        ]
+      },
+      {
+        "x": 245,
+        "y": 731,
+        "r": -8,
+        "left": 754,
+        "width": 386,
+        "height": 390,
+        "focus": "/works/editions-26/focus-nine-dragons-3.webp",
+        "name": [
+          "赑屃",
+          "Bixi"
+        ]
+      },
+      {
+        "x": 590,
+        "y": 493,
+        "r": -8,
+        "left": 0,
+        "width": 750,
+        "height": 763,
+        "name": [
+          "囚牛",
+          "Qiuniu"
+        ]
+      }
+    ],
+    "revision": "982dd381e420"
+  },
+  "hero-duck.webp": {
+    "src": "/works/editions-26/motion-winter-duck.webp",
+    "width": 1320,
+    "height": 704,
+    "layers": [
+      {
+        "x": 248,
+        "y": 414,
+        "r": -12,
+        "left": 1041,
+        "width": 275,
+        "height": 398,
+        "focus": "/works/editions-26/focus-winter-duck-0.webp",
+        "name": [
+          "裹成团",
+          "All Bundled Up"
+        ]
+      },
+      {
+        "x": 944,
+        "y": 441,
+        "r": 9,
+        "left": 687,
+        "width": 350,
+        "height": 411,
+        "focus": "/works/editions-26/focus-winter-duck-1.webp",
+        "name": [
+          "风好大",
+          "So Windy!"
+        ]
+      },
+      {
+        "x": 593,
+        "y": 583,
+        "r": -4,
+        "left": 0,
+        "width": 683,
+        "height": 704,
+        "name": [
+          "初雪来了",
+          "First Snow"
+        ]
+      }
+    ],
+    "revision": "26b5db2cf58b"
+  },
+  "museum-cover.jpg": {
+    "src": "/works/editions-26/motion-museum-showstoppers.webp",
+    "width": 2763,
+    "height": 625,
+    "layers": [
+      {
+        "x": 232,
+        "y": 205,
+        "r": -13,
+        "left": 2439,
+        "width": 320,
+        "height": 309,
+        "focus": "/works/editions-26/focus-museum-showstoppers-0.webp",
+        "name": [
+          "铜奔马",
+          "Galloping Bronze Horse"
+        ]
+      },
+      {
+        "x": 942,
+        "y": 196,
+        "r": 3,
+        "left": 2080,
+        "width": 355,
+        "height": 269,
+        "focus": "/works/editions-26/focus-museum-showstoppers-1.webp",
+        "name": [
+          "青铜纵目面具",
+          "Bronze Mask with Protruding Eyes"
+        ]
+      },
+      {
+        "x": 235,
+        "y": 508,
+        "r": -8,
+        "left": 1746,
+        "width": 330,
+        "height": 375,
+        "focus": "/works/editions-26/focus-museum-showstoppers-2.webp",
+        "name": [
+          "陶鹰鼎",
+          "Pottery Eagle Ding"
+        ]
+      },
+      {
+        "x": 960,
+        "y": 516,
+        "r": 7,
+        "left": 1438,
+        "width": 304,
+        "height": 361,
+        "focus": "/works/editions-26/focus-museum-showstoppers-3.webp",
+        "name": [
+          "妇好鸮尊",
+          "Fu Hao’s Owl Zun"
+        ]
+      },
+      {
+        "x": 304,
+        "y": 775,
+        "r": -5,
+        "left": 1037,
+        "width": 397,
+        "height": 332,
+        "focus": "/works/editions-26/focus-museum-showstoppers-4.webp",
+        "name": [
+          "西汉金兽",
+          "Western Han Gold Beast"
+        ]
+      },
+      {
+        "x": 900,
+        "y": 799,
+        "r": 6,
+        "left": 594,
+        "width": 439,
+        "height": 280,
+        "focus": "/works/editions-26/focus-museum-showstoppers-5.webp",
+        "name": [
+          "黄地黑彩虎枕",
+          "Black-on-Yellow Tiger Pillow"
+        ]
+      },
+      {
+        "x": 587,
+        "y": 421,
+        "r": 5,
+        "left": 0,
+        "width": 590,
+        "height": 625,
+        "name": [
+          "击鼓说唱俑",
+          "Drumming Storyteller"
+        ]
+      }
+    ],
+    "revision": "67f9db5bb4c0"
+  },
+  "tangtouya-cover.jpg": {
+    "src": "/works/editions-26/motion-tangtouya-ip.webp",
+    "width": 1322,
+    "height": 752,
+    "layers": [
+      {
+        "x": 236,
+        "y": 263,
+        "r": -13,
+        "left": 965,
+        "width": 353,
+        "height": 366,
+        "focus": "/works/editions-26/focus-tangtouya-ip-0.webp",
+        "name": [
+          "乐在鼓里",
+          "Drumming for Joy"
+        ]
+      },
+      {
+        "x": 994,
+        "y": 249,
+        "r": 7,
+        "left": 692,
+        "width": 269,
+        "height": 343,
+        "focus": "/works/editions-26/focus-tangtouya-ip-1.webp",
+        "name": [
+          "一起摇摆",
+          "Sway Together"
+        ]
+      },
+      {
+        "x": 577,
+        "y": 551,
+        "r": 7,
+        "left": 0,
+        "width": 688,
+        "height": 752,
+        "name": [
+          "弹个开心",
+          "Happy Strumming"
+        ]
+      }
+    ],
+    "revision": "d2be14543d91"
+  },
+  "spring-box-cover.webp": {
+    "src": "/works/editions-26/motion-spring-box.webp",
+    "width": 1816,
+    "height": 598,
+    "layers": [
+      {
+        "x": 596,
+        "y": 146,
+        "r": -3,
+        "left": 1610,
+        "width": 202,
+        "height": 146,
+        "focus": "/works/editions-26/focus-spring-box-0.webp",
+        "name": [
+          "报春燕",
+          "Spring Swallow"
+        ]
+      },
+      {
+        "x": 279,
+        "y": 252,
+        "r": -8,
+        "left": 1219,
+        "width": 387,
+        "height": 327,
+        "focus": "/works/editions-26/focus-spring-box-1.webp",
+        "name": [
+          "迎春羊",
+          "Spring Ram"
+        ]
+      },
+      {
+        "x": 911,
+        "y": 404,
+        "r": 5,
+        "left": 763,
+        "width": 452,
+        "height": 293,
+        "focus": "/works/editions-26/focus-spring-box-2.webp",
+        "name": [
+          "有余羊",
+          "Abundance Ram"
+        ]
+      },
+      {
+        "x": 605,
+        "y": 638,
+        "r": -3,
+        "left": 0,
+        "width": 759,
+        "height": 598,
+        "name": [
+          "如意羊",
+          "Wishing Ram"
+        ]
+      }
+    ],
+    "revision": "e6d72ee136ed"
+  },
+  "hero-sheep.webp": {
+    "src": "/works/editions-26/motion-sheep-club.webp",
+    "width": 1778,
+    "height": 607,
+    "layers": [
+      {
+        "x": 377,
+        "y": 272,
+        "r": -6,
+        "left": 1435,
+        "width": 339,
+        "height": 386,
+        "focus": "/works/editions-26/focus-sheep-club-0.webp",
+        "name": [
+          "灵感羊",
+          "Linggan"
+        ]
+      },
+      {
+        "x": 900,
+        "y": 268,
+        "r": 7,
+        "left": 1029,
+        "width": 402,
+        "height": 362,
+        "focus": "/works/editions-26/focus-sheep-club-1.webp",
+        "name": [
+          "跳跳羊",
+          "Tiaotiao"
+        ]
+      },
+      {
+        "x": 941,
+        "y": 716,
+        "r": 5,
+        "left": 652,
+        "width": 373,
+        "height": 331,
+        "focus": "/works/editions-26/focus-sheep-club-2.webp",
+        "name": [
+          "困困羊",
+          "Kunkun"
+        ]
+      },
+      {
+        "x": 480,
+        "y": 628,
+        "r": -3,
+        "left": 0,
+        "width": 648,
+        "height": 607,
+        "name": [
+          "翘翘羊",
+          "Qiaoqiao"
+        ]
+      }
+    ],
+    "revision": "bb57528efe4a"
+  },
+  "nanjing-ducks-cover.webp": {
+    "src": "/works/editions-26/motion-nanjing-ducks.webp",
+    "width": 1487,
+    "height": 653,
+    "layers": [
+      {
+        "x": 215,
+        "y": 334,
+        "r": -4,
+        "left": 1185,
+        "width": 298,
+        "height": 368,
+        "focus": "/works/editions-26/focus-nanjing-ducks-0.webp",
+        "name": [
+          "兴滴一头核子",
+          "Feeling Smug"
+        ]
+      },
+      {
+        "x": 972,
+        "y": 313,
+        "r": 3,
+        "left": 869,
+        "width": 312,
+        "height": 348,
+        "focus": "/works/editions-26/focus-nanjing-ducks-1.webp",
+        "name": [
+          "算活拉倒",
+          "Oh, Forget It"
+        ]
+      },
+      {
+        "x": 609,
+        "y": 183,
+        "r": 0,
+        "left": 682,
+        "width": 183,
+        "height": 243,
+        "focus": "/works/editions-26/focus-nanjing-ducks-2.webp",
+        "name": [
+          "隆里隆东",
+          "Where Are My Glasses?"
+        ]
+      },
+      {
+        "x": 607,
+        "y": 616,
+        "r": 0,
+        "left": 0,
+        "width": 678,
+        "height": 653,
+        "name": [
+          "南京出门搭子",
+          "Nanjing Travel Buddies"
+        ]
+      }
+    ],
+    "revision": "d74b64ed0d56"
+  }
+}

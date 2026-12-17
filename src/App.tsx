@@ -1,12 +1,12 @@
 import React, { useState, useEffect, useRef } from 'react';
 import {
-  ArrowRight, Menu, X, Languages, ChevronLeft, ArrowUpRight, Share2
+  Menu, X, Languages, ChevronLeft, ArrowUpRight, Share2
 } from 'lucide-react';
 import { flushSync } from 'react-dom';
 import ThemeToggle from './components/ThemeToggle';
-import ProjectCard from './components/ProjectCard';
-import { useReveal } from './hooks/useReveal';
-import mediaRevisions from './generated/media-revisions.json';
+import PortfolioGrid from './components/PortfolioGrid';
+import ProjectGallery from './components/ProjectGallery';
+import { getAssetUrl } from './assetUrl';
 import ReactMarkdown from 'react-markdown';
 import { useTheme } from './hooks/useTheme';
 import HeroCarousel, { type HeroSlide } from './components/HeroCarousel';
@@ -40,11 +40,14 @@ interface WorkItem {
   description?: string;
   fullDesc?: string;
   client?: string;
+  collaboration?: boolean;
+  independent?: boolean;
   year?: string;
   detail_content?: {
+    show_cover?: boolean;
     full_desc?: string;
     full_desc_en?: string;
-    images?: { url: string; alt?: string; alt_en?: string; height?: number }[];
+    images?: { url: string; alt?: string; alt_en?: string; caption?: string; caption_en?: string; width?: number; height?: number }[];
   };
 }
 
@@ -93,25 +96,6 @@ interface LanguageContent {
 
 type LangMode = 'cn' | 'en';
 
-// 获取基础路径，自动适配 GitHub Pages 或本地环境
-const getAssetUrl = (path: string) => {
-  if (!path) return '';
-  if (path.startsWith('http')) return path;
-
-  // 移除 path 开头的 /
-  const cleanPath = path.startsWith('/') ? path.slice(1) : path;
-
-  // 获取 Vite 注入的 base url (在 vite.config.ts 中配置)
-  const baseUrl = import.meta.env.BASE_URL;
-
-  // 确保 baseUrl 以 / 结尾，cleanPath 不以 / 开头
-  const cleanBase = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
-
-  const revision = (mediaRevisions as Record<string, string>)[cleanPath.split(/[?#]/)[0]];
-  const version = revision ? `${cleanPath.includes('?') ? '&' : '?'}v=${revision}` : '';
-  return `${cleanBase}${cleanPath}${version}`;
-};
-
 const localizeWork = (work: WorkItem, language: LangMode): WorkItem => language === 'cn' ? work : ({
   ...work,
   title: work.title_en || work.title,
@@ -121,7 +105,9 @@ const localizeWork = (work: WorkItem, language: LangMode): WorkItem => language 
   detail_content: work.detail_content ? {
     ...work.detail_content,
     full_desc: work.detail_content.full_desc_en || work.detail_content.full_desc,
-    images: work.detail_content.images?.map(image => ({...image, alt: image.alt_en || image.alt}))
+    images: work.detail_content.images?.map(image => ({
+      ...image, alt: image.alt_en || image.alt, caption: image.caption_en || image.caption,
+    }))
   } : undefined
 });
 
@@ -172,20 +158,21 @@ const updateMetaTags = (title: string, description: string, image: string) => {
 const App: React.FC = () => {
   const [isScrolled, setIsScrolled] = useState<boolean>(false);
   const [isMenuOpen, setIsMenuOpen] = useState<boolean>(false);
-  const [currentPage, setCurrentPage] = useState<'home' | 'works' | 'detail'>('home');
+  const [currentPage, setCurrentPage] = useState<'home' | 'works' | 'detail'>(() => {
+    if (location.hash.startsWith('#work-')) return 'detail';
+    return location.hash === '#works' ? 'works' : 'home';
+  });
   const [selectedProjectId, setSelectedProjectId] = useState<string | number | null>(null);
   const [allWorks, setAllWorks] = useState<WorkItem[]>([]);
   const [language, setLanguage] = useState<LangMode>(() => document.documentElement.dataset.lang === 'en' ? 'en' : 'cn');
   const { theme, mode: themeMode, setThemeMode } = useTheme();
   const selectedSource = allWorks.find(work => work.id === selectedProjectId);
   const selectedProject = selectedSource ? localizeWork(selectedSource, language) : null;
-  const displayWorks = allWorks.map(work => localizeWork(work, language));
   const [copied, setCopied] = useState<boolean>(false);
   const [logoError, setLogoError] = useState<boolean>(false);
   const [showShareMenu, setShowShareMenu] = useState<boolean>(false);
   const [shareCopied, setShareCopied] = useState<boolean>(false);
 
-  useReveal(currentPage, allWorks.length);
   const pageTransition = useRef<{ skipTransition: () => void } | null>(null);
 
   const copyXhsInfo = () => {
@@ -432,11 +419,6 @@ const App: React.FC = () => {
   };
 
   const t = content[language];
-  const heroSubtitleParts = (t.hero.title[1] || '')
-    .split('·')
-    .map(s => s.trim())
-    .filter(Boolean);
-
   // 切换语言时同步更新 document 的 data-lang 属性（用于字体切换）
   useEffect(() => {
     document.documentElement.setAttribute('data-lang', language);
@@ -486,11 +468,10 @@ const App: React.FC = () => {
       if (hash === '#works') { navigateTo('works'); return; }
       if (hash && hash.startsWith('#work-')) {
         const workId = hash.replace('#work-', '');
-        const work = allWorks.find(w => w.id === workId);
+        const work = allWorks.find(w => String(w.id) === workId);
         if (work) {
           navigateTo('detail', work);
-
-        }
+        } else if (allWorks.length) navigateTo('works');
       }
     };
 
@@ -518,92 +499,21 @@ const App: React.FC = () => {
     </div>
   );
 
-  const homePageContent = (
-    <div className="animate-in fade-in duration-700 w-full">
-      {/* Hero Section */}
-      <header className="site-hero relative min-h-[90vh] lg:min-h-[760px] flex items-center pt-24 pb-16 overflow-hidden bg-surface w-full">
-        <div className="absolute inset-0 opacity-[0.015] pointer-events-none" style={{ backgroundImage: 'linear-gradient(rgb(var(--ink)) 1px, transparent 1px), linear-gradient(90deg, rgb(var(--ink)) 1px, transparent 1px)', backgroundSize: '30px 30px' }}></div>
-        <div className="container mx-auto px-6 relative z-10 grid lg:grid-cols-12 gap-10 lg:gap-6 items-center">
-          <div className="hero-copy lg:col-span-5 space-y-8 order-2 lg:order-1 lg:pr-6 relative z-30 flex flex-col items-start text-left">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-surface-alt border border-line rounded-full text-[9px] font-bold tracking-widest text-subtle uppercase">
-              <span className="w-1 h-1 rounded-full bg-[#E61919] animate-pulse"></span>
-              {t.hero.tag}
-            </div>
-            <div className="inline-block space-y-5 max-w-[34rem] xl:max-w-[38rem] relative z-30">
-              <h1 className="hero-title text-[clamp(2.25rem,12vw,3.5rem)] md:text-6xl font-black tracking-tight text-ink leading-[0.9] md:leading-[1.05] antialiased safari-font-fix">
-                {t.hero.title[0]}
-              </h1>
-              <div className="hero-glass w-full relative z-30">
-                {heroSubtitleParts.length === 3 ? (
-                  <div className="grid grid-cols-[1fr_auto_1fr_auto_1fr] items-center px-5 py-2 text-[11px] md:text-xs xl:text-sm font-semibold tracking-[0.22em]">
-                    <span className="justify-self-center whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-[#E61919] via-[#E61919] to-[#FF5555] drop-shadow-sm">
-                      {heroSubtitleParts[0]}
-                    </span>
-                    <span className="justify-self-center select-none text-transparent bg-clip-text bg-gradient-to-r from-[#E61919] via-[#E61919] to-[#FF5555] opacity-70">
-                      |
-                    </span>
-                    <span className="justify-self-center whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-[#E61919] via-[#E61919] to-[#FF5555] drop-shadow-sm">
-                      {heroSubtitleParts[1]}
-                    </span>
-                    <span className="justify-self-center select-none text-transparent bg-clip-text bg-gradient-to-r from-[#E61919] via-[#E61919] to-[#FF5555] opacity-70">
-                      |
-                    </span>
-                    <span className="justify-self-center whitespace-nowrap text-transparent bg-clip-text bg-gradient-to-r from-[#E61919] via-[#E61919] to-[#FF5555] drop-shadow-sm">
-                      {heroSubtitleParts[2]}
-                    </span>
-                  </div>
-                ) : (
-                  <div className="px-5 py-2 text-[11px] md:text-xs xl:text-sm font-semibold tracking-[0.22em] text-transparent bg-clip-text bg-gradient-to-r from-[#E61919] via-[#E61919] to-[#FF5555] drop-shadow-sm">
-                    {t.hero.title[1]}
-                  </div>
-                )}
-              </div>
-            </div>
-            <p className="text-sm md:text-base text-muted max-w-sm leading-relaxed font-medium border-l-2 border-[#E61919]/10 pl-6">
-              {t.hero.desc}
-            </p>
-            <div className="flex items-center justify-start gap-4 md:gap-10 pt-4 relative z-30 w-full">
-              <button onClick={() => navigateTo('works')} className="group px-6 md:px-8 py-3 md:py-4 bg-ink text-surface hover:text-white rounded-sm hover:bg-[#E61919] transition-all flex items-center gap-3 font-bold text-[10px] tracking-widest uppercase shadow-xl hover:shadow-[#E61919]/20">
-                {t.hero.cta} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </button>
-              <div className="scale-75 md:scale-90 origin-left">{rotatingStamp}</div>
-            </div>
-          </div>
-          <div className="lg:col-span-7 w-full order-1 lg:order-2 relative z-10 min-w-0">
-            <HeroCarousel slides={heroImages.map(slide => ({...slide, alt: language === 'en' ? slide.alt_en || slide.alt : slide.alt}))} language={language} onOpen={id => {
-              const project = allWorks.find(work => String(work.id) === id);
-              if (project) navigateTo('detail', project);
-            }} />
-          </div>
-        </div>
-      </header>
+  const projectCredit = selectedProject?.collaboration
+    ? (language === 'cn' ? '合作方' : 'In collaboration with')
+    : selectedProject?.independent ? (language === 'cn' ? '项目性质' : 'Project type') : t.works.client;
 
-      {/* Featured Works Section */}
-      <section className="py-16 md:py-24 bg-surface-alt border-y border-line w-full">
-        <div className="mx-auto max-w-[1280px] px-6">
-          <div className="flex flex-col md:flex-row justify-between items-start mb-10 md:mb-12 gap-8">
-            <div className="reveal-item space-y-4" data-reveal>
-              <div className="w-12 h-1 bg-[#E61919]"></div>
-              <p className="text-[11px] font-bold tracking-[0.4em] uppercase text-subtle">{t.works.subtitle}</p>
-              <h2 className="text-5xl md:text-6xl font-black tracking-tighter text-ink">{t.works.title}</h2>
-            </div>
-          </div>
-          <div className="portfolio-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-9 md:gap-x-7 md:gap-y-12">
-            {displayWorks.map((work, index) => (
-              <ProjectCard key={work.id} work={work} index={index} label={t.works.viewProject} onOpen={() => navigateTo('detail', work)} />
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+  const openProject = (id: string | number) => {
+    const project = allWorks.find(work => String(work.id) === String(id));
+    if (project) navigateTo('detail', project);
+  };
 
   return (
-    <div className="min-h-screen w-full bg-surface text-ink font-sans selection:bg-[#E61919] selection:text-white antialiased overflow-x-hidden">
+    <div className="min-h-screen w-full bg-surface text-ink font-sans selection:bg-[#E61919] selection:text-white antialiased overflow-x-clip">
       {/* Navigation */}
-      <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled || currentPage !== 'home' ? 'bg-surface shadow-[0_2px_20px_rgba(0,0,0,0.1)] border-b border-line py-3' : 'bg-surface/95 backdrop-blur-sm shadow-sm border-b border-line/60 py-4'}`}>
-        <div className="container mx-auto px-4 sm:px-6 flex justify-between items-center gap-2">
-          <div className="flex items-center gap-2 md:gap-4 cursor-pointer group shrink-0" onClick={() => navigateTo('home')}>
+      <nav className={`fixed w-full z-50 transition-all duration-300 ${isScrolled || currentPage !== 'home' ? 'bg-surface/95 backdrop-blur-lg border-b border-line py-3' : 'bg-surface/95 backdrop-blur-sm py-4'}`}>
+        <div className="w-full max-w-[1280px] mx-auto px-5 md:px-6 flex justify-between items-center gap-2">
+          <button type="button" aria-label={t.nav.home + " · KOOG DESIGN"} className="flex items-center gap-2 md:gap-4 cursor-pointer group shrink-0" onClick={() => navigateTo('home')}>
             <div className="brand-icon h-8 w-8 md:h-11 md:w-11 shrink-0">
               {!logoError ? (
                 <img src={getAssetUrl(siteSettings?.logo || "new-logo.png")} alt="KOOG" className="h-full w-full object-cover" onError={() => setLogoError(true)} />
@@ -615,9 +525,9 @@ const App: React.FC = () => {
               <h2 className="text-xl md:text-2xl font-black tracking-tight leading-none text-ink uppercase">KOOG</h2>
               <span className="text-[10px] md:text-[11px] font-bold text-accent leading-none tracking-[0.2em] mt-0.5">DESIGN</span>
             </div>
-          </div>
+          </button>
 
-          <div className="hidden md:flex items-center gap-5 lg:gap-8 text-[11px] font-semibold tracking-[0.2em] uppercase">
+          <div className="hidden md:flex items-center gap-5 lg:gap-8 text-[13px] font-semibold tracking-[0.05em]">
             <ThemeToggle mode={themeMode} theme={theme} language={language} onChange={setThemeMode} />
             <button onClick={() => navigateTo('home')} className={`hover:text-accent transition-colors ${currentPage === 'home' ? 'text-accent' : ''}`}>{t.nav.home}</button>
             <button onClick={() => navigateTo('works')} className={`hover:text-accent transition-colors ${currentPage === 'works' || currentPage === 'detail' ? 'text-accent' : ''}`}>{t.nav.works}</button>
@@ -625,7 +535,7 @@ const App: React.FC = () => {
               <Languages className="w-3 h-3" />
               <span className="font-bold">{language === 'en' ? '中' : 'EN'}</span>
             </button>
-            <a href="#contact" className="px-6 py-2.5 bg-ink text-surface hover:text-white rounded-sm hover:bg-[#E61919] transition-all shadow-lg hover:shadow-xl">{t.nav.inquiry}</a>
+            <a href="#contact" className="px-6 py-2.5 bg-ink text-surface hover:text-white rounded-full hover:bg-[#E61919] transition-colors">{t.nav.inquiry}</a>
           </div>
 
           <div className="md:hidden flex items-center gap-1">
@@ -655,169 +565,176 @@ const App: React.FC = () => {
       </nav>
 
       <main className="page-content w-full">
-        {currentPage === 'home' && homePageContent}
-        {currentPage === 'works' && (
-          <div className="pt-32 pb-24 max-w-[1280px] mx-auto px-6 animate-in fade-in duration-500 w-full">
-            <div className="w-12 h-1 bg-[#E61919] mb-6"></div>
-            <h2 className="text-5xl font-black tracking-tighter mb-16 uppercase">{t.works.subtitle}</h2>
-            <div className="portfolio-grid grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-x-5 gap-y-9 md:gap-x-7 md:gap-y-12">
-              {displayWorks.map((work, index) => (
-              <ProjectCard key={work.id} work={work} index={index} label={t.works.viewProject} onOpen={() => navigateTo('detail', work)} />
-            ))}
+        {currentPage === 'home' && (
+          <header className="site-hero">
+            <HeroCarousel
+              slides={heroImages.map(slide => {
+                const work = allWorks.find(w => String(w.id) === slide.project_id);
+                return {
+                  ...slide,
+                  alt: language === 'en' ? slide.alt_en || slide.alt : slide.alt,
+                  category: language === 'en' ? work?.category_en : work?.category,
+                  description: language === 'en' ? work?.description_en : work?.description,
+                };
+              })}
+              language={language}
+              onOpen={openProject}
+              onBrowse={() => navigateTo('works')}
+              browseLabel={t.hero.cta}
+            />
+          </header>
+        )}
+        {currentPage !== 'detail' && (
+          <PortfolioGrid works={allWorks} language={language} featured={currentPage === 'home'}
+            onOpen={openProject} onAll={() => navigateTo('works')} />
+        )}
+        {currentPage === 'home' && (
+          <section className="studio-profile">
+            <div>
+              <p>{t.hero.tag}</p>
+              <h2>{t.hero.title[0]}</h2>
+              <strong>{t.hero.title[1]}</strong>
+              <p>{t.hero.desc}</p>
             </div>
-          </div>
+            {rotatingStamp}
+          </section>
         )}
 
         {currentPage === 'detail' && selectedProject && (
-          <div key={selectedProject.id} className="project-detail pt-40 pb-32 container mx-auto px-6 w-full">
-            <button onClick={() => navigateTo('works')} className="flex items-center gap-2 text-subtle hover:text-ink mb-12 uppercase text-[10px] font-bold tracking-[0.3em]">
-              <ChevronLeft className="w-4 h-4" /> {t.works.back}
+          <article key={selectedProject.id} className="project-detail">
+            <button type="button" onClick={() => navigateTo('works')} className="project-back">
+              <ChevronLeft size={17} /> {t.works.back}
             </button>
-            <div className="grid lg:grid-cols-2 gap-20">
-              <div className="space-y-8">
-                <img src={selectedProject.image} alt={selectedProject.title} className="w-full h-auto object-contain shadow-2xl rounded-sm border border-line" />
-
-                {/* 渲染详情图集 */}
-                {selectedProject.detail_content?.images && selectedProject.detail_content.images.length > 0 && (
-                  <div className="space-y-8 pt-8">
-                    {selectedProject.detail_content.images.map((img, idx) => (
-                      <img
-                        key={idx}
-                        src={img.url.startsWith('http') ? img.url : getAssetUrl(img.url)}
-                        alt={img.alt || `${selectedProject.title} detail ${idx + 1}`}
-                        loading="lazy" decoding="async" width={1600} height={img.height || 1400}
-                        className="w-full h-auto shadow-lg rounded-sm border border-line"
-                      />
-                    ))}
-                  </div>
+            <ProjectGallery
+              title={selectedProject.title}
+              category={selectedProject.category}
+              language={language}
+              images={[
+                ...(selectedProject.detail_content?.show_cover === false ? [] : [{ url: selectedProject.image, alt: selectedProject.title }]),
+                ...(selectedProject.detail_content?.images || []).map(image => ({
+                  ...image, url: getAssetUrl(image.url), width: image.width || 1600, height: image.height || 1400,
+                })),
+              ]}
+            >
+              {selectedProject.description && <p className="project-intro">{selectedProject.description}</p>}
+              {(selectedProject.detail_content?.full_desc || selectedProject.fullDesc)?.trim() !== selectedProject.description?.trim() && (
+                <div className={`prose prose-neutral dark:prose-invert max-w-none ${/^### .+[?？]$/m.test(selectedProject.detail_content?.full_desc || selectedProject.fullDesc || '') ? 'project-qa' : ''}`}>
+                  <ReactMarkdown>{selectedProject.detail_content?.full_desc || selectedProject.fullDesc}</ReactMarkdown>
+                </div>
+              )}
+              <dl className="project-facts">
+                {selectedProject.client?.trim() && selectedProject.client.trim() !== '—' && (
+                  <div><dt>{projectCredit}</dt><dd>{selectedProject.client}</dd></div>
                 )}
-              </div>
-              <div className="space-y-10">
-                <div className="border-b border-line pb-8">
-                  <p className="text-xs md:text-[11px] uppercase tracking-[0.15em] md:tracking-[0.4em] text-accent font-semibold mb-4 leading-relaxed">{selectedProject.category}</p>
-                  <h2 className="text-4xl md:text-5xl lg:text-6xl font-black tracking-tighter leading-[1.1] text-ink">{selectedProject.title}</h2>
-                </div>
-                {/* 优先显示详情内容里的完整描述，如果没有则显示普通描述 */}
-                <div className="prose prose-neutral dark:prose-invert prose-lg max-w-none text-muted font-medium leading-relaxed prose-img:w-full prose-img:h-auto prose-img:shadow-lg prose-img:rounded-sm prose-img:border prose-img:border-line prose-img:my-8">
-                  <ReactMarkdown>
-                    {selectedProject.detail_content?.full_desc || selectedProject.description || selectedProject.fullDesc || ""}
-                  </ReactMarkdown>
-                </div>
-                <div className="pt-8 grid grid-cols-2 gap-12">
-                  <div className="space-y-2">
-                    <p className="text-[10px] uppercase text-subtle tracking-[0.3em] font-bold">{t.works.client}</p>
-                    <p className="font-bold text-lg">{selectedProject.client}</p>
-                  </div>
-                  <div className="space-y-2">
-                    <p className="text-[10px] uppercase text-subtle tracking-[0.3em] font-bold">{t.works.year}</p>
-                    <p className="font-bold text-lg">{selectedProject.year}</p>
-                  </div>
-                </div>
+                {selectedProject.year && selectedProject.year !== '—' && (
+                  <div><dt>{t.works.year}</dt><dd>{selectedProject.year}</dd></div>
+                )}
+              </dl>
 
-                {/* 分享功能 - 移动端优化的 Bottom Sheet 设计 */}
-                <div className="pt-8 border-t border-line">
-                  <button
-                    onClick={() => setShowShareMenu(!showShareMenu)}
-                    className="w-full md:w-auto flex items-center justify-center gap-2.5 px-8 py-4 bg-ink text-surface hover:text-white rounded-xl hover:bg-[#E61919] transition-all font-bold text-[12px] tracking-widest uppercase active:scale-[0.98] touch-manipulation"
-                  >
-                    <Share2 className="w-5 h-5" />
-                    <span>{language === 'cn' ? '分享作品' : 'Share project'}</span>
-                  </button>
+              <div className="pt-7">
+                <button
+                  type="button"
+                  aria-expanded={showShareMenu}
+                  onClick={() => setShowShareMenu(!showShareMenu)}
+                  className="w-full md:w-auto flex items-center justify-center gap-2.5 px-6 py-3.5 bg-ink text-surface hover:text-white rounded-full hover:bg-[#E61919] transition-colors font-bold text-sm touch-manipulation"
+                >
+                  <Share2 size={16} />
+                  <span aria-live="polite">{shareCopied ? t.share.linkCopied : (language === 'cn' ? '分享作品' : 'Share project')}</span>
+                </button>
 
-                  {showShareMenu && (
-                    <div className="mt-6 animate-in slide-in-from-bottom-2 duration-300">
-                      {/* 移动端：垂直堆叠的大按钮 */}
-                      <div className="md:hidden space-y-3">
-                        <button
-                          onClick={shareToWechat}
-                          className="w-full flex items-center justify-center gap-4 px-6 py-5 bg-surface border-2 border-line rounded-2xl hover:border-[#07C160] hover:bg-[#07C160]/5 transition-all active:scale-[0.98] touch-manipulation group"
-                        >
-                          <div className="w-12 h-12 rounded-full bg-[#07C160]/10 flex items-center justify-center group-hover:bg-[#07C160]/20 transition-colors">
-                            <svg className="w-7 h-7 text-[#07C160]" viewBox="0 0 24 24" fill="currentColor">
-                              <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/>
-                            </svg>
-                          </div>
-                          <div className="text-left">
-                            <p className="font-bold text-base text-ink">{language === 'cn' ? '微信' : 'WeChat'}</p>
-                            <p className="text-xs text-muted mt-0.5">{language === 'cn' ? '发送给好友' : 'Send to a friend'}</p>
-                          </div>
-                        </button>
-
-                        <button
-                          onClick={shareToXiaohongshu}
-                          className="w-full flex items-center justify-center gap-4 px-6 py-5 bg-surface border-2 border-line rounded-2xl hover:border-[#FF2442] hover:bg-[#FF2442]/5 transition-all active:scale-[0.98] touch-manipulation group"
-                        >
-                          <div className="w-12 h-12 rounded-full bg-[#FF2442]/10 flex items-center justify-center group-hover:bg-[#FF2442]/20 transition-colors">
-                            <svg className="w-7 h-7 text-[#FF2442]" viewBox="0 0 24 24" fill="#FF2442">
-                              <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-.01 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.68 6-6 6z"/>
-                              <path d="M12 7.5c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7.5c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z" fill="white"/>
-                              <circle cx="12" cy="12" r="1.5" fill="white"/>
-                            </svg>
-                          </div>
-                          <div className="text-left">
-                            <p className="font-bold text-base text-ink">{language === 'cn' ? '小红书' : 'Xiaohongshu'}</p>
-                            <p className="text-xs text-muted mt-0.5">{language === 'cn' ? '发布笔记' : 'Create a post'}</p>
-                          </div>
-                        </button>
-
-                        <button
-                          onClick={copyShareLink}
-                          className="w-full flex items-center justify-center gap-4 px-6 py-5 bg-surface border-2 border-line rounded-2xl hover:border-ink hover:bg-surface-alt transition-all active:scale-[0.98] touch-manipulation group"
-                        >
-                          <div className="w-12 h-12 rounded-full bg-surface-raised flex items-center justify-center group-hover:bg-surface-raised transition-colors">
-                            <svg className="w-7 h-7 text-body" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
-                              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
-                            </svg>
-                          </div>
-                          <div className="text-left">
-                            <p className="font-bold text-base text-ink">{language === 'cn' ? '复制链接' : 'Copy link'}</p>
-                            <p className="text-xs text-muted mt-0.5">{shareCopied ? t.share.linkCopied : (language === 'cn' ? '复制作品链接' : 'Copy project link')}</p>
-                          </div>
-                        </button>
-                      </div>
-
-                      {/* 桌面端：水平排列的紧凑按钮 */}
-                      <div className="hidden md:flex items-center gap-3">
-                        <button
-                          onClick={shareToWechat}
-                          className="flex items-center gap-2 px-5 py-3 border border-line rounded-lg hover:border-[#07C160] hover:text-[#07C160] hover:bg-[#07C160]/5 transition-all text-sm font-semibold active:scale-[0.98]"
-                        >
-                          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                {showShareMenu && (
+                  <div className="mt-6 animate-in slide-in-from-bottom-2 duration-300">
+                    {/* 移动端：垂直堆叠的大按钮 */}
+                    <div className="md:hidden space-y-3">
+                      <button
+                        onClick={shareToWechat}
+                        className="w-full flex items-center justify-center gap-4 px-6 py-5 bg-surface border-2 border-line rounded-2xl hover:border-[#07C160] hover:bg-[#07C160]/5 transition-all active:scale-[0.98] touch-manipulation group"
+                      >
+                        <div className="w-12 h-12 rounded-full bg-[#07C160]/10 flex items-center justify-center group-hover:bg-[#07C160]/20 transition-colors">
+                          <svg className="w-7 h-7 text-[#07C160]" viewBox="0 0 24 24" fill="currentColor">
                             <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/>
                           </svg>
-                          {language === 'cn' ? '微信' : 'WeChat'}
-                        </button>
+                        </div>
+                        <div className="text-left">
+                          <p className="font-bold text-base text-ink">{language === 'cn' ? '微信' : 'WeChat'}</p>
+                          <p className="text-xs text-muted mt-0.5">{language === 'cn' ? '发送给好友' : 'Send to a friend'}</p>
+                        </div>
+                      </button>
 
-                        <button
-                          onClick={shareToXiaohongshu}
-                          className="flex items-center gap-2 px-5 py-3 border border-line rounded-lg hover:border-[#FF2442] hover:text-[#FF2442] hover:bg-[#FF2442]/5 transition-all text-sm font-semibold active:scale-[0.98]"
-                        >
-                          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#FF2442">
+                      <button
+                        onClick={shareToXiaohongshu}
+                        className="w-full flex items-center justify-center gap-4 px-6 py-5 bg-surface border-2 border-line rounded-2xl hover:border-[#FF2442] hover:bg-[#FF2442]/5 transition-all active:scale-[0.98] touch-manipulation group"
+                      >
+                        <div className="w-12 h-12 rounded-full bg-[#FF2442]/10 flex items-center justify-center group-hover:bg-[#FF2442]/20 transition-colors">
+                          <svg className="w-7 h-7 text-[#FF2442]" viewBox="0 0 24 24" fill="#FF2442">
                             <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-.01 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.68 6-6 6z"/>
                             <path d="M12 7.5c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7.5c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z" fill="white"/>
                             <circle cx="12" cy="12" r="1.5" fill="white"/>
                           </svg>
-                          {language === 'cn' ? '小红书' : 'Xiaohongshu'}
-                        </button>
+                        </div>
+                        <div className="text-left">
+                          <p className="font-bold text-base text-ink">{language === 'cn' ? '小红书' : 'Xiaohongshu'}</p>
+                          <p className="text-xs text-muted mt-0.5">{language === 'cn' ? '发布笔记' : 'Create a post'}</p>
+                        </div>
+                      </button>
 
-                        <button
-                          onClick={copyShareLink}
-                          className="flex items-center gap-2 px-5 py-3 border border-line rounded-lg hover:border-ink hover:bg-surface-alt transition-all text-sm font-semibold active:scale-[0.98]"
-                        >
-                          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <button
+                        onClick={copyShareLink}
+                        className="w-full flex items-center justify-center gap-4 px-6 py-5 bg-surface border-2 border-line rounded-2xl hover:border-ink hover:bg-surface-alt transition-all active:scale-[0.98] touch-manipulation group"
+                      >
+                        <div className="w-12 h-12 rounded-full bg-surface-raised flex items-center justify-center group-hover:bg-surface-raised transition-colors">
+                          <svg className="w-7 h-7 text-body" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
                             <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
                             <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
                           </svg>
-                          {shareCopied ? t.share.linkCopied : t.share.copyLink}
-                        </button>
-                      </div>
+                        </div>
+                        <div className="text-left">
+                          <p className="font-bold text-base text-ink">{language === 'cn' ? '复制链接' : 'Copy link'}</p>
+                          <p className="text-xs text-muted mt-0.5">{shareCopied ? t.share.linkCopied : (language === 'cn' ? '复制作品链接' : 'Copy project link')}</p>
+                        </div>
+                      </button>
                     </div>
-                  )}
-                </div>
+
+                    {/* 桌面端：水平排列的紧凑按钮 */}
+                    <div className="hidden md:flex flex-wrap items-center gap-3">
+                      <button
+                        onClick={shareToWechat}
+                        className="flex items-center gap-2 px-5 py-3 border border-line rounded-lg hover:border-[#07C160] hover:text-[#07C160] hover:bg-[#07C160]/5 transition-all text-sm font-semibold active:scale-[0.98]"
+                      >
+                        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                          <path d="M8.691 2.188C3.891 2.188 0 5.476 0 9.53c0 2.212 1.17 4.203 3.002 5.55a.59.59 0 0 1 .213.665l-.39 1.48c-.019.07-.048.141-.048.213 0 .163.13.295.29.295a.326.326 0 0 0 .167-.054l1.903-1.114a.864.864 0 0 1 .717-.098 10.16 10.16 0 0 0 2.837.403c.276 0 .543-.027.811-.05-.857-2.578.157-4.972 1.932-6.446 1.703-1.415 3.882-1.98 5.853-1.838-.576-3.583-4.196-6.348-8.596-6.348zM5.785 5.991c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178A1.17 1.17 0 0 1 4.623 7.17c0-.651.52-1.18 1.162-1.18zm5.813 0c.642 0 1.162.529 1.162 1.18a1.17 1.17 0 0 1-1.162 1.178 1.17 1.17 0 0 1-1.162-1.178c0-.651.52-1.18 1.162-1.18zm5.34 2.867c-1.797-.052-3.746.512-5.28 1.786-1.72 1.428-2.687 3.72-1.78 6.22.942 2.453 3.666 4.229 6.884 4.229.826 0 1.622-.12 2.361-.336a.722.722 0 0 1 .598.082l1.584.926a.272.272 0 0 0 .14.047c.134 0 .24-.111.24-.247 0-.06-.023-.12-.038-.177l-.327-1.233a.582.582 0 0 1-.023-.156.49.49 0 0 1 .201-.398C23.024 18.48 24 16.82 24 14.98c0-3.21-2.931-5.837-6.656-6.088V8.89c-.135-.01-.27-.027-.407-.03zm-2.53 3.274c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.97-.982zm4.844 0c.535 0 .969.44.969.982a.976.976 0 0 1-.969.983.976.976 0 0 1-.969-.983c0-.542.434-.982.969-.982z"/>
+                        </svg>
+                        {language === 'cn' ? '微信' : 'WeChat'}
+                      </button>
+
+                      <button
+                        onClick={shareToXiaohongshu}
+                        className="flex items-center gap-2 px-5 py-3 border border-line rounded-lg hover:border-[#FF2442] hover:text-[#FF2442] hover:bg-[#FF2442]/5 transition-all text-sm font-semibold active:scale-[0.98]"
+                      >
+                        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="#FF2442">
+                          <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-.01 16c-3.31 0-6-2.69-6-6s2.69-6 6-6 6 2.69 6 6-2.68 6-6 6z"/>
+                          <path d="M12 7.5c-2.49 0-4.5 2.01-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.01 4.5-4.5-2.01-4.5-4.5-4.5zm0 7.5c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z" fill="white"/>
+                          <circle cx="12" cy="12" r="1.5" fill="white"/>
+                        </svg>
+                        {language === 'cn' ? '小红书' : 'Xiaohongshu'}
+                      </button>
+
+                      <button
+                        onClick={copyShareLink}
+                        className="flex items-center gap-2 px-5 py-3 border border-line rounded-lg hover:border-ink hover:bg-surface-alt transition-all text-sm font-semibold active:scale-[0.98]"
+                      >
+                        <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                          <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                          <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                        </svg>
+                        {shareCopied ? t.share.linkCopied : t.share.copyLink}
+                      </button>
+                    </div>
+                  </div>
+                )}
               </div>
-            </div>
-          </div>
+            </ProjectGallery>
+          </article>
         )}
       </main>
 

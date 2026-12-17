@@ -1,65 +1,213 @@
-import { useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, Pause, Play } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Pause, Play, ZoomIn } from 'lucide-react';
+import HeroArtwork from './HeroArtwork';
+import { getAssetUrl } from '../assetUrl';
+import { artworkSource, isLayered } from './heroAssets';
+import ArtworkFocus from './ArtworkFocus';
+import { selectArtwork, type Selection } from './focusGeometry';
+import './hero-carousel.css';
 
-export interface HeroSlide { image: string; alt?: string; alt_en?: string; project_id?: string }
-interface Props { slides: HeroSlide[]; language: 'cn' | 'en'; onOpen: (id: string) => void }
+export interface HeroSlide {
+  image: string;
+  alt?: string;
+  alt_en?: string;
+  project_id?: string;
+  category?: string;
+  description?: string;
+}
 
-export default function HeroCarousel({ slides, language, onOpen }: Props) {
-  const [active, setActive] = useState(0);
-  const [paused, setPaused] = useState(false);
+interface Props {
+  slides: HeroSlide[];
+  language: 'cn' | 'en';
+  onOpen: (id: string) => void;
+  onBrowse: () => void;
+  browseLabel: string;
+}
+
+const number = (value: number) => String(value).padStart(2, '0');
+const motionQuery = '(prefers-reduced-motion: reduce)';
+// Include phones in landscape, where the layout can be wider than 767px.
+const phoneQuery = '(max-width: 767px), (pointer: coarse) and (max-height: 540px)';
+const slideIntervalMs = 2800;
+
+export default function HeroCarousel({ slides, language, onOpen, onBrowse, browseLabel }: Props) {
+  const [position, setPosition] = useState(0);
+  const [paused, setPaused] = useState(() => matchMedia(motionQuery).matches);
+  const [visible, setVisible] = useState(false);
+  const [hidden, setHidden] = useState(document.hidden);
   const [hovered, setHovered] = useState(false);
-  const [focused, setFocused] = useState(false);
-  const [reduced, setReduced] = useState(false);
-  const [hidden, setHidden] = useState(false);
-  const touchX = useRef(0);
+  const [touching, setTouching] = useState(false);
+  const [directOpen, setDirectOpen] = useState(() => matchMedia(phoneQuery).matches);
+  const [ready, setReady] = useState(!document.getElementById('splash-screen'));
+  const [selection, setSelection] = useState<Selection | null>(null);
+  const [departing, setDeparting] = useState<number | null>(null);
+  const [backward, setBackward] = useState(false);
+  const region = useRef<HTMLElement>(null);
+  const nextImage = useRef<HTMLImageElement>(null);
+  const start = useRef<{x: number; y: number} | null>(null);
   const count = slides.length;
+  const active = position % (count || 1);
+  const current = slides[active];
   const cn = language === 'cn';
-  const move = (delta: number) => setActive(i => (i + delta + count) % count);
+  const running = count > 1 && ready && visible && !hidden && !paused && !hovered && !touching && !selection;
+  const move = useCallback((delta: number) => {
+    if (selection || count < 2 || !delta) return;
+    setBackward(delta < 0);
+    setDeparting(matchMedia(motionQuery).matches ? null : active);
+    setPosition((active + count + delta) % count);
+  }, [active, count, selection]);
+
   useEffect(() => {
-    const query = matchMedia('(prefers-reduced-motion: reduce)');
-    const sync = () => setReduced(query.matches);
-    const visibility = () => setHidden(document.hidden);
-    sync(); visibility();
-    query.addEventListener('change', sync);
-    document.addEventListener('visibilitychange', visibility);
-    return () => { query.removeEventListener('change', sync); document.removeEventListener('visibilitychange', visibility); };
+    const phone = matchMedia(phoneQuery);
+    const updateTarget = () => {
+      setDirectOpen(phone.matches);
+      if (phone.matches) setSelection(null);
+    };
+    phone.addEventListener('change', updateTarget);
+    return () => phone.removeEventListener('change', updateTarget);
   }, []);
-  const running = count > 1 && !paused && !hovered && !focused && !reduced && !hidden;
+
+  useEffect(() => {
+    const query = matchMedia(motionQuery);
+    const motion = () => {
+      setPaused(query.matches);
+      if (query.matches) setDeparting(null);
+    };
+    const visibility = () => setHidden(document.hidden);
+    query.addEventListener('change', motion);
+    document.addEventListener('visibilitychange', visibility);
+    const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
+    if (region.current) observer.observe(region.current);
+    const splash = new MutationObserver(() => {
+      if (document.getElementById('splash-screen')) return;
+      setReady(true);
+      splash.disconnect();
+    });
+    if (document.getElementById('splash-screen')) splash.observe(document.body, {childList: true});
+    else if (!ready) queueMicrotask(() => setReady(true));
+    return () => {
+      observer.disconnect();
+      splash.disconnect();
+      query.removeEventListener('change', motion);
+      document.removeEventListener('visibilitychange', visibility);
+    };
+  }, [ready]);
+
   useEffect(() => {
     if (!running) return;
-    const timer = setTimeout(() => setActive(i => (i + 1) % count), 5000);
-    return () => clearTimeout(timer);
-  }, [running, active, count]);
-  if (!count) return null;
-  const current = slides[active];
+    // Reuse the adjacent preload. On slow connections keep the current frame
+    // visible until the next one can paint. Manual navigation stays immediate.
+    let cancelled = false;
+    const timer = setTimeout(async () => {
+      await nextImage.current?.decode?.().catch(() => {});
+      if (!cancelled) move(1);
+    }, slideIntervalMs);
+    return () => {
+      cancelled = true;
+      clearTimeout(timer);
+    };
+  }, [running, move]);
+
+  const title = current?.alt || 'KOOG DESIGN';
+  const compact = title.length > (cn ? 5 : 16);
+  const name = current?.project_id;
+  const snowTitle = cn && name === 'warm-snow' && title === '暖雪镇';
+  const graphic = current && (isLayered(current.image) || current.image.includes('/hero-'));
+  const previous = departing !== null && slides[departing];
+  const zoom = cn ? '放大查看' : 'Enlarge artwork';
+  const view = cn ? '查看项目' : 'View project';
   return (
-    <section className="hero-carousel" aria-roledescription="carousel" aria-label={cn ? '精选作品轮播' : 'Selected projects carousel'}
-      onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}
-      onFocusCapture={() => setFocused(true)} onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false); }}
-      onKeyDown={event => { if (event.key === 'ArrowLeft') {event.preventDefault(); move(-1);} if (event.key === 'ArrowRight') {event.preventDefault(); move(1);} }}>
-      <div className="hero-carousel-stage" onTouchStart={event => {touchX.current = event.touches[0].clientX;}}
-        onTouchEnd={event => { const delta = touchX.current - event.changedTouches[0].clientX; if (Math.abs(delta) > 45) move(delta > 0 ? 1 : -1); }}>
-        {slides.map((slide, index) => {
-          const position = index === active ? 'active' : index === (active + count - 1) % count ? 'previous' : index === (active + 1) % count ? 'next' : 'hidden';
-          return <button key={slide.image} type="button" className={`hero-carousel-card is-${position}`} tabIndex={position === 'active' ? 0 : -1}
-            aria-hidden={position !== 'active'} aria-label={slide.alt || (cn ? '查看作品' : 'View project')}
-            onClick={() => { if (position === 'previous') move(-1); else if (position === 'next') move(1); else if (slide.project_id) onOpen(slide.project_id); }}>
-            <img src={slide.image} alt={slide.alt || ''} width={1200} height={1600} loading={index < 2 ? 'eager' : 'lazy'} decoding="async" />
-            {position === 'active' && slide.project_id && <span className="hero-carousel-open"><ArrowUpRight size={18} /></span>}
-          </button>;
-        })}
-      </div>
-      <div className="hero-carousel-caption">
-        <div className="min-w-0"><p className="text-[9px] tracking-[0.25em] text-subtle mb-1 font-bold">{cn ? '精选作品' : 'SELECTED WORK'} / {String(active+1).padStart(2,'0')}</p><p className="text-sm font-semibold truncate" aria-live={running ? 'off' : 'polite'}>{current.alt || 'KOOG DESIGN'}</p></div>
-        <div className="flex shrink-0 gap-1">
-          <button className="carousel-control" type="button" onClick={() => move(-1)} aria-label={cn ? '上一张' : 'Previous slide'}><ArrowLeft size={16}/></button>
-          <button className="carousel-control" type="button" onClick={() => setPaused(p=>!p)} aria-label={paused ? (cn ? '播放轮播' : 'Play slideshow') : (cn ? '暂停轮播' : 'Pause slideshow')}>{paused ? <Play size={14}/> : <Pause size={14}/>}</button>
-          <button className="carousel-control" type="button" onClick={() => move(1)} aria-label={cn ? '下一张' : 'Next slide'}><ArrowRight size={16}/></button>
+    <section ref={region} className="hero-carousel" data-work={name} data-backward={backward} data-cutout={graphic} data-ready={ready} data-playing={running}
+      aria-roledescription={cn ? '轮播' : 'carousel'} aria-label={cn ? '精选作品轮播' : 'Selected projects'}
+      onKeyDown={event => {
+        if (selection) return;
+        if (event.target instanceof HTMLSelectElement) return;
+        if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+          event.preventDefault();
+          move(event.key === 'ArrowLeft' ? -1 : 1);
+        }
+      }}
+      onFocusCapture={event => { if (!selection && event.target.matches(':focus-visible')) setPaused(true); }}
+      onTouchStart={event => {
+        if (selection) return;
+        setTouching(true);
+        const touch = event.touches[0];
+        start.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
+      }}
+      onTouchCancel={() => { setTouching(false); start.current = null; }}
+      onTouchEnd={event => {
+        setTouching(false);
+        if (!start.current || count < 2 || selection) return;
+        const dx = start.current.x - event.changedTouches[0].clientX;
+        const dy = start.current.y - event.changedTouches[0].clientY;
+        start.current = null;
+        if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.45)) move(dx > 0 ? 1 : -1);
+      }}>
+      {current && <>
+        <div className="hero-copy" aria-live={running ? 'off' : 'polite'}>
+          <div className="hero-text" key={active}>
+            {current.category && <p className="hero-category">{current.category}</p>}
+            <h1 className={snowTitle ? 'snow-title' : compact ? 'is-long' : ''}>
+              {title}
+              {snowTitle && (
+                <img alt="" src={getAssetUrl('/works/editions-26/warm-snow-type.webp')}
+                  onLoad={event => event.currentTarget.classList.add('is-ready')} />
+              )}
+            </h1>
+            {cn && current.alt_en && <p lang="en" className="hero-en">{current.alt_en}</p>}
+            <p className="hero-description">{current.description}</p>
+          </div>
+          <div className="hero-actions">
+            {name && <button type="button" className="hero-link" onClick={() => onOpen(name)}>{view}<ArrowUpRight size={17}/></button>}
+            <button type="button" onClick={onBrowse}>{browseLabel}<ArrowRight size={16}/></button>
+          </div>
         </div>
-      </div>
-      <div className="hero-carousel-progress" aria-label={cn ? '选择轮播图片' : 'Choose slide'}>
-        {slides.map((slide,index)=><button key={slide.image} type="button" aria-label={`${cn ? '切换至' : 'Show'} ${slide.alt || index+1}`} aria-current={index===active ? 'true' : undefined} onClick={()=>setActive(index)}><span className={index===active ? 'is-active' : ''}/></button>)}
-      </div>
+        <div className={'hero-art' + (graphic ? ' is-cutout' : '')}
+          onPointerEnter={e => { if (e.pointerType === 'mouse') setHovered(true); }}
+          onPointerLeave={() => setHovered(false)}>
+          {previous && (
+            <div key={'exit-' + previous.image} aria-hidden="true" inert
+              className={'hero-departing' + (isLayered(previous.image) || previous.image.includes('/hero-') ? ' is-cutout' : '')}
+              onAnimationEnd={e => { if (e.target === e.currentTarget) setDeparting(null); }}>
+              <HeroArtwork image={previous.image} alt="" />
+            </div>
+          )}
+          {graphic && <div className="hero-stars" aria-hidden="true"><i/><i/><i/></div>}
+          <button key={current.image} type="button" className="hero-carousel-card is-active"
+            aria-label={(directOpen ? view : zoom) + ' · ' + title}
+            aria-haspopup={directOpen ? undefined : 'dialog'} disabled={!name}
+            onClick={e => {
+              if (!name) return;
+              if (directOpen) return onOpen(name);
+              setSelection(selectArtwork(e.currentTarget, e.target as HTMLElement, current.image, e.detail ? e : undefined));
+            }}>
+            <HeroArtwork image={current.image} alt={title} />
+            {!directOpen && <span className="hero-magnify" aria-hidden="true"><ZoomIn size={18}/><span>{zoom}</span></span>}
+          </button>
+          {slides.map((slide, i) => i !== active &&
+            (i === (active + 1) % count || i === (active + count - 1) % count) &&
+            <img key={slide.image} ref={i === (active + 1) % count ? nextImage : null}
+              hidden alt="" fetchPriority="low" src={artworkSource(slide.image)} />
+          )}
+        </div>
+        {count > 1 && <div className="hero-controls" inert={!!selection}>
+          <button type="button" onClick={() => move(-1)} aria-label={cn ? '上一张' : 'Previous slide'}><ArrowLeft size={18}/></button>
+          <button type="button" onClick={() => move(1)} aria-label={cn ? '下一张' : 'Next slide'}><ArrowRight size={18}/></button>
+          <label className="hero-picker">
+            <strong>{number(active+1)}</strong><span>/</span>{number(count)}<ChevronDown size={14}/>
+            <select aria-label={cn ? '选择轮播项目' : 'Choose a project'} value={active}
+              onChange={e => move(Number(e.target.value) - active)}>
+              {slides.map((s,i) => <option value={i} key={s.image}>{number(i+1)} · {s.alt}</option>)}
+            </select>
+          </label>
+          <button type="button" className="hero-play" onClick={() => setPaused(value => !value)}
+            aria-label={paused ? (cn ? '播放轮播' : 'Play slideshow') : (cn ? '暂停轮播' : 'Pause slideshow')}>
+            {paused ? <Play size={15} fill="currentColor"/> : <Pause size={15} fill="currentColor"/>}
+          </button>
+        </div>}
+        {selection && name && <ArtworkFocus selection={selection} title={title} cn={cn}
+          onDismiss={() => setSelection(null)} onOpen={() => onOpen(name)} />}
+      </>}
     </section>
   );
 }

@@ -1,0 +1,51 @@
+html:has(.art-focus[open]) { overflow: hidden; }
+.art-focus {
+  --edge: clamp(16px, 4vw, 52px);
+  color: rgb(var(--ink)); background: transparent; font-family: var(--font-base);
+  width: 100%; height: 100dvh; max-width: none; max-height: none; padding: 0;
+  letter-spacing: normal; overscroll-behavior: contain; touch-action: pinch-zoom;
+}
+.art-focus[open] { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; }
+.art-focus::backdrop { background: radial-gradient(ellipse at 50% 48%, rgb(var(--surface-raised)), rgb(var(--surface)) 78%); }
+.art-focus header, .art-focus footer, .focus-pager, .art-focus button:not(.focus-object) {
+  display: flex; align-items: center; gap: 10px;
+}
+.art-focus header, .art-focus footer {
+  position: relative; z-index: 1;
+  justify-content: space-between; padding: 20px var(--edge); font-size: 16px;
+}
+.art-focus header { padding-top: max(18px, env(safe-area-inset-top)); }
+.art-focus footer { padding-bottom: max(28px, env(safe-area-inset-bottom)); }
+.art-focus button:not(.focus-object) {
+  height: 46px; min-width: 46px; justify-content: center; border-radius: 40px;
+  background: rgb(var(--surface-raised)); border: 1px solid rgb(var(--line)); flex: none;
+}
+.art-focus button.focus-project { background: rgb(var(--ink)); color: rgb(var(--surface)); padding-inline: 24px; font-size: 14px; font-weight: 650; }
+.art-focus button:not(.focus-object):hover { background: #c72128; color: white; }
+.focus-stage { container-type: size; margin-inline: var(--edge); display: grid; place-items: center; cursor: zoom-out; }
+.focus-object { position: relative; cursor: zoom-in; }
+.focus-object > span { position: absolute; inset: 0; overflow: hidden; transform-origin: var(--point, center); }
+.focus-object > span.is-large { transform: scale(1.68); cursor: zoom-out; }
+.focus-object:not(.cutout) > span { border-radius: 16px; box-shadow: 0 18px 40px -18px #24100e40; }
+.focus-object img { position: absolute; width: 100%; height: 100%; max-width: none; inset: 0; pointer-events: none; }
+.focus-object .focus-hd { opacity: 0; }
+.focus-object .focus-hd.loaded { opacity: 1; }
+.focus-pager div { min-width: 9em; text-align: center; padding-inline: 10px; }
+.focus-pager small { display: block; margin-top: 3px; font-variant-numeric: tabular-nums; color: rgb(var(--muted)); font-size: 12px; }
+@keyframes focus-fade { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: no-preference) {
+  .art-focus[open]::backdrop, .art-focus header, .art-focus footer { animation: focus-fade .27s ease-out both; }
+  .art-focus.is-returning::backdrop, .is-returning.art-focus :is(header,footer) { animation: focus-fade .31s ease-in reverse both; }
+  .focus-object > span { transition: transform .35s cubic-bezier(.22,.76,.22,1); }
+  .focus-hd { transition: opacity .16s; }
+}
+@media (max-width: 650px) {
+  .art-focus footer { flex-direction: column; gap: 20px; }
+  .focus-pager { width: 100%; justify-content: space-between; gap: 4px; }
+  .focus-pager div { min-width: 0; }
+}
+@media (max-height: 520px) {
+  .art-focus header, .art-focus footer { flex-direction: row; padding-block: 6px; font-size: 13px; }
+  .art-focus button:not(.focus-object) { height: 38px; min-width: 38px; }
+  .focus-pager { width: auto; }
+}
