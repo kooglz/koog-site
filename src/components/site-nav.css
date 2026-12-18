@@ -74,8 +74,14 @@
 .site-nav[data-compact] .brand-name { transform: scale(.92); }
 .nav-pages, .nav-tools, .nav-settings { display: flex; align-items: center; }
 .nav-pages, .nav-settings {
-  background-color: rgb(var(--ink) / .045); border-radius: 99px; position: relative;
+  border-radius: 99px; position: relative;
+}
+.nav-pages, .nav-settings::after {
+  background-color: rgb(var(--ink) / .045);
   box-shadow: inset 0 1px 2px rgb(var(--ink) / .055), 0 1px 1px var(--glass-rim);
+}
+.nav-settings::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1; pointer-events: none;
 }
 .nav-pages { display: grid; grid-template-columns: repeat(2,1fr); }
 .nav-pages button { padding-inline: 22px; z-index: 1; font-size: 13px; }
@@ -137,17 +143,29 @@
   .brand-icon { width: 35px; }
   .brand-name { font-size: 19px; }
   .brand-name small { font-size: 8.5px; letter-spacing: .29em; }
-  .nav-tools { gap: 8px; }
+  /* Keep full 44px tap targets. Only the glass and menu disc shrink on scroll. */
+  .nav-tools { --tool-inset: 5px; gap: 2px; }
+  .site-nav[data-compact] .nav-tools { --tool-inset: 6px; }
   .nav-pages, .site-nav .nav-tools .nav-contact { display: none; }
-  .site-nav .nav-language { padding-inline: 9px 12px; gap: 4px; }
+  .nav-settings::after, .nav-menu-toggle::before {
+    inset: var(--tool-inset); transition: inset .32s var(--ease);
+  }
+  .nav-settings::before { top: 15px; height: 14px; }
+  .site-nav .nav-language { padding-inline: 7px 14px; gap: 3px; font-size: 11.5px; }
+  .site-nav .nav-language svg { width: 14px; height: 14px; }
+  .theme-toggle svg { width: 15px; height: 15px; }
+  .theme-auto-dot { width: 3px; height: 3px; right: 11px; bottom: 12px; }
   .site-nav .nav-menu-toggle {
-    position: relative; display: inline-flex; background: rgb(var(--ink)); color: rgb(var(--surface));
+    position: relative; display: inline-flex; color: rgb(var(--surface));
+  }
+  .nav-menu-toggle::before {
+    content: ''; position: absolute; border-radius: 50%; background: rgb(var(--ink));
   }
   .nav-menu-toggle span {
-    position: absolute; width: 18px; height: 1.8px; border-radius: 2px;
-    background: currentColor; transform: translateY(-3px); transition: transform .26s var(--ease);
+    position: absolute; width: 14px; height: 1.6px; border-radius: 2px;
+    background: currentColor; transform: translateY(-2.5px); transition: transform .26s var(--ease);
   }
-  .nav-menu-toggle span + span { transform: translateY(3px); }
+  .nav-menu-toggle span + span { transform: translateY(2.5px); }
   .nav-menu-toggle[aria-expanded=true] span { transform: rotate(45deg); }
   .nav-menu-toggle[aria-expanded=true] span + span { transform: rotate(-45deg); }
   .nav-drawer {
@@ -159,7 +177,6 @@
   .theme-options { left: auto; right: -72px; }
 }
 @media (max-width: 365px) {
-  .nav-tools { gap: 5px; }
   .site-nav .nav-language svg { display: none; }
   .site-nav .nav-language { padding: 0; }
   .site-nav .project-back { padding-inline: 3px 8px; }
