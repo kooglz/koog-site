@@ -50,7 +50,7 @@
 }
 .hero-description {
   font-size: clamp(14px, 1.18vw, 16px); font-weight: 450; line-height: 1.6; max-width: 23em;
-  margin: 16px 0 20px; color: rgb(var(--body)); text-wrap: pretty;
+  margin: 16px 0 20px; color: rgb(var(--body)); text-wrap: balance;
 }
 .hero-actions, .hero-actions button, .hero-controls, .hero-picker, .hero-controls button {
   display: flex; align-items: center; justify-content: center;
@@ -100,8 +100,8 @@
 }
 .poster-frame img { width: 100%; height: 100%; border-radius: inherit; object-fit: contain; }
 .hero-art.is-cutout .hero-carousel-card .poster-frame, .hero-departing.is-cutout .poster-frame { aspect-ratio: 1; width: min(95cqw, 94cqh); box-shadow: none; }
-.hero-carousel { --travel: 1; }
-.hero-carousel[data-backward="true"] { --travel: -1; }
+.hero-carousel { --stride: 1; --travel: var(--stride); }
+.hero-carousel[data-backward="true"] { --travel: calc(-1 * var(--stride)); }
 .hero-carousel-card { cursor: pointer; }
 .hero-carousel-card[aria-haspopup="dialog"] { cursor: zoom-in; }
 .hero-magnify {
@@ -176,28 +176,46 @@
 [data-theme="dark"] .hero-carousel[data-scene="music"] .hero-art::before {
   background: linear-gradient(155deg, #ffe3a9, #ffc78c 62%, #f39b82);
 }
+.hero-project-target {
+  position: absolute; inset: 0; z-index: 3; border-radius: inherit;
+  cursor: pointer; -webkit-tap-highlight-color: transparent;
+}
+.hero-project-target:focus-visible { outline-offset: -5px; }
+.hero-project-target:active { background: rgb(var(--ink) / .035); }
 .hero-controls {
-  grid-area: 2/1; margin: 0 0 24px var(--pad); width: fit-content;
-  gap: 4px; z-index: 2; padding: 4px; border-radius: 30px;
-  background: rgb(var(--surface) / .6);
+  grid-area: 2/1; margin: 0 0 24px calc(var(--pad) - 10px); width: fit-content;
+  z-index: 4;
 }
-.hero-controls button {
-  height: 42px; width: 42px; flex: none; border-radius: 50%;
-  transition: color .2s, background-color .2s;
+.hero-play {
+  height: 34px; width: 34px; flex: none; border-radius: 50%;
+  color: rgb(var(--ink) / .54); transition: color .2s, background-color .2s;
 }
-.hero-controls button:nth-child(2) { background: rgb(var(--ink)); color: rgb(var(--surface)); }
+.hero-picker { overflow: hidden; cursor: pointer; position: relative; width: 76px; min-height: 34px; border-radius: 20px; }
+.hero-picker select {
+  appearance: none; font-size: 16px; width: 100%; height: 100%; overflow: hidden;
+  opacity: 0; position: absolute; inset: 0; cursor: pointer;
+}
+/* Native selects can retain :focus-visible even after a touch selection. */
+.hero-picker:has(select:focus-visible:not([data-pointer])) { outline: 2px solid rgb(var(--ink) / .55); outline-offset: -4px; }
+.hero-dots { display: flex; align-items: center; gap: 5px; }
+.hero-dots i {
+  width: 4px; height: 4px; border-radius: 5px;
+  background: rgb(var(--ink)); opacity: .18;
+  transition: width .28s ease, opacity .28s ease, transform .28s ease;
+}
+.hero-dots .is-current { width: 12px; opacity: .48; }
+.hero-dots .is-edge { transform: scale(.7); opacity: .13; }
+.hero-play:focus-visible { color: rgb(var(--ink)); }
+.hero-picker:has(select:focus-visible:not([data-pointer])) .hero-dots i { opacity: .42; }
+.hero-picker:has(select:focus-visible:not([data-pointer])) .hero-dots .is-current { opacity: .9; }
 @media (hover: hover) and (pointer: fine) {
   .hero-actions button:hover { color: rgb(var(--accent)); }
   .hero-actions .hero-link:hover { background-color: #cc1919; color: white; }
   [data-theme="dark"] .hero-actions button:not(.hero-link):hover { color: var(--glint); }
-  .hero-controls button:hover { background: #c72128; color: #fff; }
+  .hero-play:hover { color: rgb(var(--ink)); background: rgb(var(--surface) / .32); }
+  .hero-picker:hover .hero-dots i { opacity: .42; }
+  .hero-picker:hover .hero-dots .is-current { opacity: .9; }
 }
-.hero-picker { overflow: hidden; gap: 7px; cursor: pointer; position: relative; padding: 0 10px; min-height: 42px; font: 500 13px/1 var(--font-en); font-variant-numeric: tabular-nums; }
-.hero-numbers { display: inline-flex; align-items: center; gap: inherit; }
-.hero-numbers span { opacity: .55; }
-.hero-dots { display: none; }
-.hero-picker select { width: 100%; height: 100%; overflow: hidden; opacity: 0; position: absolute; inset: 0; cursor: pointer; }
-.hero-picker:focus-within { outline: 2px solid rgb(var(--accent)); }
 .hero-departing { pointer-events: none; }
 .hero-departing * { animation: none !important; pointer-events: none; }
 :is(.hero-art:not(.is-cutout) .hero-carousel-card, .hero-departing:not(.is-cutout)) .poster-frame:not(.is-wide)::before,
@@ -293,8 +311,9 @@
   .site-hero { padding: 74px 14px 0; }
   .hero-carousel {
     --pad: clamp(20px, 6vw, 36px);
+    --stride: .35;
     grid-template-columns: 1fr;
-    grid-template-rows: clamp(185px, min(64vw, 30svh), 292px) 1fr auto;
+    grid-template-rows: clamp(211px, min(72vw, 34svh), 322px) 1fr auto;
     border-radius: 16px; min-height: 0;
   }
   .hero-art { grid-area: 1/1; margin: 10px auto 0; width: min(96%,420px); }
@@ -306,7 +325,10 @@
     background: radial-gradient(ellipse 82% 62% at 50% 12%,#fffc,transparent);
   }
   /* Leave the top corner free for the playback control, even on short screens. */
-  .paper-scene { width: min(100cqw - 62px, 120cqh); }
+  .paper-scene { width: min(100cqw - 26px, 120cqh); }
+  :is([data-scene="animals"], [data-scene="museum"]) .paper-scene {
+    width: min(100cqw - clamp(26px, 72px - 10vw, 40px), 120cqh);
+  }
   .hero-art .poster-frame.is-wide {
     width: min(94cqw, 146cqh, 200cqh - 90px);
     translate: 0 max(0px, 39px - 50cqh + 50%);
@@ -318,13 +340,14 @@
     grid-area: 2/1; align-self: stretch; padding: 0 var(--pad);
     display: flex; flex-direction: column; text-align: center;
     /* Leave room for the bilingual title or two English lines on every slide. */
-    min-height: 116px;
+    min-height: 76px;
   }
   .hero-text {
     flex: 1; display: flex; flex-direction: column; justify-content: center; align-items: center;
-    padding-block: 7px 12px;
+    padding-block: 10px 3px;
   }
-  .hero-category { display: none; }
+  /* Only the stacked layout omits the introduction. */
+  .hero-category, .hero-description { display: none; }
   .hero-copy h1, [data-lang="en"] .hero-copy h1 {
     font-size: clamp(21px, 6.15vw, 26px); letter-spacing: -.035em;
     margin: 0; line-height: 1.14; font-weight: 850;
@@ -334,32 +357,8 @@
     font-size: clamp(10px, 2.55vw, 11px); font-weight: 650; letter-spacing: .09em;
     margin-top: 5px; color: rgb(var(--ink) / .7);
   }
-  .hero-actions { justify-content: center; }
   .hero-controls { grid-area: 3/1; justify-self: center; margin: 0; }
-}
-@media (max-width: 767px), (pointer: coarse) and (max-height: 540px) {
-  /* Inset the pill without taking space away from the touch target. */
-  .hero-actions { gap: 2px; }
-  .hero-actions button {
-    min-height: 44px; min-width: 96px; padding: 0 10px;
-    border: 4px solid transparent; background-clip: padding-box;
-    border-radius: 24px; font-size: 12px; gap: 4px;
-  }
-  .hero-actions svg { width: 13px; height: 13px; }
-  .hero-actions button:not(.hero-link) { background-color: rgb(var(--surface) / .5); }
-  .hero-actions button:not(.hero-link) svg { display: none; }
-  .hero-description, .hero-controls button:not(.hero-play), .hero-numbers { display: none; }
-  .hero-controls { padding: 0; gap: 0; background: transparent; }
-  .hero-picker { min-height: 32px; width: 88px; padding: 0; border-radius: 20px; }
-  .hero-picker select { appearance: none; font-size: 16px; }
-  .hero-dots { display: flex; align-items: center; gap: 5px; }
-  .hero-dots i {
-    width: 4px; height: 4px; border-radius: 5px;
-    background: rgb(var(--ink)); opacity: .18;
-    transition: width .28s ease, opacity .28s ease, transform .28s ease;
-  }
-  .hero-dots .is-current { width: 12px; opacity: .48; }
-  .hero-dots .is-edge { transform: scale(.7); opacity: .13; }
+  .hero-picker { width: 88px; min-height: 32px; }
   /* Keep pause reachable without adding another item to the centered pager. */
   .hero-controls .hero-play {
     position: absolute; top: 1px; right: 1px; width: 44px; height: 44px; color: rgb(var(--ink) / .72);
@@ -373,17 +372,16 @@
   .hero-category { display: none; }
   .hero-copy { padding-block: 16px 0; }
   .hero-en { font-size: 12px; }
-  .hero-actions { margin-top: 16px; }
+  .hero-description { margin-bottom: 0; }
   .hero-controls { margin-bottom: 6px; }
-  .hero-controls .hero-play { left: 4px; top: 4px; }
 }
 @media (max-width: 767px) and (max-height: 650px) {
   .site-hero { padding-top: 70px; }
-  .hero-carousel { grid-template-rows: clamp(146px, 27.5svh, 180px) 1fr auto; }
+  .hero-carousel { grid-template-rows: clamp(170px, 32.5svh, 210px) 1fr auto; }
   .hero-art { margin-top: 6px; }
   .hero-picker { min-height: 28px; }
-  .hero-copy { min-height: 107px; }
-  .hero-text { padding-block: 4px 10px; }
+  .hero-copy { min-height: 67px; }
+  .hero-text { padding-block: 7px 2px; }
 }
 
 /* The two rows of each SVG contain the same outlined title in day/night colours.

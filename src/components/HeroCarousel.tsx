@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Pause, Play, ZoomIn } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Pause, Play, ZoomIn } from 'lucide-react';
 import HeroArtwork from './HeroArtwork';
 import HeroAtmosphere from './HeroAtmosphere';
 import { sceneFor, sceneStyle, titleArt } from './heroScenes';
@@ -33,8 +33,7 @@ const motionQuery = '(prefers-reduced-motion: reduce)';
 const phoneQuery = '(max-width: 767px), (pointer: coarse) and (max-height: 540px)';
 const slideIntervalMs = 2800;
 
-// The native picker still offers the whole collection. On a phone show only
-// the current project and its neighbours, tapering the ends when more follow.
+// Keep the full collection in the native picker and show a small sliding window.
 function SlideDots({ active, count }: { active: number; count: number }) {
   const length = Math.min(5, count);
   const start = Math.max(0, Math.min(active - 2, count - length));
@@ -64,6 +63,7 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
   const region = useRef<HTMLElement>(null);
   const nextImage = useRef<HTMLImageElement>(null);
   const start = useRef<{x: number; y: number} | null>(null);
+  const dragged = useRef(false);
   const count = slides.length;
   const active = position % (count || 1);
   const current = slides[active];
@@ -139,6 +139,8 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
   const previous = departing !== null && slides[departing];
   const zoom = cn ? '放大查看' : 'Enlarge artwork';
   const view = cn ? '查看项目' : 'View project';
+  const choose = cn ? '选择轮播项目' : 'Choose a project';
+  const artwork = current && <HeroArtwork image={current.image} alt={title} />;
   return (
     <section ref={region} className="hero-carousel" data-work={name} data-scene={scene} style={sceneStyle(scene)} data-backward={backward} data-cutout={graphic} data-ready={ready} data-playing={playing}
       aria-roledescription={cn ? '轮播' : 'carousel'} aria-label={cn ? '精选作品轮播' : 'Selected projects'}
@@ -154,16 +156,18 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
       onTouchStart={event => {
         if (selection) return;
         setTouching(true);
+        dragged.current = event.touches.length !== 1;
         const touch = event.touches[0];
         start.current = event.touches.length === 1 ? { x: touch.clientX, y: touch.clientY } : null;
       }}
       onTouchCancel={() => { setTouching(false); start.current = null; }}
       onTouchEnd={event => {
         setTouching(false);
-        if (!start.current || count < 2 || selection) return;
+        if (!start.current || selection) return;
         const dx = start.current.x - event.changedTouches[0].clientX;
         const dy = start.current.y - event.changedTouches[0].clientY;
         start.current = null;
+        dragged.current = Math.max(Math.abs(dx), Math.abs(dy)) > 12;
         if (Math.abs(dx) > Math.max(42, Math.abs(dy) * 1.45)) move(dx > 0 ? 1 : -1);
       }}>
       {current && <>
@@ -186,10 +190,10 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
             {cn && current.alt_en && <p lang="en" className="hero-en">{current.alt_en}</p>}
             <p className="hero-description">{current.description}</p>
           </div>
-          <div className="hero-actions">
+          {!directOpen && <div className="hero-actions">
             {name && <button type="button" className="hero-link" onClick={() => onOpen(name)}>{view}<ArrowUpRight size={17}/></button>}
             <button type="button" onClick={onBrowse}>{browseLabel}<ArrowRight size={16}/></button>
-          </div>
+          </div>}
         </div>
         <div className={'hero-art' + (graphic ? ' is-cutout' : '')}
           onPointerEnter={e => { if (e.pointerType === 'mouse') setHovered(true); }}
@@ -202,41 +206,43 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
             </div>
           )}
           <HeroAtmosphere key={scene} scene={scene} />
-          <button key={current.image} type="button" className="hero-carousel-card is-active"
-            aria-label={(directOpen ? view : zoom) + ' · ' + title}
-            aria-haspopup={directOpen ? undefined : 'dialog'} disabled={!name}
-            onClick={e => {
-              if (!name) return;
-              if (directOpen) return onOpen(name);
-              setSelection(selectArtwork(e.currentTarget, e.target as HTMLElement, current.image, e.detail ? e : undefined));
-            }}>
-            <HeroArtwork image={current.image} alt={title} />
-            {!directOpen && <span className="hero-magnify" aria-hidden="true"><ZoomIn size={18}/><span>{zoom}</span></span>}
-          </button>
+          {directOpen ? (
+            <span key={current.image} className="hero-carousel-card is-active" aria-hidden="true">{artwork}</span>
+          ) : (
+            <button key={current.image} type="button" className="hero-carousel-card is-active"
+              aria-label={zoom + ' · ' + title} aria-haspopup="dialog" disabled={!name}
+              onClick={e => setSelection(selectArtwork(e.currentTarget, e.target as HTMLElement, current.image, e.detail ? e : undefined))}>
+              {artwork}
+              <span className="hero-magnify" aria-hidden="true"><ZoomIn size={18}/><span>{zoom}</span></span>
+            </button>
+          )}
           {slides.map((slide, i) => i !== active &&
             (i === (active + 1) % count || i === (active + count - 1) % count) &&
             <img key={slide.image} ref={i === (active + 1) % count ? nextImage : null}
               hidden alt="" fetchPriority="low" src={artworkSource(slide.image)} />
           )}
         </div>
+        {/* One native target covers both image and title, below the independent controls. */}
+        {directOpen && name && <button type="button" className="hero-project-target"
+          aria-label={view + ' · ' + title}
+          onPointerDown={() => { dragged.current = false; }}
+          onClick={event => { if (!event.detail || !dragged.current) onOpen(name); }} />}
         {count > 1 && <div className="hero-controls" inert={!!selection}>
-          <button type="button" onClick={() => move(-1)} aria-label={cn ? '上一张' : 'Previous slide'}><ArrowLeft size={18}/></button>
-          <button type="button" onClick={() => move(1)} aria-label={cn ? '下一张' : 'Next slide'}><ArrowRight size={18}/></button>
-          <label className="hero-picker">
-            <span className="hero-numbers" aria-hidden="true">
-              <strong>{number(active+1)}</strong><span>/</span>{number(count)}<ChevronDown size={14}/>
-            </span>
-            {directOpen && <SlideDots active={active} count={count}/>}
-            <select aria-label={cn ? '选择轮播项目' : 'Choose a project'} value={active}
+          <button type="button" className="hero-play" onClick={() => setPaused(value => !value)}
+            aria-label={paused ? (cn ? '播放轮播' : 'Play slideshow') : (cn ? '暂停轮播' : 'Pause slideshow')}>
+            {paused ? <Play size={13} fill="currentColor"/> : <Pause size={13} fill="currentColor"/>}
+          </button>
+          <label className="hero-picker" title={choose}>
+            <SlideDots active={active} count={count}/>
+            <select aria-label={choose} value={active}
+              onPointerDown={e => { e.currentTarget.dataset.pointer = ''; }}
+              onKeyDown={e => { delete e.currentTarget.dataset.pointer; }}
+              onBlur={e => { delete e.currentTarget.dataset.pointer; }}
               onFocus={() => { if (directOpen) setPaused(true); }}
               onChange={e => move(Number(e.target.value) - active)}>
               {slides.map((s,i) => <option value={i} key={s.image}>{number(i+1)} · {s.alt}</option>)}
             </select>
           </label>
-          <button type="button" className="hero-play" onClick={() => setPaused(value => !value)}
-            aria-label={paused ? (cn ? '播放轮播' : 'Play slideshow') : (cn ? '暂停轮播' : 'Pause slideshow')}>
-            {paused ? <Play size={15} fill="currentColor"/> : <Pause size={15} fill="currentColor"/>}
-          </button>
         </div>}
         {selection && name && <ArtworkFocus selection={selection} title={title} cn={cn}
           onDismiss={() => setSelection(null)} onOpen={() => onOpen(name)} />}
