@@ -84,120 +84,116 @@
     ],
     "revision": "0c10f51018d9"
   },
-  "hero-dragon.webp": {
-    "src": "/works/editions-26/motion-nine-dragons.webp",
-    "width": 2342,
-    "height": 763,
-    "layers": [
-      {
-        "x": 906,
-        "y": 284,
-        "r": 11,
-        "left": 2031,
-        "width": 307,
-        "height": 411,
-        "focus": "/works/editions-26/focus-nine-dragons-0.webp",
-        "name": [
-          "蒲牢",
-          "Pulao"
-        ]
-      },
-      {
-        "x": 282,
-        "y": 292,
-        "r": -10,
-        "left": 1600,
-        "width": 427,
-        "height": 404,
-        "focus": "/works/editions-26/focus-nine-dragons-1.webp",
-        "name": [
-          "狻猊",
-          "Suanni"
-        ]
-      },
-      {
-        "x": 930,
-        "y": 706,
-        "r": 6,
-        "left": 1144,
-        "width": 452,
-        "height": 453,
-        "focus": "/works/editions-26/focus-nine-dragons-2.webp",
-        "name": [
-          "螭吻",
-          "Chiwen"
-        ]
-      },
-      {
-        "x": 245,
-        "y": 731,
-        "r": -8,
-        "left": 754,
-        "width": 386,
-        "height": 390,
-        "focus": "/works/editions-26/focus-nine-dragons-3.webp",
-        "name": [
-          "赑屃",
-          "Bixi"
-        ]
-      },
-      {
-        "x": 590,
-        "y": 493,
-        "r": -8,
-        "left": 0,
-        "width": 750,
-        "height": 763,
-        "name": [
-          "囚牛",
-          "Qiuniu"
-        ]
-      }
-    ],
-    "revision": "982dd381e420"
-  },
   "hero-duck.webp": {
     "src": "/works/editions-26/motion-winter-duck.webp",
-    "width": 1320,
+    "width": 1959,
     "height": 704,
     "layers": [
       {
-        "x": 248,
-        "y": 414,
-        "r": -12,
-        "left": 1041,
+        "x": 213,
+        "y": 276,
+        "r": -11,
+        "left": 0,
         "width": 275,
         "height": 398,
         "focus": "/works/editions-26/focus-winter-duck-0.webp",
         "name": [
           "裹成团",
           "All Bundled Up"
-        ]
+        ],
+        "loop": {
+          "src": "/works/motion-26/frost-0.gif",
+          "bounds": [
+            -31.818,
+            -7.198,
+            164.406,
+            113.597
+          ],
+          "position": {
+            "x": 248,
+            "y": 414,
+            "r": -12
+          }
+        }
       },
       {
-        "x": 944,
-        "y": 441,
-        "r": 9,
-        "left": 687,
-        "width": 350,
-        "height": 411,
+        "x": 945,
+        "y": 246,
+        "r": 11,
+        "left": 281,
+        "width": 315,
+        "height": 370,
         "focus": "/works/editions-26/focus-winter-duck-1.webp",
         "name": [
           "风好大",
           "So Windy!"
-        ]
+        ],
+        "loop": {
+          "src": "/works/motion-26/frost-1.gif",
+          "bounds": [
+            -17.843,
+            -7.271,
+            134.471,
+            114.513
+          ],
+          "position": {
+            "x": 944,
+            "y": 441,
+            "r": 9
+          }
+        }
       },
       {
-        "x": 593,
-        "y": 583,
-        "r": -4,
-        "left": 0,
+        "x": 191,
+        "y": 719,
+        "r": -9,
+        "left": 602,
+        "width": 293,
+        "height": 331,
+        "name": [
+          "被窝封印",
+          "Too Cozy to Move"
+        ],
+        "focus": "/works/hero-26/focus-duck-blanket.webp"
+      },
+      {
+        "x": 991,
+        "y": 688,
+        "r": 9,
+        "left": 901,
+        "width": 363,
+        "height": 378,
+        "name": [
+          "回暖了",
+          "Warming Up"
+        ],
+        "focus": "/works/hero-26/focus-duck-heater.webp"
+      },
+      {
+        "x": 594,
+        "y": 542,
+        "r": -3,
+        "left": 1270,
         "width": 683,
         "height": 704,
         "name": [
           "初雪来了",
           "First Snow"
-        ]
+        ],
+        "loop": {
+          "src": "/works/motion-26/frost-2.gif",
+          "bounds": [
+            -11.133,
+            -11.23,
+            121.131,
+            117.518
+          ],
+          "position": {
+            "x": 593,
+            "y": 583,
+            "r": -4
+          }
+        }
       }
     ],
     "revision": "26b5db2cf58b"
@@ -218,7 +214,16 @@
         "name": [
           "铜奔马",
           "Galloping Bronze Horse"
-        ]
+        ],
+        "loop": {
+          "src": "/works/motion-26/museum-0.gif",
+          "bounds": [
+            -8.721,
+            -2.976,
+            112.791,
+            104.762
+          ]
+        }
       },
       {
         "x": 942,
@@ -231,7 +236,16 @@
         "name": [
           "青铜纵目面具",
           "Bronze Mask with Protruding Eyes"
-        ]
+        ],
+        "loop": {
+          "src": "/works/motion-26/museum-1.gif",
+          "bounds": [
+            -1.714,
+            -4.478,
+            106.286,
+            108.209
+          ]
+        }
       },
       {
         "x": 235,
@@ -244,7 +258,16 @@
         "name": [
           "陶鹰鼎",
           "Pottery Eagle Ding"
-        ]
+        ],
+        "loop": {
+          "src": "/works/motion-26/museum-2.gif",
+          "bounds": [
+            -2.581,
+            -2.247,
+            105.806,
+            104.494
+          ]
+        }
       },
       {
         "x": 960,
@@ -257,7 +280,16 @@
         "name": [
           "妇好鸮尊",
           "Fu Hao’s Owl Zun"
-        ]
+        ],
+        "loop": {
+          "src": "/works/motion-26/museum-3.gif",
+          "bounds": [
+            -5.333,
+            -2.235,
+            110,
+            103.911
+          ]
+        }
       },
       {
         "x": 304,
@@ -270,7 +302,16 @@
         "name": [
           "西汉金兽",
           "Western Han Gold Beast"
-        ]
+        ],
+        "loop": {
+          "src": "/works/motion-26/museum-4.gif",
+          "bounds": [
+            -21.898,
+            -6.838,
+            140.146,
+            119.658
+          ]
+        }
       },
       {
         "x": 900,
@@ -283,7 +324,16 @@
         "name": [
           "黄地黑彩虎枕",
           "Black-on-Yellow Tiger Pillow"
-        ]
+        ],
+        "loop": {
+          "src": "/works/motion-26/museum-5.gif",
+          "bounds": [
+            -18.868,
+            -6.122,
+            122.013,
+            109.184
+          ]
+        }
       },
       {
         "x": 587,
@@ -295,69 +345,146 @@
         "name": [
           "击鼓说唱俑",
           "Drumming Storyteller"
-        ]
+        ],
+        "loop": {
+          "src": "/works/motion-26/museum-6.gif",
+          "bounds": [
+            -5.747,
+            -6.159,
+            109.962,
+            107.246
+          ]
+        }
       }
     ],
     "revision": "67f9db5bb4c0"
   },
   "tangtouya-cover.jpg": {
     "src": "/works/editions-26/motion-tangtouya-ip.webp",
-    "width": 1322,
+    "width": 1924,
     "height": 752,
     "layers": [
       {
-        "x": 236,
-        "y": 263,
-        "r": -13,
-        "left": 965,
-        "width": 353,
-        "height": 366,
+        "x": 240,
+        "y": 280,
+        "r": -11,
+        "left": 0,
+        "width": 371,
+        "height": 384,
         "focus": "/works/editions-26/focus-tangtouya-ip-0.webp",
         "name": [
           "乐在鼓里",
           "Drumming for Joy"
-        ]
+        ],
+        "loop": {
+          "src": "/works/motion-26/music-0.gif",
+          "bounds": [
+            -9.05,
+            -6.75,
+            116.79,
+            112.642
+          ],
+          "position": {
+            "x": 236,
+            "y": 263,
+            "r": -13
+          }
+        }
       },
       {
-        "x": 994,
-        "y": 249,
-        "r": 7,
-        "left": 692,
-        "width": 269,
-        "height": 343,
+        "x": 995,
+        "y": 242,
+        "r": 11,
+        "left": 377,
+        "width": 250,
+        "height": 318,
         "focus": "/works/editions-26/focus-tangtouya-ip-1.webp",
         "name": [
           "一起摇摆",
           "Sway Together"
-        ]
+        ],
+        "loop": {
+          "src": "/works/motion-26/music-1.gif",
+          "bounds": [
+            -23.29,
+            -6.049,
+            142.972,
+            112.127
+          ],
+          "position": {
+            "x": 994,
+            "y": 249,
+            "r": 7
+          }
+        }
       },
       {
-        "x": 577,
-        "y": 551,
-        "r": 7,
-        "left": 0,
+        "x": 173,
+        "y": 715,
+        "r": -10,
+        "left": 633,
+        "width": 284,
+        "height": 304,
+        "name": [
+          "先走一步",
+          "On My Way"
+        ],
+        "focus": "/works/hero-26/focus-duck-skates.webp"
+      },
+      {
+        "x": 1010,
+        "y": 683,
+        "r": 9,
+        "left": 923,
+        "width": 301,
+        "height": 360,
+        "name": [
+          "出片了",
+          "Say Cheese!"
+        ],
+        "focus": "/works/hero-26/focus-duck-camera.webp"
+      },
+      {
+        "x": 586,
+        "y": 544,
+        "r": 6,
+        "left": 1230,
         "width": 688,
         "height": 752,
         "name": [
           "弹个开心",
           "Happy Strumming"
-        ]
+        ],
+        "loop": {
+          "src": "/works/motion-26/music-2.gif",
+          "bounds": [
+            -10.823,
+            -5.866,
+            122.095,
+            111.704
+          ],
+          "position": {
+            "x": 577,
+            "y": 551,
+            "r": 7
+          }
+        }
       }
     ],
     "revision": "d2be14543d91"
   },
   "spring-box-cover.webp": {
     "src": "/works/editions-26/motion-spring-box.webp",
-    "width": 1816,
-    "height": 598,
+    "width": 2142,
+    "height": 557,
     "layers": [
       {
-        "x": 596,
-        "y": 146,
-        "r": -3,
-        "left": 1610,
-        "width": 202,
-        "height": 146,
+        "x": 610,
+        "y": 124,
+        "r": -4,
+        "left": 0,
+        "width": 191,
+        "height": 147,
         "focus": "/works/editions-26/focus-spring-box-0.webp",
         "name": [
           "报春燕",
@@ -365,12 +492,12 @@
         ]
       },
       {
-        "x": 279,
-        "y": 252,
-        "r": -8,
-        "left": 1219,
-        "width": 387,
-        "height": 327,
+        "x": 291,
+        "y": 223,
+        "r": -7,
+        "left": 197,
+        "width": 389,
+        "height": 306,
         "focus": "/works/editions-26/focus-spring-box-1.webp",
         "name": [
           "迎春羊",
@@ -378,25 +505,38 @@
         ]
       },
       {
-        "x": 911,
-        "y": 404,
-        "r": 5,
-        "left": 763,
-        "width": 452,
-        "height": 293,
-        "focus": "/works/editions-26/focus-spring-box-2.webp",
+        "x": 918,
+        "y": 276,
+        "r": 8,
+        "left": 592,
+        "width": 427,
+        "height": 418,
         "name": [
-          "有余羊",
-          "Abundance Ram"
-        ]
+          "团圆羊",
+          "Reunion Ram"
+        ],
+        "focus": "/works/hero-26/focus-spring-reunion.webp"
       },
       {
-        "x": 605,
-        "y": 638,
-        "r": -3,
-        "left": 0,
-        "width": 759,
-        "height": 598,
+        "x": 947,
+        "y": 725,
+        "r": 3,
+        "left": 1025,
+        "width": 399,
+        "height": 316,
+        "name": [
+          "平安羊",
+          "Peace Ram"
+        ],
+        "focus": "/works/hero-26/focus-spring-peace.webp"
+      },
+      {
+        "x": 439,
+        "y": 654,
+        "r": -5,
+        "left": 1430,
+        "width": 706,
+        "height": 557,
         "name": [
           "如意羊",
           "Wishing Ram"
@@ -405,122 +545,832 @@
     ],
     "revision": "e6d72ee136ed"
   },
-  "hero-sheep.webp": {
-    "src": "/works/editions-26/motion-sheep-club.webp",
-    "width": 1778,
-    "height": 607,
+  "十二生肖1.jpg": {
+    "src": "/works/hero-26/motion-zodiac.webp",
+    "width": 1797,
+    "height": 812,
     "layers": [
       {
-        "x": 377,
-        "y": 272,
+        "x": 211,
+        "y": 252,
+        "r": -10,
+        "left": 0,
+        "width": 270,
+        "height": 356,
+        "name": [
+          "生肖龙",
+          "Dragon"
+        ]
+      },
+      {
+        "x": 977,
+        "y": 254,
+        "r": 12,
+        "left": 276,
+        "width": 255,
+        "height": 344,
+        "name": [
+          "生肖虎",
+          "Tiger"
+        ]
+      },
+      {
+        "x": 210,
+        "y": 680,
         "r": -6,
-        "left": 1435,
-        "width": 339,
-        "height": 386,
-        "focus": "/works/editions-26/focus-sheep-club-0.webp",
+        "left": 537,
+        "width": 308,
+        "height": 435,
         "name": [
-          "灵感羊",
-          "Linggan"
+          "生肖牛",
+          "Ox"
         ]
       },
       {
-        "x": 900,
-        "y": 268,
+        "x": 991,
+        "y": 692,
         "r": 7,
-        "left": 1029,
-        "width": 402,
-        "height": 362,
-        "focus": "/works/editions-26/focus-sheep-club-1.webp",
+        "left": 851,
+        "width": 325,
+        "height": 423,
         "name": [
-          "跳跳羊",
-          "Tiaotiao"
+          "生肖鸡",
+          "Rooster"
         ]
       },
       {
-        "x": 941,
-        "y": 716,
-        "r": 5,
-        "left": 652,
-        "width": 373,
-        "height": 331,
-        "focus": "/works/editions-26/focus-sheep-club-2.webp",
-        "name": [
-          "困困羊",
-          "Kunkun"
-        ]
-      },
-      {
-        "x": 480,
-        "y": 628,
+        "x": 585,
+        "y": 514,
         "r": -3,
-        "left": 0,
-        "width": 648,
-        "height": 607,
+        "left": 1182,
+        "width": 609,
+        "height": 812,
         "name": [
-          "翘翘羊",
-          "Qiaoqiao"
+          "生肖蛇",
+          "Snake"
         ]
       }
     ],
-    "revision": "bb57528efe4a"
+    "revision": "427dbc1206a5"
   },
-  "nanjing-ducks-cover.webp": {
-    "src": "/works/editions-26/motion-nanjing-ducks.webp",
-    "width": 1487,
-    "height": 653,
+  "vffd11.jpg": {
+    "src": "/works/hero-26/motion-cats.webp",
+    "width": 1904,
+    "height": 842,
     "layers": [
       {
-        "x": 215,
-        "y": 334,
-        "r": -4,
-        "left": 1185,
-        "width": 298,
-        "height": 368,
-        "focus": "/works/editions-26/focus-nanjing-ducks-0.webp",
-        "name": [
-          "兴滴一头核子",
-          "Feeling Smug"
-        ]
-      },
-      {
-        "x": 972,
-        "y": 313,
-        "r": 3,
-        "left": 869,
-        "width": 312,
-        "height": 348,
-        "focus": "/works/editions-26/focus-nanjing-ducks-1.webp",
-        "name": [
-          "算活拉倒",
-          "Oh, Forget It"
-        ]
-      },
-      {
-        "x": 609,
-        "y": 183,
-        "r": 0,
-        "left": 682,
-        "width": 183,
-        "height": 243,
-        "focus": "/works/editions-26/focus-nanjing-ducks-2.webp",
-        "name": [
-          "隆里隆东",
-          "Where Are My Glasses?"
-        ]
-      },
-      {
-        "x": 607,
-        "y": 616,
-        "r": 0,
+        "x": 933,
+        "y": 275,
+        "r": 11,
         "left": 0,
-        "width": 678,
-        "height": 653,
+        "width": 311,
+        "height": 410,
         "name": [
-          "南京出门搭子",
-          "Nanjing Travel Buddies"
+          "圆牙猫",
+          "Round Teeth"
+        ]
+      },
+      {
+        "x": 223,
+        "y": 536,
+        "r": -8,
+        "left": 317,
+        "width": 466,
+        "height": 604,
+        "name": [
+          "圆眼猫",
+          "Wide Eyes"
+        ]
+      },
+      {
+        "x": 936,
+        "y": 681,
+        "r": 7,
+        "left": 789,
+        "width": 382,
+        "height": 485,
+        "name": [
+          "方脸猫",
+          "Square Face"
+        ]
+      },
+      {
+        "x": 567,
+        "y": 531,
+        "r": -3,
+        "left": 1177,
+        "width": 721,
+        "height": 842,
+        "name": [
+          "月牙眼猫",
+          "Crescent Eyes"
         ]
       }
     ],
-    "revision": "d74b64ed0d56"
+    "revision": "8e3a356701ab"
+  },
+  "mawen.jpg": {
+    "src": "/works/hero-26/motion-horses.webp",
+    "width": 2181,
+    "height": 538,
+    "layers": [
+      {
+        "x": 300,
+        "y": 234,
+        "r": -8,
+        "left": 0,
+        "width": 453,
+        "height": 350,
+        "name": [
+          "青绿金鞍",
+          "Gold Saddle"
+        ]
+      },
+      {
+        "x": 872,
+        "y": 236,
+        "r": 4,
+        "left": 459,
+        "width": 496,
+        "height": 355,
+        "name": [
+          "靛蓝奔马",
+          "Indigo Gallop"
+        ]
+      },
+      {
+        "x": 831,
+        "y": 677,
+        "r": 6,
+        "left": 961,
+        "width": 508,
+        "height": 538,
+        "name": [
+          "紫鬃青马",
+          "Violet Mane"
+        ]
+      },
+      {
+        "x": 398,
+        "y": 619,
+        "r": -8,
+        "left": 1475,
+        "width": 700,
+        "height": 485,
+        "name": [
+          "朱红飞马",
+          "Vermilion Horse"
+        ]
+      }
+    ],
+    "revision": "73ebae596bd2"
+  },
+  "frame-12522.jpg": {
+    "src": "/works/hero-26/motion-geometry.webp",
+    "width": 2212,
+    "height": 652,
+    "layers": [
+      {
+        "x": 216,
+        "y": 284,
+        "r": -8,
+        "left": 0,
+        "width": 326,
+        "height": 362,
+        "name": [
+          "格子马",
+          "Checks"
+        ]
+      },
+      {
+        "x": 924,
+        "y": 265,
+        "r": 8,
+        "left": 332,
+        "width": 409,
+        "height": 410,
+        "name": [
+          "波点马",
+          "Dots"
+        ]
+      },
+      {
+        "x": 960,
+        "y": 723,
+        "r": 5,
+        "left": 747,
+        "width": 391,
+        "height": 418,
+        "name": [
+          "条纹马",
+          "Stripes"
+        ]
+      },
+      {
+        "x": 235,
+        "y": 723,
+        "r": -6,
+        "left": 1144,
+        "width": 398,
+        "height": 406,
+        "name": [
+          "彩虹马",
+          "Rainbow"
+        ]
+      },
+      {
+        "x": 591,
+        "y": 537,
+        "r": 1,
+        "left": 1548,
+        "width": 658,
+        "height": 652,
+        "name": [
+          "圆形拼色马",
+          "Colour Blocks"
+        ]
+      }
+    ],
+    "revision": "ab1c359211b7"
+  },
+  "fr4degv.jpg": {
+    "src": "/works/hero-26/motion-rubbing.webp",
+    "width": 1913,
+    "height": 775,
+    "layers": [
+      {
+        "x": 242,
+        "y": 201,
+        "r": -9,
+        "left": 0,
+        "width": 294,
+        "height": 297,
+        "name": [
+          "龙纹",
+          "Dragon"
+        ]
+      },
+      {
+        "x": 919,
+        "y": 222,
+        "r": 12,
+        "left": 300,
+        "width": 338,
+        "height": 297,
+        "name": [
+          "牛纹",
+          "Ox"
+        ]
+      },
+      {
+        "x": 213,
+        "y": 724,
+        "r": -8,
+        "left": 644,
+        "width": 332,
+        "height": 305,
+        "name": [
+          "兔纹",
+          "Rabbit"
+        ]
+      },
+      {
+        "x": 956,
+        "y": 741,
+        "r": 11,
+        "left": 982,
+        "width": 238,
+        "height": 315,
+        "name": [
+          "鸡纹",
+          "Rooster"
+        ]
+      },
+      {
+        "x": 576,
+        "y": 505,
+        "r": -4,
+        "left": 1226,
+        "width": 681,
+        "height": 775,
+        "name": [
+          "马首纹",
+          "Horse"
+        ]
+      }
+    ],
+    "revision": "870bb0507e4c"
+  },
+  "s2c2ds.jpg": {
+    "src": "/works/hero-26/motion-wings.webp",
+    "width": 2117,
+    "height": 696,
+    "layers": [
+      {
+        "x": 175,
+        "y": 231,
+        "r": -5,
+        "left": 0,
+        "width": 202,
+        "height": 200,
+        "name": [
+          "飞燕 · 左上",
+          "Swallow · Upper left"
+        ]
+      },
+      {
+        "x": 664,
+        "y": 97,
+        "r": 8,
+        "left": 208,
+        "width": 175,
+        "height": 134,
+        "name": [
+          "飞燕 · 天际",
+          "Swallow · Sky"
+        ]
+      },
+      {
+        "x": 971,
+        "y": 230,
+        "r": 5,
+        "left": 389,
+        "width": 217,
+        "height": 174,
+        "name": [
+          "飞燕 · 右上",
+          "Swallow · Upper right"
+        ]
+      },
+      {
+        "x": 1084,
+        "y": 552,
+        "r": 7,
+        "left": 612,
+        "width": 129,
+        "height": 156,
+        "name": [
+          "飞燕 · 右",
+          "Swallow · Right"
+        ]
+      },
+      {
+        "x": 969,
+        "y": 827,
+        "r": -5,
+        "left": 747,
+        "width": 137,
+        "height": 176,
+        "name": [
+          "飞燕 · 右下",
+          "Swallow · Lower right"
+        ]
+      },
+      {
+        "x": 431,
+        "y": 903,
+        "r": 4,
+        "left": 890,
+        "width": 198,
+        "height": 142,
+        "name": [
+          "飞燕 · 下",
+          "Swallow · Below"
+        ]
+      },
+      {
+        "x": 212,
+        "y": 750,
+        "r": 3,
+        "left": 1094,
+        "width": 168,
+        "height": 148,
+        "name": [
+          "飞燕 · 左下",
+          "Swallow · Lower left"
+        ]
+      },
+      {
+        "x": 104,
+        "y": 485,
+        "r": -5,
+        "left": 1268,
+        "width": 119,
+        "height": 143,
+        "name": [
+          "飞燕 · 左",
+          "Swallow · Left"
+        ]
+      },
+      {
+        "x": 602,
+        "y": 504,
+        "r": 0,
+        "left": 1393,
+        "width": 718,
+        "height": 696,
+        "name": [
+          "云中骏马",
+          "Horse Among Clouds"
+        ]
+      }
+    ],
+    "revision": "9824807c8f1e"
+  },
+  "f4vf4d4.jpg": {
+    "src": "/works/hero-26/motion-animals.webp",
+    "width": 1838,
+    "height": 758,
+    "layers": [
+      {
+        "x": 246,
+        "y": 257,
+        "r": -13,
+        "left": 0,
+        "width": 291,
+        "height": 408,
+        "name": [
+          "鹦鹉",
+          "Parrot"
+        ]
+      },
+      {
+        "x": 928,
+        "y": 257,
+        "r": 9,
+        "left": 297,
+        "width": 308,
+        "height": 424,
+        "name": [
+          "松鼠",
+          "Squirrel"
+        ]
+      },
+      {
+        "x": 236,
+        "y": 685,
+        "r": -8,
+        "left": 611,
+        "width": 372,
+        "height": 421,
+        "name": [
+          "大象",
+          "Elephant"
+        ]
+      },
+      {
+        "x": 957,
+        "y": 731,
+        "r": 12,
+        "left": 989,
+        "width": 300,
+        "height": 384,
+        "name": [
+          "小鸡",
+          "Chick"
+        ]
+      },
+      {
+        "x": 599,
+        "y": 550,
+        "r": 0,
+        "left": 1295,
+        "width": 537,
+        "height": 758,
+        "name": [
+          "橘猫",
+          "Ginger Cat"
+        ]
+      }
+    ],
+    "revision": "594e0960261f"
+  },
+  "fvdf.jpg": {
+    "src": "/works/hero-26/motion-headdresses.webp",
+    "width": 1512,
+    "height": 868,
+    "layers": [
+      {
+        "x": 238,
+        "y": 487,
+        "r": -9,
+        "left": 0,
+        "width": 392,
+        "height": 567,
+        "name": [
+          "层叠头巾",
+          "Layered Wrap"
+        ]
+      },
+      {
+        "x": 957,
+        "y": 483,
+        "r": 11,
+        "left": 398,
+        "width": 384,
+        "height": 581,
+        "name": [
+          "彩带尖帽",
+          "Ribbon Headdress"
+        ]
+      },
+      {
+        "x": 606,
+        "y": 508,
+        "r": 0,
+        "left": 788,
+        "width": 718,
+        "height": 868,
+        "name": [
+          "花簪",
+          "Floral Hairpins"
+        ]
+      }
+    ],
+    "revision": "d89aeba95060"
+  },
+  "未命名项目-图层-1-2025-09-30t144100.152.png": {
+    "src": "/works/hero-26/motion-opera.webp",
+    "width": 1613,
+    "height": 851,
+    "layers": [
+      {
+        "x": 260,
+        "y": 502,
+        "r": -10,
+        "left": 0,
+        "width": 447,
+        "height": 593,
+        "name": [
+          "青衣长袖",
+          "Jade Sleeves"
+        ]
+      },
+      {
+        "x": 959,
+        "y": 511,
+        "r": 9,
+        "left": 453,
+        "width": 458,
+        "height": 579,
+        "name": [
+          "彩袖翻飞",
+          "Flying Ribbons"
+        ]
+      },
+      {
+        "x": 603,
+        "y": 489,
+        "r": 0,
+        "left": 917,
+        "width": 690,
+        "height": 851,
+        "name": [
+          "红衣花旦",
+          "The Lady in Red"
+        ]
+      }
+    ],
+    "revision": "ab39c114f0ef"
+  },
+  "frame-152624.jpg": {
+    "src": "/works/hero-26/motion-tea.webp",
+    "width": 1645,
+    "height": 843,
+    "layers": [
+      {
+        "x": 311,
+        "y": 506,
+        "r": -13,
+        "left": 0,
+        "width": 498,
+        "height": 664,
+        "name": [
+          "紫壶花窗",
+          "Violet Teapot"
+        ]
+      },
+      {
+        "x": 896,
+        "y": 502,
+        "r": 13,
+        "left": 504,
+        "width": 497,
+        "height": 663,
+        "name": [
+          "红天八角窗",
+          "Octagonal Window"
+        ]
+      },
+      {
+        "x": 610,
+        "y": 498,
+        "r": 0,
+        "left": 1007,
+        "width": 632,
+        "height": 843,
+        "name": [
+          "月窗茶炉",
+          "Moon Window"
+        ]
+      }
+    ],
+    "revision": "709263d0aac7"
+  },
+  "winter-blooms.webp": {
+    "src": "/works/hero-26/motion-chrysanthemum.webp",
+    "width": 2265,
+    "height": 860,
+    "layers": [
+      {
+        "x": 242,
+        "y": 246,
+        "r": -12,
+        "left": 0,
+        "width": 342,
+        "height": 342,
+        "name": [
+          "八瓣锦菊",
+          "Eight Petals"
+        ]
+      },
+      {
+        "x": 933,
+        "y": 230,
+        "r": 8,
+        "left": 348,
+        "width": 344,
+        "height": 344,
+        "name": [
+          "海棠玉扣",
+          "Jade Clasp"
+        ]
+      },
+      {
+        "x": 975,
+        "y": 718,
+        "r": 10,
+        "left": 698,
+        "width": 374,
+        "height": 374,
+        "name": [
+          "如意双菊",
+          "Twin Flowers"
+        ]
+      },
+      {
+        "x": 212,
+        "y": 756,
+        "r": -8,
+        "left": 1078,
+        "width": 315,
+        "height": 315,
+        "name": [
+          "玉轮飞菊",
+          "Jade Wheel"
+        ]
+      },
+      {
+        "x": 600,
+        "y": 505,
+        "r": 0,
+        "left": 1399,
+        "width": 860,
+        "height": 860,
+        "name": [
+          "菱华折枝",
+          "Diamond Spray"
+        ]
+      }
+    ],
+    "revision": "e34fc0570388"
+  },
+  "rooftops-cover.webp": {
+    "src": "/works/hero-26/motion-rooftops.webp",
+    "width": 2821,
+    "height": 541,
+    "layers": [
+      {
+        "x": 615,
+        "y": 140,
+        "r": -5,
+        "left": 0,
+        "width": 240,
+        "height": 256,
+        "name": [
+          "凤",
+          "Phoenix"
+        ]
+      },
+      {
+        "x": 899,
+        "y": 203,
+        "r": 6,
+        "left": 246,
+        "width": 242,
+        "height": 262,
+        "name": [
+          "狮子",
+          "Lion"
+        ]
+      },
+      {
+        "x": 1051,
+        "y": 454,
+        "r": 10,
+        "left": 494,
+        "width": 263,
+        "height": 256,
+        "name": [
+          "天马",
+          "Winged Horse"
+        ]
+      },
+      {
+        "x": 998,
+        "y": 726,
+        "r": 6,
+        "left": 763,
+        "width": 260,
+        "height": 287,
+        "name": [
+          "海马",
+          "Sea Horse"
+        ]
+      },
+      {
+        "x": 766,
+        "y": 849,
+        "r": 2,
+        "left": 1029,
+        "width": 231,
+        "height": 270,
+        "name": [
+          "狻猊",
+          "Suanni"
+        ]
+      },
+      {
+        "x": 429,
+        "y": 836,
+        "r": -5,
+        "left": 1266,
+        "width": 284,
+        "height": 251,
+        "name": [
+          "押鱼",
+          "Yayu"
+        ]
+      },
+      {
+        "x": 174,
+        "y": 695,
+        "r": -6,
+        "left": 1556,
+        "width": 270,
+        "height": 290,
+        "name": [
+          "獬豸",
+          "Xiezhi"
+        ]
+      },
+      {
+        "x": 165,
+        "y": 405,
+        "r": -6,
+        "left": 1832,
+        "width": 295,
+        "height": 272,
+        "name": [
+          "斗牛",
+          "Douniu"
+        ]
+      },
+      {
+        "x": 336,
+        "y": 166,
+        "r": -8,
+        "left": 2133,
+        "width": 201,
+        "height": 255,
+        "name": [
+          "行什",
+          "Hangshi"
+        ]
+      },
+      {
+        "x": 589,
+        "y": 494,
+        "r": 2,
+        "left": 2340,
+        "width": 475,
+        "height": 541,
+        "name": [
+          "龙",
+          "Dragon"
+        ]
+      }
+    ],
+    "revision": "d0c6ca802fad"
   }
 }

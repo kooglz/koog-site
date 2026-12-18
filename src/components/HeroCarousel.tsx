@@ -1,6 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight, ArrowUpRight, ChevronDown, Pause, Play, ZoomIn } from 'lucide-react';
 import HeroArtwork from './HeroArtwork';
+import HeroAtmosphere from './HeroAtmosphere';
+import { sceneFor, sceneStyle, titleArt } from './heroScenes';
 import { getAssetUrl } from '../assetUrl';
 import { artworkSource, isLayered } from './heroAssets';
 import ArtworkFocus from './ArtworkFocus';
@@ -14,6 +16,7 @@ export interface HeroSlide {
   project_id?: string;
   category?: string;
   description?: string;
+  description_en?: string;
 }
 
 interface Props {
@@ -29,6 +32,22 @@ const motionQuery = '(prefers-reduced-motion: reduce)';
 // Include phones in landscape, where the layout can be wider than 767px.
 const phoneQuery = '(max-width: 767px), (pointer: coarse) and (max-height: 540px)';
 const slideIntervalMs = 2800;
+
+// The native picker still offers the whole collection. On a phone show only
+// the current project and its neighbours, tapering the ends when more follow.
+function SlideDots({ active, count }: { active: number; count: number }) {
+  const length = Math.min(5, count);
+  const start = Math.max(0, Math.min(active - 2, count - length));
+  return (
+    <span className="hero-dots" aria-hidden="true">
+      {Array.from({ length }, (_, i) => {
+        const index = start + i;
+        const edge = (i === 0 && start > 0) || (i === length - 1 && index < count - 1);
+        return <i key={index} className={index === active ? 'is-current' : edge ? 'is-edge' : undefined}/>;
+      })}
+    </span>
+  );
+}
 
 export default function HeroCarousel({ slides, language, onOpen, onBrowse, browseLabel }: Props) {
   const [position, setPosition] = useState(0);
@@ -49,7 +68,9 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
   const active = position % (count || 1);
   const current = slides[active];
   const cn = language === 'cn';
-  const running = count > 1 && ready && visible && !hidden && !paused && !hovered && !touching && !selection;
+  // A pointer can hold the current slide without silencing the artwork.
+  const playing = ready && visible && !hidden && !paused && !selection;
+  const running = count > 1 && playing && !hovered && !touching;
   const move = useCallback((delta: number) => {
     if (selection || count < 2 || !delta) return;
     setBackward(delta < 0);
@@ -112,12 +133,14 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
   const compact = title.length > (cn ? 5 : 16);
   const name = current?.project_id;
   const snowTitle = cn && name === 'warm-snow' && title === '暖雪镇';
+  const lettering = cn && Object.hasOwn(titleArt, title) ? titleArt[title] : null;
   const graphic = current && (isLayered(current.image) || current.image.includes('/hero-'));
+  const scene = sceneFor(name, current?.image);
   const previous = departing !== null && slides[departing];
   const zoom = cn ? '放大查看' : 'Enlarge artwork';
   const view = cn ? '查看项目' : 'View project';
   return (
-    <section ref={region} className="hero-carousel" data-work={name} data-backward={backward} data-cutout={graphic} data-ready={ready} data-playing={running}
+    <section ref={region} className="hero-carousel" data-work={name} data-scene={scene} style={sceneStyle(scene)} data-backward={backward} data-cutout={graphic} data-ready={ready} data-playing={playing}
       aria-roledescription={cn ? '轮播' : 'carousel'} aria-label={cn ? '精选作品轮播' : 'Selected projects'}
       onKeyDown={event => {
         if (selection) return;
@@ -149,6 +172,12 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
             {current.category && <p className="hero-category">{current.category}</p>}
             <h1 className={snowTitle ? 'snow-title' : compact ? 'is-long' : ''}>
               {title}
+              {lettering && (
+                <span aria-hidden="true" className="hero-lettering">
+                  <img alt="" src={getAssetUrl('/works/hero-26/title-' + lettering + '.svg')}
+                    onLoad={event => event.currentTarget.classList.add('is-ready')} />
+                </span>
+              )}
               {snowTitle && (
                 <img alt="" src={getAssetUrl('/works/editions-26/warm-snow-type.webp')}
                   onLoad={event => event.currentTarget.classList.add('is-ready')} />
@@ -172,7 +201,7 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
               <HeroArtwork image={previous.image} alt="" />
             </div>
           )}
-          {graphic && <div className="hero-stars" aria-hidden="true"><i/><i/><i/></div>}
+          <HeroAtmosphere key={scene} scene={scene} />
           <button key={current.image} type="button" className="hero-carousel-card is-active"
             aria-label={(directOpen ? view : zoom) + ' · ' + title}
             aria-haspopup={directOpen ? undefined : 'dialog'} disabled={!name}
@@ -194,8 +223,12 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
           <button type="button" onClick={() => move(-1)} aria-label={cn ? '上一张' : 'Previous slide'}><ArrowLeft size={18}/></button>
           <button type="button" onClick={() => move(1)} aria-label={cn ? '下一张' : 'Next slide'}><ArrowRight size={18}/></button>
           <label className="hero-picker">
-            <strong>{number(active+1)}</strong><span>/</span>{number(count)}<ChevronDown size={14}/>
+            <span className="hero-numbers" aria-hidden="true">
+              <strong>{number(active+1)}</strong><span>/</span>{number(count)}<ChevronDown size={14}/>
+            </span>
+            {directOpen && <SlideDots active={active} count={count}/>}
             <select aria-label={cn ? '选择轮播项目' : 'Choose a project'} value={active}
+              onFocus={() => { if (directOpen) setPaused(true); }}
               onChange={e => move(Number(e.target.value) - active)}>
               {slides.map((s,i) => <option value={i} key={s.image}>{number(i+1)} · {s.alt}</option>)}
             </select>

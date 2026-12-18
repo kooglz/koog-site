@@ -1,11 +1,16 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
-import { ArrowLeft, ArrowRight, Maximize2, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { Fragment, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from 'react';
+import { ArrowLeft, ArrowRight, Maximize2, Play, X, ZoomIn, ZoomOut } from 'lucide-react';
+import { useReveal } from '../hooks/useReveal';
+import CharacterShowcase from './CharacterShowcase';
+import type { HeroSlide } from './HeroCarousel';
 import './project-detail.css';
 
 interface Props {
+  slides: HeroSlide[];
   language: 'cn' | 'en';
   title: string;
   category: string;
+  film?: { src: string; poster: string };
   images: { url: string; alt?: string; caption?: string; width?: number; height?: number }[];
   children: ReactNode;
 }
@@ -63,8 +68,10 @@ function travel(dialog: HTMLDialogElement, source: HTMLImageElement | null, clos
   };
 }
 
-export default function ProjectGallery({ language, title, category, images, children }: Props) {
+export default function ProjectGallery({ slides, language, title, category, images, film, children }: Props) {
   const cn = language === 'cn';
+  const [playFilm, setPlayFilm] = useState(false);
+  const player = useRef<HTMLVideoElement>(null);
   const story = useRef<HTMLDivElement>(null);
   const viewer = useRef<HTMLDialogElement>(null);
   const stage = useRef<HTMLDivElement>(null);
@@ -75,6 +82,7 @@ export default function ProjectGallery({ language, title, category, images, chil
   const [active, setActive] = useState<number | null>(null);
   const [zoomed, setZoomed] = useState(false);
   const current = active === null ? null : images[active];
+  useReveal('detail', images.length);
 
   useLayoutEffect(() => {
     const dialog = viewer.current;
@@ -139,29 +147,45 @@ export default function ProjectGallery({ language, title, category, images, chil
       <div ref={story} className="project-story">
         <header className="project-heading">
           <p>{category}</p>
-          <h1>{title.split(" · ").map((part, i) => <span key={i}>{i > 0 && " · "}{part}</span>)}</h1>
+          <h1>{title.replaceAll(' · ', '\u00a0· ')}</h1>
         </header>
-        <div className="project-copy">{children}</div>
+        <div className="project-copy" data-reveal-copy>{children}</div>
       </div>
       <div className="project-images">
+        {film && (
+          <div className="project-film">
+            {playFilm ? (
+              <video ref={player} controls playsInline autoPlay preload="none" src={film.src}
+                aria-label={title} poster={film.poster} />
+            ) : (
+              <button type="button" onClick={() => setPlayFilm(true)}>
+                <img src={film.poster} width="900" height="1200" alt="" />
+                <span><Play size={17} fill="currentColor"/>{cn ? '播放短片' : 'Play film'}</span>
+              </button>
+            )}
+          </div>
+        )}
         {images.map((image, index) => (
-          <button
-            key={image.url + index}
-            type="button"
-            className="project-image"
-            aria-haspopup="dialog"
-            aria-label={`${cn ? '放大查看' : 'Enlarge'} ${index + 1} / ${images.length} · ${image.alt || title}`}
-            onClick={event => {
-              event.currentTarget.focus({ preventScroll: true });
-              source.current = event.currentTarget.querySelector('img');
-              setActive(index);
-            }}
-          >
-            <img src={image.url} alt={image.alt || title} width={image.width} height={image.height}
-              loading={index ? 'lazy' : 'eager'} decoding="async" />
-            {image.caption && <small>{image.caption}</small>}
-            <span><Maximize2 size={16} aria-hidden="true" /></span>
-          </button>
+          <Fragment key={image.url + index}>
+            <button
+              type="button"
+              className="project-image"
+              aria-haspopup="dialog"
+              aria-label={`${cn ? '放大查看' : 'Enlarge'} ${index + 1} / ${images.length} · ${image.alt || title}`}
+              onClick={event => {
+                player.current?.pause();
+                event.currentTarget.focus({ preventScroll: true });
+                source.current = event.currentTarget.querySelector('img');
+                setActive(index);
+              }}
+            >
+              <img className="reveal-item" data-reveal src={image.url} alt={image.alt || title} width={image.width} height={image.height}
+                loading={index ? 'lazy' : 'eager'} decoding="async" />
+              {image.caption && <small>{image.caption}</small>}
+              <span><Maximize2 size={16} aria-hidden="true" /></span>
+            </button>
+            {index === 0 && slides.length > 0 && <CharacterShowcase slides={slides} cn={cn} obscured={active !== null} />}
+          </Fragment>
         ))}
       </div>
       <dialog

@@ -17,12 +17,6 @@ export type Selection = { items: Item[]; index: number };
 const panelLabels: Record<string, string[][]> = {
   'happiness-market-backdrop.webp': [['左幅 · 幸福好物集', 'Left · Market name'], ['中幅 · 幸福开市！', 'Center · Opening'], ['右幅 · 好物相逢', 'Right · Welcome']],
 };
-const seasons = [
-  ['春 · 玉兰', 'Spring · Magnolia', 'opening'],
-  ['夏 · 荷叶', 'Summer · Lotus', '01'],
-  ['秋 · 银杏', 'Autumn · Ginkgo', '02'],
-  ['冬 · 红梅', 'Winter · Plum blossom', '03'],
-];
 
 function area(element: HTMLElement, box: number[]) {
   const a = element.getBoundingClientRect();
@@ -37,7 +31,7 @@ export function selectArtwork(root: HTMLElement, target: HTMLElement, url: strin
   if (figures.length && sheet) {
     const items = sheet.layers.map((part, i) => ({
       src: getAssetUrl(sheet.src), ratio: part.width / part.height, transparent: true,
-      upgrade: 'focus' in part && part.focus ? getAssetUrl(part.focus) : undefined,
+      upgrade: 'focus' in part && typeof part.focus === 'string' ? getAssetUrl(part.focus) : undefined,
       label: part.name, rotation: part.r,
       crop: [100 * part.left / sheet.width, 0, 100 * part.width / sheet.width, 100 * part.height / sheet.height],
       bounds: () => figures[i].getBoundingClientRect(),
@@ -70,11 +64,7 @@ export function selectArtwork(root: HTMLElement, target: HTMLElement, url: strin
     boxes.forEach((box,i) => {
       const [l,t,w,h] = box;
       if (x*100 >= l && x*100 <= l+w && y*100 >= t && y*100 <= t+h) index = items.length;
-      const season = name === 'four-seasons-cover.webp' && seasons[i];
-      items.push(season ? {
-        src: getAssetUrl('/works/editions-26/four-seasons-' + season[2] + '.webp'),
-        label: season, ratio: .75, bounds: () => area(img, box),
-      } : {
+      items.push({
         src, crop: box, ratio: ratio*w/h, bounds: () => area(img, box),
         label: panelLabels[name]?.[i],
       });

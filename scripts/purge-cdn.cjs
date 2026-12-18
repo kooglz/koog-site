@@ -1,6 +1,7 @@
 // Tencent CDN sits between Cloudflare and COS. Refresh only release entrypoints, never artwork.
 const crypto = require('node:crypto');
 const https = require('node:https');
+const {readdirSync} = require('node:fs');
 const {SECRET_ID, SECRET_KEY} = process.env;
 if (!SECRET_ID || !SECRET_KEY) throw new Error('Tencent CDN purge needs the existing deployment credentials.');
 const host='cdn.tencentcloudapi.com', service='cdn';
@@ -27,6 +28,15 @@ async function call(action,params) {
 }
 (async()=>{
   const paths=['/','/index.html','/sw.js','/sw-upgrade.js','/manifest.webmanifest','/registerSW.js','/content/works.json','/content/site.json','/admin/','/admin/index.html','/admin/config.yml','/admin/studio.js?v=20261101-1','/admin/studio.css?v=20261101-1','/admin/preview.css?v=20261101-1'];
+  for (const lang of ['cn','en']) {
+    for (const file of readdirSync('dist/share/'+lang)) {
+      if (/^[a-zA-Z0-9_-]+\.html$/.test(file)) paths.push('/share/'+lang+'/'+file);
+    }
+  }
+  // Each request must fit the status query below, including for larger portfolios.
+  for (let i=0; i<paths.length; i+=100) await refresh(paths.slice(i, i+100));
+})().catch(error=>{console.error(error.message);process.exitCode=1;});
+async function refresh(paths) {
   const result=await call('PurgeUrlsCache',{Urls:paths.map(path=>'https://www.koogdesign.top'+path)});
   console.log(`Tencent CDN purge submitted: ${paths.length} entrypoints. Task ${result.TaskId}`);
   for(let attempt=0;attempt<18;attempt++) {
@@ -37,4 +47,4 @@ async function call(action,params) {
     await new Promise(done=>setTimeout(done,5000));
   }
   throw new Error('Tencent CDN purge is still processing; check the task in the CDN console.');
-})().catch(error=>{console.error(error.message);process.exitCode=1;});
+}

@@ -1,7 +1,19 @@
 import sheets from './illustration-layers.json';
 import { getAssetUrl } from '../assetUrl';
 
-export function sheetFor(image: string) {
+interface FigureSheet {
+  src: string;
+  width: number;
+  height: number;
+  layers: {
+    x: number; y: number; r: number; left: number; width: number; height: number;
+    name: string[];
+    focus?: string;
+    loop?: { src: string; bounds: number[]; position?: { x: number; y: number; r: number } };
+  }[];
+}
+
+export function sheetFor(image: string): FigureSheet | undefined {
   const key = image.split('?')[0].split('/').pop() as keyof typeof sheets;
   if (!Object.hasOwn(sheets, key)) return undefined;
   // A replacement in the CMS must supersede the hand-arranged scene.

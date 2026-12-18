@@ -84,11 +84,6 @@
   outline-offset: 8px;
 }
 .project-card:active { transform: scale(0.985); }
-.project-card h4 { transition: color 220ms ease; }
-.project-card:focus-visible h4 { color: rgb(var(--accent)); }
-@media (hover: hover) {
-  .project-card:hover h4 { color: rgb(var(--accent)); }
-}
 @keyframes project-enter {
   from { opacity: 0; transform: translateY(14px); }
   to { opacity: 1; transform: translateY(0); }
@@ -103,33 +98,28 @@
   }
 }
 
-/* The symbol uses the same soft square silhouette as an installed app icon. */
-.brand-icon { border-radius: 24%; overflow: hidden; background: #000; box-shadow: 0 0 0 1px rgb(var(--ink) / .08); }
-.theme-toggle { display: grid; place-items: center; width: 36px; height: 36px; flex-shrink: 0; border: 1px solid rgb(var(--line)); border-radius: 8px; color: rgb(var(--body)); transition: color 180ms, border-color 180ms, background-color 180ms; }
-.theme-toggle:hover { color: rgb(var(--accent)); border-color: rgb(var(--accent)); background: rgb(var(--surface-alt)); }
 button:focus-visible, a:focus-visible { outline: 2px solid rgb(var(--accent)); outline-offset: 4px; }
-/* Motion stays close to the artwork: reveal, focus and a clear way into each project. */
-.reveal-item { transition: opacity 550ms ease var(--reveal-delay, 0ms), translate 550ms cubic-bezier(.22,.61,.36,1) var(--reveal-delay, 0ms), transform 220ms ease; }
-.reveal-pending { opacity: 0; translate: 0 18px; }
-.project-card-art { transition: box-shadow 350ms ease, border-color 350ms ease; }
-.project-card-image { transition: transform 650ms cubic-bezier(.22,.61,.36,1); }
-.project-card-action { position: absolute; right: 12px; bottom: 12px; display: flex; align-items: center; gap: 9px; padding: 10px 12px; background: rgb(var(--surface) / .96); color: rgb(var(--ink)); border-radius: 24px; font-size: 10px; font-weight: 700; letter-spacing: .08em; box-shadow: 0 3px 12px #0002; transition: opacity 220ms, transform 300ms, background-color 220ms, color 220ms; }
-.project-card-title { background-image: linear-gradient(rgb(var(--accent)), rgb(var(--accent))); background-size: 0% 1px; background-position: left bottom; background-repeat: no-repeat; transition: background-size 350ms ease; padding-bottom: 3px; }
-.project-card:focus-visible .project-card-action { background: #E61919; color: white; }
-.project-card:focus-visible .project-card-title { background-size: 100% 1px; }
+/* Only animate incoming content. Keep card buttons and their scroll anchors stationary. */
+@keyframes reveal-in {
+  from { opacity: .24; translate: 0 var(--reveal-lift, 14px); }
+  to { opacity: 1; translate: 0 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .reveal-enter {
+    animation: reveal-in 380ms cubic-bezier(.2,.72,.25,1) var(--reveal-delay, 0ms) backwards;
+  }
+  .project-card-details.reveal-enter, [data-reveal-copy] .reveal-enter {
+    --reveal-lift: 9px;
+    animation-duration: 300ms;
+  }
+  .reveal-enter:focus-within, button:focus-visible .reveal-enter {
+    opacity: 1 !important;
+    translate: none !important;
+  }
+}
 @media (hover: hover) and (pointer: fine) {
-  .project-card-action { opacity: 0; transform: translateY(8px); }
-  .project-card:hover .project-card-image, .project-card:focus-visible .project-card-image { transform: scale(1.035); }
-  .project-card:hover .project-card-art { box-shadow: 0 14px 32px #00000014; border-color: rgb(var(--ink) / .16); }
-  .project-card:hover .project-card-action, .project-card:focus-visible .project-card-action { opacity: 1; transform: translateY(0); background: #E61919; color: white; }
-  .project-card:hover .project-card-title { background-size: 100% 1px; }
+  .project-card:hover .project-card-art { box-shadow: 0 12px 26px rgb(var(--ink) / .08); }
 }
-@media (max-width: 767px), (hover: none) {
-  .project-card-action { opacity: 1; transform: none; padding: 7px; right: 8px; bottom: 8px; }
-  .project-card-action > span { display: none; }
-}
-nav button, nav a { transition: color 180ms, border-color 180ms, background-color 180ms, transform 180ms; }
-nav button:active, nav a:active { transform: scale(.96); }
 :root { view-transition-name: none; }
 .page-content { view-transition-name: page-content; }
 ::view-transition-old(page-content) { animation: page-out 130ms ease both; }
@@ -137,14 +127,5 @@ nav button:active, nav a:active { transform: scale(.96); }
 @keyframes page-out { to { opacity: 0; } }
 @keyframes page-in { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 @media (prefers-reduced-motion: reduce) {
-  .reveal-pending { opacity: 1; translate: none; }
   ::view-transition-old(page-content), ::view-transition-new(page-content) { animation: none; }
 }
-.theme-menu { position: relative; letter-spacing: normal; }
-.theme-toggle { position: relative; }
-.theme-auto-dot { position: absolute; right: 5px; bottom: 5px; width: 4px; height: 4px; border-radius: 50%; background: rgb(var(--accent)); }
-.theme-options { position: absolute; top: calc(100% + 10px); right: 0; z-index: 80; min-width: 170px; padding: 6px; border: 1px solid rgb(var(--line)); border-radius: 12px; background: rgb(var(--surface)); color: rgb(var(--ink)); box-shadow: 0 12px 40px #0002; animation: project-enter 160ms ease both; }
-.theme-options button { display: flex; align-items: center; gap: 10px; width: 100%; padding: 11px 12px; border-radius: 7px; font-size: 12px; font-weight: 500; text-transform: none; letter-spacing: normal; white-space: nowrap; }
-.theme-options button > span { flex: 1; text-align: left; }
-.theme-options button:hover, .theme-options button:focus-visible, .theme-options button[aria-checked="true"] { background: rgb(var(--surface-alt)); color: rgb(var(--accent)); }
-@media (max-width: 767px) { .theme-options { right: -70px; } }

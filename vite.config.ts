@@ -75,7 +75,8 @@ export default defineConfig({
       workbox: {
         importScripts: process.env.NODE_ENV === 'production' ? ['sw-upgrade.js'] : [],
         navigateFallbackDenylist: [/\/admin(?:\/|$)/],
-        globIgnores: ['**/admin/**'],
+        // Portfolio films stream on request. Keep the existing splash and artwork precache.
+        globIgnores: ['**/admin/**', 'films/*.mp4'],
         cacheId: 'koogdesign-v1.1.1', // 复用现有缓存，普通发布只按文件 revision 更新
         skipWaiting: true,
         clientsClaim: true,

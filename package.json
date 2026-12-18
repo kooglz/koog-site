@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/generate-media-revisions.mjs && npm run check-content && tsc -b && vite build && npm run check:image-cache",
+    "build": "npm run prepare:media && npm run check-content && tsc -b && vite build && node scripts/project-previews.mjs pages && npm run check:image-cache",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist",
     "lint": "eslint .",
@@ -18,7 +18,9 @@
     "deploy-site": "node scripts/publish-studio.mjs",
     "check-content": "node scripts/check-content.mjs",
     "check:image-cache": "node scripts/check-image-cache.mjs",
-    "predev": "node scripts/generate-media-revisions.mjs"
+    "test:share": "node --test scripts/test-project-previews.mjs",
+    "prepare:media": "node scripts/project-previews.mjs images && node scripts/generate-media-revisions.mjs",
+    "predev": "npm run prepare:media"
   },
   "dependencies": {
     "@tailwindcss/typography": "^0.5.19",

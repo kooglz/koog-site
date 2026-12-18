@@ -1,0 +1,127 @@
+/* All decoration stays in the artwork cell, below the actual cutouts and tap targets. */
+.hero-weather {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+  --thread: #fff8e5;
+  --core: #ffce54;
+  --detail: color-mix(in srgb, var(--glint) 68%, var(--glow));
+  color: var(--detail);
+}
+[data-theme="dark"] .hero-weather {
+  --detail: color-mix(in srgb, var(--glint) 86%, white);
+  --thread: #fff4cc;
+}
+.hero-weather svg { position: absolute; }
+.hero-weather .ornament, .hero-weather .crystal {
+  aspect-ratio: 1; translate: -50% -50%; overflow: visible;
+}
+.hero-glints { color: #fff; }
+.hero-accents .ornament:nth-child(2n) { color: var(--glint); }
+/* Limit the contrast of the whole print, including overlapping strokes.
+   The cream discs keep their darker ink in both colour schemes. */
+.hero-weather .medallion {
+  top: 50%; left: 50%; translate: -50% -50%; width: min(90cqw,90cqh);
+  aspect-ratio: 1; opacity: var(--print-alpha,.065); color: var(--plate,var(--glow));
+  /* Fade just the print; keep the paper, cutouts and rim at full strength. */
+  --ink-fade: radial-gradient(circle closest-side, transparent 5%, rgb(0 0 0 / .23) 30%, rgb(0 0 0 / .7) 65%, #000 100%);
+  -webkit-mask-image: var(--ink-fade);
+  mask-image: var(--ink-fade);
+}
+[data-theme="dark"] .medallion {
+  --plate: color-mix(in srgb, var(--glint) 48%, #fff4cc);
+  --inlay: #fff9e6;
+}
+.medallion[data-pattern="dragon"] { --plate: #a75522; --print-alpha: .056; }
+.medallion[data-pattern="ink"] { --plate: #703d28; --print-alpha: .043; }
+.medallion[data-pattern="horses"] { --plate: #986025; --inlay: #3c5ba6; --print-alpha: .056; }
+.medallion[data-pattern="wings"] { --print-alpha: .09; }
+.medallion[data-pattern="tea"] { --print-alpha: .09; }
+[data-theme="light"] .medallion[data-pattern="spring"] { --plate: #fa734a; }
+[data-theme="light"] .medallion[data-pattern="wings"] { --plate: #a86a25; }
+[data-theme="light"] .medallion[data-pattern="portrait"] { --inlay: #ae6518; }
+:is([data-scene="horses"],[data-scene="wings"],[data-scene="dragon"]) .hero-weather {
+  --detail: #e57845; --core: #a53721;
+}
+[data-scene="wings"] .hero-accents .mark-haitang:nth-child(2n) { color: #29978e; --core: #ffcd72; }
+[data-scene="spring"] .mark-haitang { --core: #f52872; }
+[data-scene="opera"] .hero-weather { --thread: #efa342; --detail: #de5076; }
+[data-scene="spring"] .hero-weather { --thread: #fff2b1; --detail: #ff7655; }
+[data-scene="tea"] .hero-weather { --detail: #4c9d8b; }
+[data-scene="tea"] .mark-steam { color: white; filter: drop-shadow(0 0 2px #389b9277); }
+[data-scene="cats"] .hero-weather { --detail: #f59e33; }
+[data-scene="geometry"] .hero-weather { --thread: #5770df; }
+[data-scene="animals"] .hero-weather { --detail: #54a047; }
+[data-scene="market"] .hero-weather { --detail: #fc519c; }
+[data-scene="horses"] .mark-knot { color: var(--detail); }
+.hero-weather .powder { top: -100%; left: 0; width: 100%; height: 200%; fill: white; }
+.hero-weather .crystal { color: white; filter: drop-shadow(0 1px 1px #528ac65e); }
+[data-theme="light"] .hero-weather .powder { fill: #90bfee; }
+[data-theme="light"] .hero-weather .near { fill: white; }
+[data-theme="light"] .hero-weather .crystal:nth-child(odd) { color: #83b9ea; filter: none; }
+[data-theme="dark"] .hero-weather .crystal:nth-child(odd) { color: #c9eeff; }
+@media (max-width: 767px) {
+  .hero-glints .ornament:nth-child(n+5), .hero-weather .crystal:nth-child(n+9) { display: none; }
+}
+
+@keyframes weather-in { from { opacity: 0; } }
+@keyframes powder-drift {
+  from { transform: translate3d(0, 0, 0); }
+  40% { transform: translate3d(3%, 20%, 0); }
+  75% { transform: translate3d(-1%, 37.5%, 0); }
+  to { transform: translate3d(0, 50%, 0); }
+}
+@keyframes crystal-drift {
+  0% { opacity: 0; transform: translate(0,-4cqh) rotate(0); }
+  12%,81% { opacity: .93; }
+  26% { transform: translate(-2cqw,24cqh) rotate(58deg) scaleX(.84); }
+  60% { transform: translate(2.5cqw,61cqh) rotate(136deg); }
+  100% { opacity: 0; transform: translate(-1cqw,104cqh) rotate(235deg) scaleX(.78); }
+}
+@keyframes light-pulse {
+  0%,100% { opacity: .33; transform: scale(.48) rotate(-12deg); }
+  48% { opacity: 1; transform: scale(1.12) rotate(7deg); }
+  65% { opacity: .84; transform: scale(.8) rotate(16deg); }
+}
+@keyframes fan-open {
+  from { opacity: .38; transform: scale(.52) rotate(-14deg); }
+  54% { opacity: 1; transform: scale(1) rotate(8deg); }
+  to { opacity: .38; transform: scale(.52) rotate(31deg); }
+}
+@keyframes drift-down {
+  from { transform: translate(-20%,-70%) rotate(-20deg); opacity: .3; }
+  48% { transform: translate(19%, 0) rotate(40deg); opacity: 1; }
+  to { transform: translate(-25%,98%) rotate(92deg); opacity: .3; }
+}
+@keyframes tea-vapour {
+  0% { opacity: 0; transform: translate(-15%,42%) scale(.55); }
+  43% { opacity: .95; transform: translate(4%,0) scale(.94); }
+  100% { opacity: 0; transform: translate(-18%,-60%) scale(1.22); }
+}
+@keyframes note-rise {
+  0% { opacity: 0; transform: translate(24%,84%) rotate(18deg) scale(.7); }
+  28%,68% { opacity: 1; }
+  56% { transform: translate(-22%,-26%) rotate(-12deg); }
+  100% { opacity: 0; transform: translate(5%,-100%) rotate(12deg) scale(.92); }
+}
+@keyframes medallion-turn { to { transform: rotate(1turn); } }
+@keyframes silk-trail { from { transform: translate(-10%,15%) rotate(-15deg); } to { transform: translate(8%,-12%) rotate(8deg); } }
+@keyframes soft-tap {
+  0%,75%,100% { transform: scale(.85) rotate(-8deg); }
+  28% { transform: translateY(-18%) scale(1.1) rotate(6deg); }
+  47% { transform: scale(.96); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .hero-weather { animation: weather-in .4s ease-out both; }
+  .hero-weather .powder { animation: powder-drift 10s linear -5s infinite; }
+  .hero-weather .near { animation-duration: 4.35s; animation-delay: -1s; }
+  .hero-weather .crystal { top: 0 !important; animation: crystal-drift linear infinite; }
+  .hero-weather .medallion { animation: medallion-turn 68s linear infinite; }
+  .hero-weather .ornament { animation: light-pulse 2.4s ease-in-out infinite; }
+  .hero-weather .mark-firework { animation: fan-open 1.95s ease-in-out infinite; }
+  .hero-weather :is(.mark-haitang,.mark-bloom,.mark-jade,.mark-knot,.mark-tiles,.mark-drum) { animation: medallion-turn 14s linear infinite; }
+  .hero-weather :is(.mark-leaf,.mark-petal) { animation: drift-down 3.1s ease-in-out infinite alternate; }
+  .hero-weather :is(.mark-paw,.mark-crescent) { animation: soft-tap 1.85s ease-in-out infinite; }
+  .hero-weather :is(.mark-note,.mark-heart) { animation: note-rise 2s ease-in-out infinite; }
+  .hero-weather .mark-steam { animation: tea-vapour 2.7s ease-in-out infinite; }
+  .hero-weather .mark-silk { animation: silk-trail 1.7s ease-in-out infinite alternate; }
+  .hero-carousel[data-playing="false"] .hero-weather svg { animation-play-state: paused; }
+}

@@ -1,0 +1,170 @@
+/* Only the bar and its open popover need to sample artwork behind the glass. */
+.site-nav {
+  --glass: 250 251 253;
+  --glass-rim: #fff;
+  --glass-alpha: .77;
+  --glass-shadow: 26 31 49;
+  --ease: cubic-bezier(.22,.72,.24,1);
+  position: fixed; z-index: 50;
+  top: max(env(safe-area-inset-top), 12px); inset-inline: 0; margin-inline: auto;
+  width: min(1232px, 100% - 48px); height: 66px;
+  padding-inline: 14px 11px;
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
+  border-radius: 23px; font: 650 14px/1.25 var(--font-base);
+  letter-spacing: normal;
+  transition: height .32s var(--ease), translate .32s var(--ease);
+}
+[data-theme=dark] .site-nav {
+  --glass: 32 33 38;
+  --glass-alpha: .81;
+  --glass-rim: #ffffff36;
+  --glass-shadow: 0 0 0;
+}
+.site-nav::before, .site-nav .theme-options, .nav-drawer {
+  background: linear-gradient(132deg, #ffffff12, transparent 28%, #acbce909 72%, #ffbfa712),
+              rgb(var(--glass) / .98);
+  border: 1px solid rgb(var(--ink) / .09);
+  box-shadow: inset 0 1px 1px var(--glass-rim), inset 0 -1px 1px rgb(var(--surface) / .36),
+              0 4px 16px -6px rgb(var(--glass-shadow) / .15);
+}
+@supports (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px)) {
+  @media (prefers-reduced-transparency: no-preference), not all and (prefers-reduced-transparency) {
+    .site-nav::before, .site-nav .theme-options, .nav-drawer {
+      background-color: rgb(var(--glass) / var(--glass-alpha));
+      -webkit-backdrop-filter: blur(20px) saturate(150%);
+      backdrop-filter: blur(20px) saturate(150%);
+    }
+  }
+}
+.site-nav::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
+  transition: box-shadow .3s, border-color .3s;
+}
+.site-nav[data-compact] { height: 56px; translate: 0 -4px; }
+.site-nav[data-compact]::before {
+  border-color: rgb(var(--ink) / .13);
+  box-shadow: inset 0 1px 1px var(--glass-rim), inset 0 -1px 1px rgb(var(--surface) / .52),
+    0 6px 22px -6px rgb(var(--glass-shadow) / .21);
+}
+.site-nav :is(button,a) {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 44px; min-width: 44px; border-radius: 99px; touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent; white-space: nowrap;
+  transition: transform .24s var(--ease), background-color .2s, color .2s;
+}
+.site-nav :is(button,a):active { transform: scale(.945); }
+.site-nav :focus-visible { outline-offset: 1px; }
+.brand-home { gap: 11px; }
+.brand-icon {
+  position: relative; display: grid; place-items: center; overflow: hidden;
+  width: 41px; aspect-ratio: 1; border-radius: 30%;
+  background: #050505; color: white; box-shadow: 0 1px 3px #0002, 0 0 0 1px rgb(var(--ink) / .1);
+  transition: transform .35s var(--ease);
+}
+.brand-icon::after {
+  content: ''; position: absolute; inset: 0; border-radius: inherit;
+  box-shadow: inset 0 1px 1px #fff6; background: linear-gradient(118deg, transparent 36%, #fff6 49%, transparent 62%) 105% 0 / 280% 100% no-repeat;
+}
+.brand-name {
+  display: grid; font: 900 22px/1 var(--font-en); letter-spacing: -.045em;
+  text-align: start; transition: transform .35s var(--ease); transform-origin: left;
+}
+.brand-name small { margin: 3px 0 0 1px; font: 750 10px/1 var(--font-en); letter-spacing: .285em; color: rgb(var(--accent)); }
+.site-nav[data-compact] .brand-icon { transform: scale(.88); }
+.site-nav[data-compact] .brand-name { transform: scale(.92); }
+.nav-pages, .nav-tools, .nav-settings { display: flex; align-items: center; }
+.nav-pages, .nav-settings {
+  background-color: rgb(var(--ink) / .045); border-radius: 99px; position: relative;
+  box-shadow: inset 0 1px 2px rgb(var(--ink) / .055), 0 1px 1px var(--glass-rim);
+}
+.nav-pages { display: grid; grid-template-columns: repeat(2,1fr); }
+.nav-pages button { padding-inline: 22px; z-index: 1; font-size: 13px; }
+.nav-pages::before {
+  content: ''; position: absolute; inset: 4px auto 4px 4px; width: calc(50% - 4px); border-radius: inherit;
+  background: rgb(var(--surface) / .9); border: 1px solid rgb(var(--ink) / .06);
+  box-shadow: 0 2px 5px rgb(var(--glass-shadow) / .09), inset 0 1px var(--glass-rim);
+  transition: transform .4s cubic-bezier(.2,.88,.26,1.08);
+}
+.site-nav:not([data-page=home]) .nav-pages::before { transform: translateX(100%); }
+.site-nav[data-page=detail] .nav-pages button:last-child,
+.site-nav [aria-current=page] { color: rgb(var(--accent)); }
+.nav-tools { justify-self: end; gap: 14px; }
+.nav-contact { gap: 9px; padding-inline: 19px; background: rgb(var(--ink)); color: rgb(var(--surface)); }
+.nav-contact svg { transition: transform .25s var(--ease); }
+.site-nav .nav-language { gap: 6px; padding-inline: 12px 15px; font: 700 12px/1 var(--font-base); }
+.nav-settings::before {
+  content: ''; position: absolute; top: 13px; left: 44px; height: 18px; width: 1px;
+  background: rgb(var(--ink) / .15); pointer-events: none;
+}
+.theme-menu { position: relative; }
+.theme-toggle { position: relative; color: rgb(var(--body)); }
+.theme-auto-dot { position: absolute; right: 9px; bottom: 10px; width: 4px; height: 4px; border-radius: 50%; background: rgb(var(--accent)); }
+.theme-options, .nav-drawer {
+  position: absolute; z-index: 2; top: calc(100% + 10px); border-radius: 20px;
+  max-height: calc(100dvh - 96px); overflow-y: auto; overscroll-behavior: contain;
+  animation: glass-open .28s var(--ease) both;
+}
+.theme-options { width: 174px; padding: 6px; left: -42px; }
+.site-nav .theme-options button, .nav-drawer button {
+  justify-content: flex-start; width: 100%; gap: 12px; padding-inline: 14px; border-radius: 14px;
+}
+.theme-options button { font-size: 13px; }
+.theme-options button > span { flex: 1; text-align: left; }
+.theme-options button[aria-checked=true] { background-color: rgb(var(--surface) / .88); }
+.theme-options button[aria-checked=true] svg { color: rgb(var(--accent)); }
+.site-nav .nav-menu-toggle, .nav-drawer { display: none; }
+@keyframes glass-open { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
+@keyframes logo-light { to { background-position: -5% 0; } }
+@media (hover: hover) and (pointer: fine) {
+  .brand-home:hover .brand-icon::after { animation: logo-light .75s var(--ease); }
+  .nav-contact:hover { background: #c51919; color: white; }
+  .nav-contact:hover svg { transform: translate(2px,-2px); }
+  .nav-pages button:hover, .nav-settings button:hover { color: rgb(var(--accent)); }
+}
+@media (min-width: 768px) and (max-width: 960px) {
+  .nav-tools { gap: 8px; }
+  .nav-pages button { padding-inline: 15px; }
+  .nav-contact { padding-inline: 14px; }
+}
+@media (max-width: 767px) {
+  .site-nav {
+    display: flex; justify-content: space-between; height: 56px;
+    width: calc(100% - 28px); top: max(env(safe-area-inset-top), 8px);
+    padding-inline: 9px 6px; border-radius: 20px;
+  }
+  .site-nav[data-compact] { height: 50px; translate: 0 -2px; }
+  .site-nav .brand-home { gap: 8px; }
+  .brand-icon { width: 35px; }
+  .brand-name { font-size: 19px; }
+  .brand-name small { font-size: 8.5px; letter-spacing: .29em; }
+  .nav-tools { gap: 8px; }
+  .nav-pages, .site-nav .nav-tools .nav-contact { display: none; }
+  .site-nav .nav-language { padding-inline: 9px 12px; gap: 4px; }
+  .site-nav .nav-menu-toggle {
+    position: relative; display: inline-flex; background: rgb(var(--ink)); color: rgb(var(--surface));
+  }
+  .nav-menu-toggle span {
+    position: absolute; width: 18px; height: 1.8px; border-radius: 2px;
+    background: currentColor; transform: translateY(-3px); transition: transform .26s var(--ease);
+  }
+  .nav-menu-toggle span + span { transform: translateY(3px); }
+  .nav-menu-toggle[aria-expanded=true] span { transform: rotate(45deg); }
+  .nav-menu-toggle[aria-expanded=true] span + span { transform: rotate(-45deg); }
+  .nav-drawer {
+    right: 0; display: grid; width: min(100%, 310px); gap: 3px; padding: 9px;
+  }
+  .nav-drawer button { justify-content: space-between; padding-inline: 15px; }
+  .nav-drawer [aria-current=page]::after { content: ''; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .nav-drawer .nav-contact { margin-top: 4px; }
+  .theme-options { left: auto; right: -72px; }
+}
+@media (max-width: 365px) {
+  .nav-tools { gap: 5px; }
+  .site-nav .nav-language svg { display: none; }
+  .site-nav .nav-language { padding: 0; }
+  .site-nav .project-back { padding-inline: 3px 8px; }
+}
+@media (max-width: 310px) {
+  .brand-name { display: none; }
+  .site-nav { width: calc(100% - 12px); }
+}

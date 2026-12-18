@@ -18,6 +18,7 @@ for (const work of content.works) {
   }
   if (work.detail_content?.full_desc) english(work.detail_content.full_desc_en, `${work.id}.full_desc_en`);
   asset(work.image, `${work.id}.image`);
+  asset(work.detail_content?.video, `${work.id}.video`);
   for (const [index, image] of (work.detail_content?.images || []).entries()) {
     asset(image.url, `${work.id}.images[${index}]`);
     if (image.alt) english(image.alt_en, `${work.id}.images[${index}].alt_en`);
@@ -25,6 +26,7 @@ for (const work of content.works) {
 }
 for (const [index, slide] of content.hero_images.entries()) {
   english(slide.alt_en, `hero_images[${index}].alt_en`);
+  if (slide.description) english(slide.description_en, "hero_images[" + index + "].description_en");
   asset(slide.image, `hero_images[${index}].image`);
   if (slide.project_id && !ids.has(String(slide.project_id))) errors.push(`Unknown hero project: ${slide.project_id}`);
 }

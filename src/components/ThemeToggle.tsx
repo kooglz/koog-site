@@ -16,9 +16,13 @@ export default function ThemeToggle({ mode, theme, language, onChange }: Props) 
   useEffect(() => {
     if (!open) return;
     container.current?.querySelector<HTMLButtonElement>('[aria-checked="true"]')?.focus();
-    const dismiss = (event: PointerEvent) => { if (!container.current?.contains(event.target as Node)) setOpen(false); };
+    const dismiss = (event: Event) => { if (!container.current?.contains(event.target as Node)) setOpen(false); };
     document.addEventListener('pointerdown', dismiss);
-    return () => document.removeEventListener('pointerdown', dismiss);
+    document.addEventListener('focusin', dismiss);
+    return () => {
+      document.removeEventListener('pointerdown', dismiss);
+      document.removeEventListener('focusin', dismiss);
+    };
   }, [open]);
   return <div ref={container} className="theme-menu" onKeyDown={event => {
     if (event.key === 'Escape') {setOpen(false);trigger.current?.focus();}

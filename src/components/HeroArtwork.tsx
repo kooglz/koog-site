@@ -2,7 +2,24 @@ import { useState, type CSSProperties } from 'react';
 import { sheetFor } from './heroAssets';
 import { getAssetUrl } from '../assetUrl';
 
-export default function HeroArtwork({ image, alt }: { image: string; alt: string }) {
+interface ArtworkProps {
+  image: string;
+  alt: string;
+  showcase?: 'playing' | 'paused';
+}
+
+// Register each transparent loop against the static figure's visible bounds.
+// Keep the high-resolution sprite in place until the motion file has decoded.
+function CharacterLoop({src, bounds}: {src: string; bounds: number[]}) {
+  const [left, top, width, height] = bounds;
+  return <img className="figure-loop" src={getAssetUrl(src)} alt="" draggable={false}
+    decoding="async" fetchPriority="low"
+    style={{left:left+'%',top:top+'%',width:width+'%',height:height+'%'}}
+    onLoad={e=>e.currentTarget.classList.add('is-ready')}
+    onError={e=>e.currentTarget.classList.remove('is-ready')}/>;
+}
+
+export default function HeroArtwork({ image, alt, showcase }: ArtworkProps) {
   const [error, setError] = useState(false);
   const sheet = sheetFor(image);
   if (!sheet || error) return (
@@ -11,27 +28,40 @@ export default function HeroArtwork({ image, alt }: { image: string; alt: string
     </span>
   );
 
-  // All figures in the scene share one versioned WebP request. The last is the lead.
   const src = getAssetUrl(sheet.src);
+  // The carousel uses all the stills. The project player keeps its own cast
+  // and positions even while paused, so the figures never jump on resume.
+  const layers = showcase ? sheet.layers.filter(layer => layer.loop) : sheet.layers;
   return (
     <span className="paper-scene" role="img" aria-label={alt}>
-      {sheet.layers.map(({x, y, r, left, width, height}, i) => (
-        <span key={i} className="paper-figure" style={{
-          left: (x - width / 2) / 12 + '%', top: (y - height / 2) / 10 + '%',
-          width: width / 12 + '%', height: height / 10 + '%', rotate: r + 'deg',
-          '--delay': (i === sheet.layers.length - 1 ? 40 : 85 + i * 18) + 'ms',
-          '--tilt': (x < 600 ? -1 : 1) * 2.5 + 'deg',
-        } as CSSProperties}>
-          <span className="figure-window">
-            <img src={src} alt="" draggable={false} decoding="async" fetchPriority="high"
-              onError={() => setError(true)} style={{
-                width: 100 * sheet.width / width + '%', height: 100 * sheet.height / height + '%',
-                left: -100 * left / width + '%',
-              }} />
+      {layers.map((layer, i) => {
+        const {left,width,height} = layer;
+        const {x,y,r} = (showcase && layer.loop?.position) || layer;
+        const lead = i === layers.length - 1;
+        return (
+          <span key={i} className="paper-figure" style={{
+            left: (x - width / 2) / 12 + '%', top: (y - height / 2) / 10 + '%',
+            width: width / 12 + '%', height: height / 10 + '%', rotate: r + 'deg',
+            '--delay': (lead ? 40 : 85 + i * 18) + 'ms',
+            '--phase': -(i * .37) + 's',
+            '--tilt': (x < 600 ? -1 : 1) * 2.5 + 'deg',
+            '--origin-x': ((600-x)/32) + '%',
+            '--origin-y': ((500-y)/28) + '%',
+          } as CSSProperties}>
+            <span className="figure-media">
+              <span className="figure-window">
+                <img src={src} alt="" draggable={false} decoding="async" fetchPriority="high"
+                  onError={() => setError(true)} style={{
+                    width: 100 * sheet.width / width + '%', height: 100 * sheet.height / height + '%',
+                    left: -100 * left / width + '%',
+                  }} />
+              </span>
+              {showcase === 'playing' && layer.loop && <CharacterLoop {...layer.loop}/>}
+            </span>
+            <span className="figure-hit" />
           </span>
-          <span className="figure-hit" />
-        </span>
-      ))}
+        );
+      })}
     </span>
   );
 }
