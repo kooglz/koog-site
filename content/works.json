@@ -7,10 +7,16 @@
       "project_id": "warm-snow"
     },
     {
-      "image": "/works/editions-26/hero-dragon.webp",
-      "alt": "龙生九子",
-      "alt_en": "Nine Sons of the Dragon",
-      "project_id": "nine-dragons"
+      "image": "/works/editions-26/rooftops-cover.webp",
+      "alt": "故宫屋脊十兽",
+      "alt_en": "Ten Roof Guardians",
+      "project_id": "rooftops"
+    },
+    {
+      "image": "/works/beijing-26/winter-blooms.webp",
+      "alt": "四季团花 · 冬",
+      "alt_en": "Winter Chrysanthemums",
+      "project_id": "winter-blooms"
     },
     {
       "image": "/works/editions-26/spring-box-cover.webp",
@@ -19,34 +25,12 @@
       "project_id": "spring-box"
     },
     {
-      "image": "/works/editions-26/hero-sheep.webp",
-      "alt": "羊羊有个性",
-      "alt_en": "A Flock of Personalities",
-      "project_id": "sheep-club"
-    },
-    {
-      "image": "/works/editions-26/snowman-cover.webp",
-      "alt": "雪人的圣诞礼物",
-      "alt_en": "A Christmas Gift for the Snowman",
-      "project_id": "snowman"
-    },
-    {
-      "image": "/works/editions-26/hero-tiger.webp",
-      "alt": "一张牛皮怎么演戏？",
-      "alt_en": "A Tiger Made of Light",
-      "project_id": "shadow-tiger"
-    },
-    {
       "image": "/works/editions-26/hero-duck.webp",
       "alt": "烫头鸭入冬篇",
       "alt_en": "Winter with Tangtouya",
-      "project_id": "tangtouya-ip"
-    },
-    {
-      "image": "/works/editions-26/four-seasons-cover.webp",
-      "alt": "东方四季",
-      "alt_en": "Four Seasons",
-      "project_id": "four-seasons"
+      "project_id": "tangtouya-ip",
+      "description": "裹紧围巾，伸手接雪。烫头鸭的冬天，从第一片雪花开始。",
+      "description_en": "Scarf on, wing out. Tangtouya catches the first snowflake of winter."
     },
     {
       "image": "/works/editions-26/happiness-market-backdrop.webp",
@@ -55,16 +39,12 @@
       "project_id": "happiness-market"
     },
     {
-      "image": "/works/editions-26/nanjing-ducks-cover.webp",
-      "alt": "南京慢慢逛鸭",
-      "alt_en": "A Duck’s Guide to Nanjing",
-      "project_id": "nanjing-ducks"
-    },
-    {
       "image": "/works/ip-20261031/tangtouya-cover.jpg",
       "alt": "烫头鸭",
       "alt_en": "Tangtouya",
-      "project_id": "tangtouya-ip"
+      "project_id": "tangtouya-ip",
+      "description": "打鼓、弹琴、跟着节拍摇摆，烫头鸭的兴趣班开课了。",
+      "description_en": "Drums, guitar and a little sway. It’s music class with Tangtouya."
     },
     {
       "image": "/works/ip-20261031/museum-cover.jpg",
@@ -100,7 +80,9 @@
       "image": "/works/frame-12522.jpg",
       "alt": "几何马",
       "alt_en": "Geometric Horses",
-      "project_id": "horse-shapes"
+      "project_id": "horse-shapes",
+      "description": "用方块拼出马身，给马鞍添上圆点和条纹。",
+      "description_en": "Blocks form the horses. Spots and stripes finish their saddles."
     },
     {
       "image": "/works/vffd11.jpg",
@@ -112,7 +94,9 @@
       "image": "/works/s2c2ds.jpg",
       "alt": "飞燕与云马",
       "alt_en": "A Horse and Swallows",
-      "project_id": "horse-shapes"
+      "project_id": "horse-shapes",
+      "description": "一圈飞燕绕着云纹，把马儿腾空的瞬间留在画里。",
+      "description_en": "A ring of swallows frames a horse in mid-leap among curling clouds."
     },
     {
       "image": "/works/fr4degv.jpg",
@@ -130,7 +114,9 @@
       "image": "/works/mawen.jpg",
       "alt": "马纹图谱",
       "alt_en": "Equine Motifs",
-      "project_id": "horse-shapes"
+      "project_id": "horse-shapes",
+      "description": "顺着马鬃、马鞍和长尾的弧度，画出四匹马各自的纹样。",
+      "description_en": "Four horses, each with a pattern that follows its mane, saddle and tail."
     }
   ],
   "works": [
@@ -180,7 +166,8 @@
         ]
       },
       "image": "/works/editions-26/warm-snow-cover.webp",
-      "independent": true
+      "independent": true,
+      "discipline": "character"
     },
     {
       "year": "2026",
@@ -207,7 +194,52 @@
         ]
       },
       "image": "/works/editions-26/nine-dragons-cover.webp",
-      "independent": true
+      "independent": true,
+      "discipline": "illustration"
+    },
+    {
+      "id": "winter-blooms",
+      "title": "怡宝 · 四季团花之冬",
+      "title_en": "C’estbon · Winter Chrysanthemums",
+      "image": "/works/beijing-26/winter-blooms.webp",
+      "year": "2026",
+      "client": "怡宝 · 菊花纹样共创计划",
+      "client_en": "C’estbon · Chrysanthemum Pattern Project",
+      "collaboration": true,
+      "category": "品牌插画 / 小红书短片",
+      "category_en": "Brand Illustration / Xiaohongshu Film",
+      "description": "从一朵杭白菊，画到一只冬日礼盒。",
+      "description_en": "A winter gift box begins with a single chrysanthemum.",
+      "detail_content": {
+        "show_cover": false,
+        "video": "/films/winter-blooms-863e8c8c1eb7.mp4",
+        "full_desc": "### 花蕊的金色从哪儿来？\n\n玉白的花瓣配青绿的叶子，还差一点暖色。我们从杯里的菊花茶取了灵感，把浅金色点在花心和菱形边框上。\n\n### 短片里能看到什么？\n\n65 秒里，从画第一条线、试配色，到把团花印在信封贴、纸袋和礼盒上，能看到一朵花如何变成一套纸品。",
+        "full_desc_en": "### Where did the gold come from?\n\nThe ivory petals and jade leaves needed a touch of warmth. The colour of chrysanthemum tea inspired the fine gold accents on the flower and its diamond border.\n\n### What does the film show?\n\nIn 65 seconds, the drawing moves from a first line through colour tests to an envelope seal, a paper bag and a gift box.",
+        "images": [
+          {
+            "url": "/works/beijing-26/winter-bloom.webp",
+            "width": 720,
+            "height": 960,
+            "alt": "短片中的杭白菊特写",
+            "alt_en": "A chrysanthemum in the opening sequence"
+          },
+          {
+            "url": "/works/beijing-26/winter-tea.webp",
+            "width": 720,
+            "height": 960,
+            "alt": "片中画桌旁的至本清润菊花茶",
+            "alt_en": "Chrysanthemum tea on the drawing desk"
+          },
+          {
+            "url": "/works/beijing-26/winter-box.webp",
+            "width": 1200,
+            "height": 1600,
+            "alt": "成片中展示的纸袋和礼盒",
+            "alt_en": "The paper bag and gift box in the finished film"
+          }
+        ]
+      },
+      "discipline": "film"
     },
     {
       "year": "2026",
@@ -255,186 +287,8 @@
         ]
       },
       "image": "/works/editions-26/spring-box-cover.webp",
-      "independent": true
-    },
-    {
-      "year": "2026",
-      "client": "KOOG DESIGN · 自主创作",
-      "client_en": "KOOG DESIGN · Independent project",
-      "id": "snowman",
-      "title": "雪人的圣诞礼物",
-      "title_en": "A Christmas Gift for the Snowman",
-      "description": "翘翘羊和烫头鸭给雪人准备了一份礼物，我们把故事画成七页竖版绘本。",
-      "description_en": "A seven-page Christmas picture book follows two friends and a secret gift.",
-      "category": "绘本 / 蜡笔插画",
-      "category_en": "Picture Book / Crayon Illustration",
-      "detail_content": {
-        "full_desc": "### 怎么让孩子猜到礼物是什么？\n\n在打蝴蝶结那一页，我们让一小截红白流苏露在盒子外面。等围巾绕上雪人的脖子，孩子就能认出那两种颜色。\n\n### 为什么画成竖版？\n\n想让家长在手机上也能一页页讲给孩子听。每页只画一个动作，从挂星星、做姜饼，一直讲到窗边道晚安。",
-        "full_desc_en": "### What gives the surprise away?\n\nA little red and white fringe peeks out as the friends tie the bow. Children can look for the same colors when the snowman puts on the scarf.\n\n### Why use a vertical format?\n\nWe wanted parents to read the story from a phone. Each page shows one moment, from topping the tree and baking gingerbread to waving goodnight.",
-        "images": [
-          {
-            "url": "/works/editions-26/snowman-opening.webp",
-            "alt": "绘本封面，翘翘羊和烫头鸭带着系上红蝴蝶结的圣诞树走过雪地",
-            "alt_en": "Qiaoqiao and Tangtouya cross the snow with a Christmas tree tied with a red bow",
-            "width": 1536,
-            "height": 2048
-          },
-          {
-            "url": "/works/editions-26/snowman-01.webp",
-            "alt": "烫头鸭扶着梯子，翘翘羊把星星放上树尖",
-            "alt_en": "Tangtouya steadies a ladder as Qiaoqiao places a star atop the tree",
-            "width": 1536,
-            "height": 2048
-          },
-          {
-            "url": "/works/editions-26/snowman-02.webp",
-            "alt": "两个伙伴在厨房里用星形模具做姜饼",
-            "alt_en": "The two friends cut out gingerbread stars in the kitchen",
-            "width": 1536,
-            "height": 2048
-          },
-          {
-            "url": "/works/editions-26/snowman-03.webp",
-            "alt": "烫头鸭给绿礼盒打结，围巾的一角露在外面",
-            "alt_en": "Tangtouya ties a bow around a green box with a corner of the scarf peeking out",
-            "width": 1536,
-            "height": 2048
-          },
-          {
-            "url": "/works/editions-26/snowman-04.webp",
-            "alt": "两个伙伴裹着格子毯，在窗边喝热可可看雪",
-            "alt_en": "The friends share a plaid blanket and hot cocoa as they watch the snow",
-            "width": 1536,
-            "height": 2048
-          },
-          {
-            "url": "/works/editions-26/snowman-05.webp",
-            "alt": "翘翘羊给雪人安上胡萝卜鼻子，烫头鸭举着树枝",
-            "alt_en": "Qiaoqiao fits a carrot nose on the snowman as Tangtouya holds a twig",
-            "width": 1536,
-            "height": 2048
-          },
-          {
-            "url": "/works/editions-26/snowman-06.webp",
-            "alt": "红白条纹围巾从绿盒子里一直绕到雪人的脖子上",
-            "alt_en": "A red and white scarf winds from the gift box around the snowman’s neck",
-            "width": 1536,
-            "height": 2048
-          },
-          {
-            "url": "/works/editions-26/snowman-07.webp",
-            "alt": "翘翘羊和烫头鸭从亮着灯的窗口向雪人道晚安",
-            "alt_en": "The friends wish the snowman good night from a glowing window",
-            "width": 1536,
-            "height": 2048
-          }
-        ]
-      },
-      "image": "/works/editions-26/snowman-cover.webp",
-      "independent": true
-    },
-    {
-      "year": "2026",
-      "client": "KOOG DESIGN · 自主创作",
-      "client_en": "KOOG DESIGN · Independent project",
-      "id": "nanjing-ducks",
-      "title": "南京慢慢逛鸭",
-      "title_en": "A Duck’s Guide to Nanjing",
-      "description": "一家三口逛南京，沿途的小吃画进漫画，南京话做成聊天表情。",
-      "description_en": "A duck family’s outing inspired a Nanjing food comic and local dialect stickers.",
-      "category": "城市漫画 / 角色设计",
-      "category_en": "City Comics / Character Design",
-      "detail_content": {
-        "full_desc": "### 怎么画出南京人的日常？\n\n让小鸭在仙鹤街带路。它没记住怎么走，倒把小笼包和桂花糖芋苗都画进了带路本。\n\n### 方言表情怎么用？\n\n夸人「来斯」时，小鸭竖起大拇指。回一句「阿是啊」时，它就歪头摊手。看动作也能懂这句话的语气。",
-        "full_desc_en": "### What makes the story feel local?\n\nOn Xianhe Street, the little duck draws soup dumplings and sweet taro with osmanthus in the notebook meant for directions.\n\n### How do the stickers convey the dialect?\n\nA thumbs-up says “Nice work!” A tilted head and open wings ask “Really?” The gesture carries the tone even if the words are unfamiliar.",
-        "images": [
-          {
-            "url": "/works/editions-26/nanjing-ducks-opening.webp",
-            "alt": "小鸭宣布由自己带路，摊开空白的带路本",
-            "alt_en": "A duck volunteers to lead the way and opens a blank notebook",
-            "width": 1536,
-            "height": 2048
-          },
-          {
-            "url": "/works/editions-26/nanjing-ducks-01.webp",
-            "alt": "一家三口在仙鹤街吃早饭，小鸭把小笼包画进本子",
-            "alt_en": "The family stops for breakfast on Xianhe Street and the duck sketches soup dumplings",
-            "width": 1536,
-            "height": 2048
-          },
-          {
-            "url": "/works/editions-26/nanjing-ducks-02.webp",
-            "alt": "小鸭又画了桂花糖芋苗，举起画成菜单的带路本",
-            "alt_en": "The duck adds sweet taro and holds up a notebook that now looks like a menu",
-            "width": 1536,
-            "height": 2048
-          },
-          {
-            "url": "/works/editions-26/nanjing-ducks-04.webp",
-            "alt": "南京话篇，四只鸭分别演示来斯、摆的一米、恩正和阿是啊",
-            "alt_en": "Four ducks illustrate Nanjing phrases for praise and surprise",
-            "width": 1536,
-            "height": 2048
-          },
-          {
-            "url": "/works/editions-26/nanjing-ducks-05.webp",
-            "alt": "有话，让鸭接。两只鸭击掌，下面三只鸭做出不同回应",
-            "alt_en": "Two ducks high-five above three different replies in sticker form",
-            "width": 1536,
-            "height": 2048
-          }
-        ]
-      },
-      "image": "/works/editions-26/nanjing-ducks-cover.webp",
-      "independent": true
-    },
-    {
-      "year": "2026",
-      "client": "KOOG DESIGN · 自主创作",
-      "client_en": "KOOG DESIGN · Independent project",
-      "id": "four-seasons",
-      "title": "东方四季",
-      "title_en": "Four Seasons",
-      "description": "同一个背影，配上玉兰、荷叶、银杏和红梅，画成四季系列插画。",
-      "description_en": "One figure, four seasonal portraits, from spring magnolias to winter plum blossoms.",
-      "category": "人物插画 / 四季",
-      "category_en": "Figure Illustration / Seasons",
-      "detail_content": {
-        "full_desc": "### 为什么只画背影？\n\n想把目光留给季节的变化。夏天，手里的团扇和身后的荷叶一样圆。到了冬天，她收起衣袖，低头看雪。\n\n### 四张画怎么搭配？\n\n单张竖图适合做时令海报或手机壁纸。四张并排，从春天的浅绿到冬天的雪蓝，就有了一整年的颜色。",
-        "full_desc_en": "### Why show the figure from behind?\n\nIt draws attention to the seasons. In summer, a round fan echoes the lotus leaf. In winter, she draws in her sleeves and looks down at the snow.\n\n### How can the set be used?\n\nEach portrait works as a seasonal poster or phone wallpaper. Side by side, the colors move from spring green to winter blue.",
-        "images": [
-          {
-            "url": "/works/editions-26/four-seasons-opening.webp",
-            "alt": "春，浅绿衣衫的女子手持玉兰，身后花瓣层叠",
-            "alt_en": "Spring, a woman in pale green holds a magnolia among overlapping petals",
-            "width": 1200,
-            "height": 1600
-          },
-          {
-            "url": "/works/editions-26/four-seasons-01.webp",
-            "alt": "夏，女子背对观者，手中团扇映着一片大荷叶",
-            "alt_en": "Summer, a round fan echoes the large lotus leaf behind a woman seen from the back",
-            "width": 1600,
-            "height": 2133
-          },
-          {
-            "url": "/works/editions-26/four-seasons-02.webp",
-            "alt": "秋，女子扬起衣袖迎向金黄的银杏叶",
-            "alt_en": "Autumn, a woman lifts a flowing sleeve toward golden ginkgo leaves",
-            "width": 1600,
-            "height": 2133
-          },
-          {
-            "url": "/works/editions-26/four-seasons-03.webp",
-            "alt": "冬，蓝衣背影立在落雪和红梅下",
-            "alt_en": "Winter, a figure in blue beneath falling snow and red plum blossoms",
-            "width": 1600,
-            "height": 2133
-          }
-        ]
-      },
-      "image": "/works/editions-26/four-seasons-cover.webp",
-      "independent": true
+      "independent": true,
+      "discipline": "branding"
     },
     {
       "title": "ORÉ3 珠宝品牌字标",
@@ -488,7 +342,9 @@
       "title_en": "ORÉ3 · Jewelry Wordmark",
       "category_en": "Brand Identity / E-commerce",
       "client_en": "ORÉ3 Jewelry",
-      "description_en": "We designed the ORÉ3 wordmark for the enamel jewelry brand’s online store."
+      "description_en": "We designed the ORÉ3 wordmark for the enamel jewelry brand’s online store.",
+      "discipline": "branding",
+      "collaboration": true
     },
     {
       "year": "2026",
@@ -599,12 +455,70 @@
         "show_cover": false
       },
       "image": "/works/editions-26/happiness-market-cover.webp",
-      "collaboration": true
+      "collaboration": true,
+      "discipline": "event"
+    },
+    {
+      "id": "7",
+      "title": "镇魂街十五周年展",
+      "title_en": "Rakshasa Street · 15th Anniversary",
+      "year": "2025",
+      "collaboration": true,
+      "discipline": "event",
+      "category": "展览主视觉 / 会场物料",
+      "category_en": "Exhibition Identity / Event Graphics",
+      "client": "哔哩哔哩 bilibili",
+      "client_en": "bilibili",
+      "description": "为百联 ZX 造趣场的《镇魂街》十五周年「破界之焰」纪念展设计海报、门贴和证件。",
+      "description_en": "Posters, glass door graphics and passes for the 15th anniversary exhibition at Bailian ZX in Shanghai.",
+      "image": "/works/events/anniversary-cover.webp",
+      "detail_content": {
+        "show_cover": false,
+        "full_desc": "### 横竖两张海报怎么排？\n\n竖版把展名放在街景上方，人物从底部出场，烟花之间正好留给展期。换到商场横屏，左边放展讯，右边让人物并肩站开。\n\n### 在展厅入口能看到什么？\n\n我们把群像拆到几扇玻璃门上，让观众穿过画面走进展厅。嘉宾证和工作证沿用街景，用红、白两种字区分。\n\n[查看《镇魂街》动画官方现场回顾](https://www.bilibili.com/opus/1062008170926309413)",
+        "full_desc_en": "### How does the poster change on a wide display?\n\nOn the tall poster, fireworks frame the dates above the cast. The wider layout puts the title and dates on the left and gives the characters the full right side.\n\n### Where else does the artwork appear?\n\nWe split the cast across the glass doors so visitors could walk through the scene. Red and white lettering distinguish guest passes from staff badges.\n\n[See the official exhibition recap](https://www.bilibili.com/opus/1062008170926309413)",
+        "images": [
+          {
+            "url": "/works/events/anniversary-wide.webp",
+            "width": 2100,
+            "height": 1181,
+            "alt": "纪念展横版主视觉，展讯与角色分列左右",
+            "alt_en": "Landscape key visual with event details to the left and the cast to the right"
+          },
+          {
+            "url": "/works/events/anniversary-portrait.webp",
+            "width": 1166,
+            "height": 2100,
+            "alt": "纪念展竖版海报，展期与地址放在烟花之间",
+            "alt_en": "Vertical poster with dates and location framed by fireworks"
+          },
+          {
+            "url": "/works/events/anniversary-door.webp",
+            "width": 1828,
+            "height": 1005,
+            "alt": "玻璃门贴设计效果，三扇门分别对应角色与展名",
+            "alt_en": "Entrance decal mockup across three glass doors"
+          },
+          {
+            "url": "/works/events/anniversary-guest.webp",
+            "width": 960,
+            "height": 1440,
+            "alt": "嘉宾证，红字配墨色笔触",
+            "alt_en": "Guest pass with red lettering on black brushstrokes"
+          },
+          {
+            "url": "/works/events/anniversary-staff.webp",
+            "width": 960,
+            "height": 1440,
+            "alt": "工作证，以白字区分证件用途",
+            "alt_en": "Staff pass distinguished by its white lettering"
+          }
+        ]
+      }
     },
     {
       "id": "tangtouya-ip",
       "title": "烫头鸭 · IP形象设计",
-      "category": "IP形象 / Character Design",
+      "category": "角色设计 / 表情包",
       "client": "KOOG DESIGN · 原创IP",
       "year": "2026",
       "image": "/works/editions-26/tangtouya-ip-cover.webp",
@@ -651,37 +565,11 @@
         "full_desc_en": "### What makes the duck easy to spot in a chat?\n\nBlack curls, three white tufts and bright orange cheeks give it away, even when only half a face peeks around a door.\n\n### How are the sticker sets organized?\n\nGreetings, thank-yous and hugs belong to the everyday set. A second collection follows the duck through bead crafts, knitting and birdwatching."
       },
       "title_en": "Tangtouya · Character Design",
-      "category_en": "Character Design / Original IP",
+      "category_en": "Character Design / Stickers",
       "client_en": "KOOG DESIGN · Original IP",
       "description_en": "A coffee for a slow morning, a hug for a friend. These duck stickers say it for you.",
-      "independent": true
-    },
-    {
-      "year": "2026",
-      "client": "KOOG DESIGN · 自主创作",
-      "client_en": "KOOG DESIGN · Independent project",
-      "id": "sheep-club",
-      "title": "羊羊有个性",
-      "title_en": "A Flock of Personalities",
-      "category": "角色设计 / 插画",
-      "category_en": "Character Design & Illustration",
-      "description": "十三只小羊长着一样的蓝角，光看站姿就知道谁急、谁慢、谁最倔。",
-      "description_en": "Thirteen blue-horned sheep, each with a pose that gives its personality away.",
-      "detail_content": {
-        "full_desc": "### 怎样把性格画出来？\n\n慢慢羊低头想事情，倔强羊抱起前蹄，冲冲羊把两只前蹄伸直，恨不得先跑出画面。\n\n### 分开用，还像一家人吗？\n\n蓝羊角和粉色描边始终保留。单只可以做心情贴纸，十三只排在一起，就成了一张性格图鉴。",
-        "full_desc_en": "### How does a pose show personality?\n\nOne sheep lowers its head in thought, another folds its front legs in protest, and the eager one stretches forward as if racing off the page.\n\n### What holds the set together?\n\nBlue horns and pink outlines tie the sheep together. Each can be a mood sticker, while the group makes a playful personality chart.",
-        "images": [
-          {
-            "url": "/works/editions-26/sheep-collection.webp",
-            "alt": "冲冲羊领跑，翘翘羊、慢慢羊等十三只羊的造型与动作",
-            "alt_en": "Chongchong leads the charge in a chart of all thirteen sheep, including Qiaoqiao and Manman",
-            "width": 1600,
-            "height": 1840
-          }
-        ]
-      },
-      "image": "/works/editions-26/sheep-club-cover.webp",
-      "independent": true
+      "independent": true,
+      "discipline": "character"
     },
     {
       "year": "2026",
@@ -750,12 +638,13 @@
         ]
       },
       "image": "/works/editions-26/twelve-rams-cover.webp",
-      "independent": true
+      "independent": true,
+      "discipline": "craft"
     },
     {
       "id": "museum-showstoppers",
       "title": "博物馆的显眼包 · 馆藏IP系列",
-      "category": "文创插画 / Cultural IP",
+      "category": "角色设计 / 博物馆文创",
       "client": "KOOG DESIGN · 自主创作",
       "year": "2026",
       "image": "/works/editions-26/museum-showstoppers-cover.webp",
@@ -823,15 +712,80 @@
         "full_desc_en": "### How do the objects stay recognizable?\n\nThe eagle vessel keeps its sturdy shape as it lifts a foot. The owl vessel’s circular markings become a pair of wide eyes.\n\n### Where could the characters appear?\n\nEach portrait could be paired with its object name on a learning card. The laughing drummer could also make a chat sticker. KOOG developed this series independently of the museums."
       },
       "title_en": "Museum Showstoppers · Collection-Inspired Characters",
-      "category_en": "Cultural Illustration / Character Design",
+      "category_en": "Character Design / Museum Collections",
       "client_en": "KOOG DESIGN · Independent project",
       "description_en": "Museum objects come to life in this independent character series.",
-      "independent": true
+      "independent": true,
+      "discipline": "character"
+    },
+    {
+      "id": "zx-summer",
+      "title": "百联 ZX 造趣场 · 暑期特别季",
+      "title_en": "Bailian ZX · Summer Festival",
+      "year": "2025",
+      "collaboration": true,
+      "discipline": "event",
+      "category": "活动视觉延展 / 商场屏幕与印刷品",
+      "category_en": "Event Graphics / Screens and Print",
+      "client": "上海百联 ZX 造趣场",
+      "client_en": "Bailian ZX Shanghai",
+      "description": "把夏日海滩主题延展到商场屏幕、小程序入口和一张可以带走的集章卡。",
+      "description_en": "A seaside theme for mall screens, a mini-program and a stamp card to take home.",
+      "image": "/works/events/zx-summer-cover.webp",
+      "detail_content": {
+        "show_cover": false,
+        "full_desc": "### 路过商场，最先要看清什么？\n\n横屏把日期和楼层放在中间，人物靠右。入口竖屏留更多空间给活动名，让人从走廊远处也能认出来。\n\n### 拿在手里的集章卡怎么排？\n\n正面写清参与规则，背面留出六个盖章的位置。海浪和蓝色标题从屏幕一路跟到纸上。",
+        "full_desc_en": "### What should be legible from the corridor?\n\nThe wide screen puts the date and location in the middle, with the character on the right. The vertical display gives the event name more space.\n\n### How does the card work?\n\nInstructions go on the front and six spaces for stamps on the back. The waves and blue lettering carry over from the displays.",
+        "images": [
+          {
+            "url": "/works/events/zx-summer-display.webp",
+            "width": 1579,
+            "height": 705,
+            "alt": "暑期特别季横版商场屏幕画面，标明6月27日至29日与B1造趣领域",
+            "alt_en": "Wide mall screen for the June 27–29 event in the B1 event space"
+          },
+          {
+            "url": "/works/events/zx-summer-entrance.webp",
+            "width": 2200,
+            "height": 1650,
+            "alt": "造趣领域入口竖屏应用示意",
+            "alt_en": "Entrance screen mock-up for the B1 event space"
+          },
+          {
+            "url": "/works/events/zx-summer-cover.webp",
+            "width": 1650,
+            "height": 2200,
+            "alt": "百联ZX造趣场暑期特别季竖版主视觉",
+            "alt_en": "Vertical key visual for ZX FES Summer at Bailian ZX"
+          },
+          {
+            "url": "/works/events/zx-summer-card.webp",
+            "width": 2200,
+            "height": 1551,
+            "alt": "A5 集章卡正面的活动规则",
+            "alt_en": "Event rules on the front of the A5 stamp card"
+          },
+          {
+            "url": "/works/events/zx-summer-card-back.webp",
+            "width": 2200,
+            "height": 1551,
+            "alt": "A5 集章卡背面的六格集章区和活动时间",
+            "alt_en": "Six stamp spaces and the event schedule on the reverse of the A5 card"
+          },
+          {
+            "url": "/works/events/zx-summer-app.webp",
+            "width": 750,
+            "height": 794,
+            "alt": "小程序入口图",
+            "alt_en": "Mini program artwork"
+          }
+        ]
+      }
     },
     {
       "id": "1",
       "title": "非遗鱼灯视觉研究",
-      "category": "AI插画 / 视觉研究 / 国潮",
+      "category": "AI 插画 / 非遗鱼灯",
       "client": "KOOG STUDIO · 自主研究",
       "year": "2025",
       "image": "/works/editions-26/1-cover.webp",
@@ -878,10 +832,51 @@
         "full_desc_en": "### How did you create the glow?\n\nWe used AI to explore layouts and colors, then positioned each lantern on a separate layer. The light is strongest at the top of the pole and softens toward the tail.\n\n### How could the illustrations be used?\n\nA single lantern shows off the translucent scales on a greeting card. Seven lanterns at different heights can form a procession across a banner."
       },
       "title_en": "Fish Lanterns · Heritage Visual Study",
-      "category_en": "AI Illustration / Visual Research / Chinese Culture",
+      "category_en": "AI Illustration / Folk Lanterns",
       "client_en": "KOOG STUDIO · Internal Research",
       "description_en": "A study of how light shines through the scales of traditional fish lanterns.",
-      "independent": true
+      "independent": true,
+      "discipline": "illustration"
+    },
+    {
+      "id": "beijing-hk-dialogue",
+      "title": "京港交流 · 扬帆",
+      "title_en": "Beijing–Hong Kong Dialogue",
+      "year": "2026",
+      "category": "活动主视觉 / 会场背板",
+      "category_en": "Event Identity / Stage Backdrops",
+      "image": "/works/beijing-26/dialogue-cover.webp",
+      "client": "中国香港（地区）商会",
+      "client_en": "Hong Kong Chamber of Commerce in China",
+      "collaboration": true,
+      "description": "一艘小帆船沿着光带向前，串起同一天的分享会和交流会。",
+      "description_en": "A sailboat follows a ribbon of light across two event backdrops in Beijing.",
+      "detail_content": {
+        "show_cover": false,
+        "full_desc": "### 两场活动，画面怎么区分？\n\n分享会和交流会用同一片蓝紫色海面，分别排入场次名称和主办方标志。两块背板并排看，能一眼认出它们属于同一天的活动。\n\n### 为什么把帆船放在右下角？\n\n舞台中间留给讲话和合影的人。我们把长标题放在上方，帆船和光带沿画面两侧展开。\n\n[查看驻京办的活动现场照片](https://www.bjo.gov.hk/sc/press/activities/20260824.html)",
+        "full_desc_en": "### How do the two sessions fit together?\n\nThe talk and the exchange session share the same blue and violet harbour. The session titles and organisers’ marks change for each backdrop.\n\n### Why put the sailboat on the right?\n\nSpeakers and guests stand in the middle. We placed the long title high on the screen and carried the ribbons of light around the edges.\n\n[See the Beijing Office’s event photographs](https://www.bjo.gov.hk/en/press/activities/20260824.html)",
+        "images": [
+          {
+            "url": "/works/beijing-26/dialogue-talk.webp",
+            "width": 2200,
+            "height": 1236,
+            "alt": "分享会主视觉，帆船沿蓝紫色光带驶向右上方",
+            "alt_en": "Sharing session artwork with a sailboat and sweeping ribbons of light",
+            "caption": "分享会 · 北京",
+            "caption_en": "Sharing session · Beijing"
+          },
+          {
+            "url": "/works/beijing-26/dialogue-exchange.webp",
+            "width": 2200,
+            "height": 1236,
+            "alt": "交流会背板，中央是白色的两行主题字",
+            "alt_en": "Exchange session backdrop with a two-line white headline",
+            "caption": "交流会 · 北京",
+            "caption_en": "Exchange session · Beijing"
+          }
+        ]
+      },
+      "discipline": "event"
     },
     {
       "year": "2026",
@@ -922,76 +917,94 @@
         ]
       },
       "image": "/works/editions-26/snow-play-cover.webp",
-      "independent": true
+      "independent": true,
+      "discipline": "character"
     },
     {
+      "id": "bili-2233",
+      "title": "B 站 2233 联名卡折页",
+      "title_en": "Bilibili 2233 Card Brochure",
       "year": "2026",
-      "client": "KOOG DESIGN · 自主创作",
-      "client_en": "KOOG DESIGN · Independent project",
-      "id": "seventh-sheep",
-      "title": "第七只羊",
-      "title_en": "The Seventh Sheep",
-      "description": "七页图画把四件故宫藏品串成一个新年故事。",
-      "description_en": "Four objects from the Palace Museum tell a New Year story in seven illustrated pages.",
-      "category": "文创插画 / 图画故事",
-      "category_en": "Museum-Inspired Illustration / Picture Story",
+      "collaboration": true,
+      "discipline": "print",
+      "category": "平面设计 / 折页封面",
+      "category_en": "Graphic Design / Brochure Covers",
+      "client": "中国银行 × bilibili",
+      "client_en": "Bank of China × bilibili",
+      "description": "为中国银行与哔哩哔哩的 2233 联名借记卡设计双折页封面。",
+      "description_en": "Cover design for the Bank of China and bilibili 2233 debit card brochure.",
+      "image": "/works/events/2233-cover.webp",
       "detail_content": {
-        "full_desc": "### 怎么让读者一页页往下翻？\n\n开篇先数羊。铜灯上一只，笔插上三只，砚滴和印钮各一只。还差一只，得自己画。\n\n### 故事怎么变成一张贺卡？\n\n翻过画着羊角的红纸，小羊披着老花布跳出来，送上一句「愿你新年，落笔生花」。",
-        "full_desc_en": "### What keeps readers turning the pages?\n\nReaders count six sheep across a lamp, a brush holder, a water dropper and a seal. They get to draw the seventh.\n\n### How does the story turn into a greeting card?\n\nA curl of ink forms a horn. Turn the page and a sheep in a floral coat leaps out. “May every brushstroke bloom in the new year.”",
+        "show_cover": false,
+        "full_desc": "### 拿起折页，第一眼看哪里？\n\n卡面放在画面中间。花枝顺着两边往上长，把视线带到联名卡的名字。\n\n### 为什么试了两种标题？\n\n一版用端正的标题配花枝，呼应卡面插画。另一版换成手写字，把几句短文案排成弹幕，像打开了 B 站的视频。\n\n[在中国银行查看联名卡](https://www.boc.cn/bcservice/bc2/202609/t20260922_25693703.html)",
+        "full_desc_en": "### What anchors the cover?\n\nThe card sits in the middle. Flowering branches on both sides lead the eye up to the name.\n\n### Why try two types of lettering?\n\nA formal title echoes the floral illustration. For the other version we paired brush lettering with short comments that recall bilibili’s scrolling video chat.\n\n[View the card at Bank of China](https://www.boc.cn/bcservice/bc2/202609/t20260922_25693703.html)",
         "images": [
           {
-            "url": "/works/editions-26/seventh-sheep-opening.webp",
-            "alt": "画一只羊要几只羊？红底封面上小羊披着花布跃过金色圆环",
-            "alt_en": "A lamb in floral cloth leaps across a golden circle on the red cover",
-            "width": 1536,
-            "height": 2048
+            "url": "/works/events/2233-leaflet.webp",
+            "width": 1302,
+            "height": 2100,
+            "alt": "双折页正面，金色标语与弹幕式标签围绕卡面",
+            "alt_en": "Front panel of the leaflet with a gold slogan and comments around the card"
           },
           {
-            "url": "/works/editions-26/seventh-sheep-01.webp",
-            "alt": "掌灯，铜羊灯背上的灯盘向前翻开",
-            "alt_en": "A bronze sheep lamp with its oil dish opened above the head",
-            "width": 1536,
-            "height": 2048
+            "url": "/works/events/2233-flowers.webp",
+            "width": 1296,
+            "height": 2100,
+            "alt": "花枝围绕卡面的折页封面方案",
+            "alt_en": "Cover alternative with flowering branches framing the card"
           },
           {
-            "url": "/works/editions-26/seventh-sheep-02.webp",
-            "alt": "架笔，三只羊卧在青玉笔插的蕉叶下",
-            "alt_en": "Three sheep beneath the leaves of a jade brush holder",
-            "width": 1536,
-            "height": 2048
-          },
-          {
-            "url": "/works/editions-26/seventh-sheep-03.webp",
-            "alt": "借水，墨蓝色卧羊砚滴旁摆着笔和砚台",
-            "alt_en": "A blue sheep-shaped water dropper beside a brush and inkstone",
-            "width": 1536,
-            "height": 2048
-          },
-          {
-            "url": "/works/editions-26/seventh-sheep-04.webp",
-            "alt": "等我收笔，白玉羊站在方印上",
-            "alt_en": "A white jade ram stands atop a square seal",
-            "width": 1536,
-            "height": 2048
-          },
-          {
-            "url": "/works/editions-26/seventh-sheep-05.webp",
-            "alt": "一笔盘羊，红色斗方上的黑色卷角与羊脸",
-            "alt_en": "A black brushstroke curls into a horn and sheep’s profile on a red diamond",
-            "width": 1536,
-            "height": 2048
-          },
-          {
-            "url": "/works/editions-26/seventh-sheep-06.webp",
-            "alt": "第七只羊披着红底花布，从斗方前跃过",
-            "alt_en": "The seventh sheep in a red floral coat leaps across the diamond",
-            "width": 1536,
-            "height": 2048
+            "url": "/works/events/2233-comments.webp",
+            "width": 1296,
+            "height": 2100,
+            "alt": "书法标题和多色弹幕的折页封面方案",
+            "alt_en": "Cover alternative with brush lettering and colorful viewer comments"
           }
         ]
-      },
-      "image": "/works/editions-26/seventh-sheep-cover.webp",
-      "independent": true
+      }
+    },
+    {
+      "id": "ffc-pingpong",
+      "title": "FFC 夏日乒乓赛",
+      "title_en": "FFC Summer Table Tennis",
+      "year": "2026",
+      "collaboration": true,
+      "discipline": "event",
+      "category": "活动视觉 / 体育海报",
+      "category_en": "Event Graphics / Sports Posters",
+      "client": "北京财富金融中心",
+      "client_en": "Fortune Financial Center, Beijing",
+      "description": "把海边的蓝天、海浪和球台放在一起，给北京财富金融中心的夏日乒乓赛画了三张海报。",
+      "description_en": "Three summer table tennis posters for Fortune Financial Center in Beijing.",
+      "image": "/works/events/ffc-pingpong-cover.webp",
+      "detail_content": {
+        "show_cover": false,
+        "full_desc": "### 球台怎么变成了海边？\n\n把球台的白线一直画到海平线，球拍和白球留在近处。远看是夏天的海边，走近才看见球已经落到桌上。\n\n### 报名信息放在哪里？\n\n横版把时间和地点排在左边，右边留给球拍。竖版顺着球的运动方向，把信息分成几行。",
+        "full_desc_en": "### How does a court become a beach?\n\nThe white lines of the table run towards the horizon. The paddle and ball sit close to the viewer, with the sea behind them.\n\n### Where do the event details go?\n\nOn the wide poster, dates and location sit to the left of the paddle. On the tall version, short lines of text follow the ball across the page.",
+        "images": [
+          {
+            "url": "/works/events/ffc-pingpong-cover.webp",
+            "width": 1305,
+            "height": 2200,
+            "alt": "海滨球台、青绿色球拍和白球，配以“盛夏燃动，乒绽锋芒”字样",
+            "alt_en": "Turquoise paddles, a white ball and a seaside table beneath the summer campaign headline"
+          },
+          {
+            "url": "/works/events/ffc-pingpong-1.webp",
+            "width": 1920,
+            "height": 1080,
+            "alt": "北京财富金融中心乒乓趣味挑战赛横版海报，球拍与弹跳轨迹围绕报名信息展开",
+            "alt_en": "Landscape poster for the FFC table tennis challenge, with a paddle and bouncing ball beside the registration details"
+          },
+          {
+            "url": "/works/events/ffc-pingpong-2.webp",
+            "width": 1238,
+            "height": 2200,
+            "alt": "“一拍即往，乒向热爱”竖版赛事海报，蓝绿色球拍旁标出比赛时间与场地",
+            "alt_en": "Vertical event poster with the match dates and venue beside a translucent turquoise paddle"
+          }
+        ]
+      }
     },
     {
       "year": "2026",
@@ -1038,7 +1051,8 @@
           }
         ]
       },
-      "image": "/works/editions-26/headdresses-cover.webp"
+      "image": "/works/editions-26/headdresses-cover.webp",
+      "discipline": "illustration"
     },
     {
       "year": "2026",
@@ -1072,7 +1086,122 @@
         ]
       },
       "image": "/works/editions-26/city-stamps-cover.webp",
-      "independent": true
+      "independent": true,
+      "discipline": "craft"
+    },
+    {
+      "id": "great-world-metaverse",
+      "title": "大世界元宇宙演艺娱乐节",
+      "title_en": "Shanghai Great World Metaverse Festival",
+      "year": "2023",
+      "collaboration": true,
+      "discipline": "event",
+      "category": "活动主视觉 / 现场导视",
+      "category_en": "Event Identity / Wayfinding",
+      "client": "上海大世界 × 蓝色宇宙",
+      "client_en": "Shanghai Great World × uniBlue",
+      "description": "为上海大世界的「宇宙码头，奇趣幻游」设计活动海报、游玩地图和现场指示牌。",
+      "description_en": "Festival posters, a visitor map and signs for Shanghai Great World.",
+      "image": "/works/events/great-world-metaverse-cover.webp",
+      "detail_content": {
+        "show_cover": false,
+        "full_desc": "### 怎样让人一眼认出上海大世界？\n\n我们把大世界的塔楼放在正中。粉色和蓝色的两座城市沿塔楼展开，竖排的活动名也顺着建筑往上走。\n\n### 进场后怎么找到想玩的项目？\n\n地图按楼层排开体验项目，标出入口和电梯。到了路口，跟着太空人旁边的箭头就能继续走。\n\n[查看活动邀请函与游玩导览](https://www.sohu.com/a/729564424_121124875)",
+        "full_desc_en": "### How do visitors recognise the venue?\n\nThe Great World tower divides two cityscapes, one pink and one blue. The vertical title follows the rise of the building.\n\n### How do people find the attractions?\n\nThe map groups experiences by floor and marks entrances and lifts. At each turn, an astronaut points visitors in the right direction.\n\n[View the festival invitation and guide](https://www.sohu.com/a/729564424_121124875)",
+        "images": [
+          {
+            "url": "/works/events/great-world-metaverse-1.webp",
+            "width": 1238,
+            "height": 2200,
+            "alt": "大世界元宇宙演艺娱乐节竖版主视觉，顶部为两家联办方标志",
+            "alt_en": "Festival poster with the two co-presenters’ logos above the Great World tower"
+          },
+          {
+            "url": "/works/events/great-world-metaverse-2.webp",
+            "width": 2200,
+            "height": 983,
+            "alt": "地铁横版海报，标明 2023 年 10 月 19 日起于西藏南路 1 号举办",
+            "alt_en": "Metro poster announcing the festival from 19 October 2023 at 1 South Xizang Road"
+          },
+          {
+            "url": "/works/events/great-world-metaverse-3.webp",
+            "width": 2200,
+            "height": 728,
+            "alt": "三层游玩导览图，按楼层标注项目、入口和电梯",
+            "alt_en": "Three-floor visitor map showing attractions, entrances and lifts"
+          },
+          {
+            "url": "/works/events/great-world-metaverse-4.webp",
+            "width": 1928,
+            "height": 2200,
+            "alt": "太空人箭头指示牌，指向《星际三部曲》和《图坦卡蒙之墓》",
+            "alt_en": "Astronaut-shaped directional sign for the Space Trilogy and the Tomb of Tutankhamun"
+          },
+          {
+            "url": "/works/events/great-world-metaverse-5.webp",
+            "width": 619,
+            "height": 2200,
+            "alt": "大世界元宇宙演艺娱乐节竖向垂幅，太空人穿插于竖排标题之间",
+            "alt_en": "Festival banner with a headset-wearing astronaut and vertical lettering"
+          }
+        ]
+      }
+    },
+    {
+      "id": "rakshasa-fans",
+      "title": "镇魂街 2023 粉丝节",
+      "title_en": "Rakshasa Street Fan Festival",
+      "year": "2023",
+      "collaboration": true,
+      "discipline": "event",
+      "category": "活动主视觉 / 现场导视",
+      "category_en": "Event Identity / Wayfinding",
+      "client": "哔哩哔哩 bilibili",
+      "client_en": "bilibili",
+      "description": "为上海大世界的《镇魂街》观影活动设计入口背板、打卡地图和集章卡。",
+      "description_en": "An entrance backdrop, a visitor map and a stamp card for the fan screening at Shanghai Great World.",
+      "image": "/works/events/fans-cover.webp",
+      "detail_content": {
+        "show_cover": false,
+        "full_desc": "### 观众从哪里开始逛？\n\n入口背板先用一圈火焰框住展名。领到地图后，沿着红线就能找到每个打卡点。\n\n### 集章卡怎么用？\n\n正面是活动名和参与说明，翻过来有八个留白的位置。每走完一站，就能给这张纪念卡添一枚印章。",
+        "full_desc_en": "### Where do visitors start?\n\nA ring of fire frames the title at the gate. On the handout, a red line connects the stops inside the venue.\n\n### How does the stamp card work?\n\nThe front gives the instructions. The reverse has eight spaces to collect stamps as visitors move through the festival.",
+        "images": [
+          {
+            "url": "/works/events/fans-gate.webp",
+            "width": 2100,
+            "height": 1260,
+            "alt": "三号门背景板，火焰和群像围住展名",
+            "alt_en": "Gate 3 backdrop with a ring of fire and characters around the title"
+          },
+          {
+            "url": "/works/events/fans-portrait.webp",
+            "width": 1216,
+            "height": 2100,
+            "alt": "一号门竖版桁架，人物围绕主标题展开",
+            "alt_en": "Vertical entrance banner at Gate 1"
+          },
+          {
+            "url": "/works/events/fans-map.webp",
+            "width": 2100,
+            "height": 1485,
+            "alt": "打卡点导览单页，用红线标出场地动线",
+            "alt_en": "Visitor map with a red line marking the route between stops"
+          },
+          {
+            "url": "/works/events/fans-stamps.webp",
+            "width": 1600,
+            "height": 1200,
+            "alt": "互动集章卡正面，沿用火焰与笔刷标题",
+            "alt_en": "Stamp card front with flames and brush lettering"
+          },
+          {
+            "url": "/works/events/fans-stamps-back.webp",
+            "width": 1600,
+            "height": 1200,
+            "alt": "互动集章卡背面，八个盖章位置",
+            "alt_en": "Eight stamp spaces on the reverse of the card"
+          }
+        ]
+      }
     },
     {
       "year": "2026",
@@ -1081,8 +1210,8 @@
       "id": "winter-notes",
       "title": "圣诞灵感手账",
       "title_en": "A Christmas Notebook",
-      "category": "手绘插画 / 版式设计",
-      "category_en": "Illustration & Editorial",
+      "category": "手绘插画 / 公众号长图",
+      "category_en": "Illustration / WeChat Editorial",
       "description": "用铅笔画了一本圣诞手账，分六段排成公众号长图。",
       "description_en": "A six-part Christmas feature for WeChat, laid out like a pencil-drawn journal.",
       "detail_content": {
@@ -1134,7 +1263,8 @@
         ]
       },
       "image": "/works/editions-26/winter-notes-cover.webp",
-      "independent": true
+      "independent": true,
+      "discipline": "print"
     },
     {
       "year": "2026",
@@ -1175,34 +1305,8 @@
         ]
       },
       "image": "/works/editions-26/museum-patterns-cover.webp",
-      "independent": true
-    },
-    {
-      "year": "2026",
-      "client": "KOOG DESIGN · 自主创作",
-      "client_en": "KOOG DESIGN · Independent project",
-      "id": "shadow-tiger",
-      "title": "一张牛皮怎么演戏？",
-      "title_en": "A Tiger Made of Light",
-      "category": "非遗插画 / 皮影",
-      "category_en": "Shadow Puppetry & Illustration",
-      "description": "以华州皮影戏为题，给小虎阿斑画了两版封面。",
-      "description_en": "Aban the shadow puppet tiger stars in two covers inspired by Huazhou shadow play.",
-      "detail_content": {
-        "full_desc": "### 阿斑身上的花纹有什么用？\n\n把花朵画在肩膀和腿的关节处。前爪一抬，就能看出这只皮影虎从哪里转动。\n\n### 两版封面各讲什么？\n\n戏票版列出刻皮、上色、装杆、点灯四步。舞台版用一圈灯光衬出阿斑身后的影子。",
-        "full_desc_en": "### Why put flowers on the tiger’s joints?\n\nA flower marks each pivot at the shoulder and leg. When Aban lifts a paw, you can see how the puppet moves.\n\n### What changes between covers?\n\nThe ticket cover lists four steps, from cutting the hide to lighting the lamp. On the dark cover a spotlight brings out Aban’s shadow.",
-        "images": [
-          {
-            "url": "/works/editions-26/shadow-tiger-01.webp",
-            "alt": "深色舞台版海报，阿斑站在光圈里",
-            "alt_en": "A dark stage poster with Aban in the spotlight",
-            "width": 768,
-            "height": 1024
-          }
-        ]
-      },
-      "image": "/works/editions-26/shadow-tiger-cover.webp",
-      "independent": true
+      "independent": true,
+      "discipline": "craft"
     },
     {
       "year": "2026",
@@ -1243,41 +1347,8 @@
         ]
       },
       "image": "/works/editions-26/ram-fair-cover.webp",
-      "independent": true
-    },
-    {
-      "year": "2026",
-      "client": "KOOG DESIGN · 自主创作",
-      "client_en": "KOOG DESIGN · Independent project",
-      "id": "old-buildings",
-      "title": "古建隐藏款",
-      "title_en": "Hidden Landmarks",
-      "category": "建筑插画 / 版画",
-      "category_en": "Architectural Illustration / Print Design",
-      "description": "九座古建各画两遍，一遍用撞色，一遍用单色表现版画肌理。",
-      "description_en": "Nine historic buildings, each drawn in bold colors and in a single-ink print style.",
-      "detail_content": {
-        "full_desc": "### 建筑细节这么多，先画哪里？\n\n先抓住远看最显眼的轮廓。飞云楼是层层挑起的屋檐，清净寺门楼是高而窄的尖拱。\n\n### 两版可以怎么用？\n\n彩色版放在一起，可以做成一张古建导览图。单色版适合印成明信片，近看还能找到门洞里的砖缝。",
-        "full_desc_en": "### Where does each drawing start?\n\nWith the shape you can spot from a distance, like the upturned eaves of Feiyun Tower or the tall pointed arch of Qingjing Mosque.\n\n### How could the two versions be used?\n\nThe color drawings could share a visitor guide. The single-color versions would suit postcards, with brickwork to discover up close.",
-        "images": [
-          {
-            "url": "/works/editions-26/buildings-collection.webp",
-            "alt": "广惠寺华塔、清净寺门楼和飞云楼等九座古建的彩色版",
-            "alt_en": "Nine landmarks in color, including Feiyun Tower",
-            "width": 1600,
-            "height": 1686
-          },
-          {
-            "url": "/works/editions-26/buildings-print.webp",
-            "alt": "以单色线条表现相同的九座建筑",
-            "alt_en": "Monochrome studies of the same nine buildings",
-            "width": 1600,
-            "height": 1598
-          }
-        ]
-      },
-      "image": "/works/editions-26/old-buildings-cover.webp",
-      "independent": true
+      "independent": true,
+      "discipline": "print"
     },
     {
       "year": "2026",
@@ -1304,34 +1375,8 @@
         ]
       },
       "image": "/works/editions-26/hongshan-cover.webp",
-      "independent": true
-    },
-    {
-      "year": "2026",
-      "client": "KOOG DESIGN · 自主创作",
-      "client_en": "KOOG DESIGN · Independent project",
-      "id": "textile-zoo",
-      "title": "老花布里的动物园",
-      "title_en": "A Zoo in the Fabric",
-      "category": "纹样设计 / 动物插画",
-      "category_en": "Pattern Design / Animal Illustration",
-      "description": "从五种老花布纹样里，画出五只动物。",
-      "description_en": "Five animals take shape from the motifs of vintage floral fabrics.",
-      "detail_content": {
-        "full_desc": "### 先有动物，还是先有花纹？\n\n先看花纹怎么长。卷草向上打个弯，正好做猫尾巴。两片长叶竖起来，就成了兔耳朵。\n\n### 这两幅图可以怎么搭配？\n\n比如做包装，正面放盘蛇，侧面铺满五瓣团花。转过盒子，就能看出蛇身绕成了花瓣。",
-        "full_desc_en": "### Which came first, the animals or the patterns?\n\nThe patterns. A curling vine becomes a cat’s tail. Two long leaves stand up to make a rabbit’s ears.\n\n### How could a pair work on packaging?\n\nThe snake could sit on the front of a box, with the flower repeated on the sides. Turn the box and the coils echo the petals.",
-        "images": [
-          {
-            "url": "/works/editions-26/cloth-collection.webp",
-            "alt": "五款花布纹样与猫、鸟、蛇、熊、兔逐对相照",
-            "alt_en": "Five fabric motifs paired with a cat, bird, snake, bear and rabbit",
-            "width": 1600,
-            "height": 3923
-          }
-        ]
-      },
-      "image": "/works/editions-26/textile-zoo-cover.webp",
-      "independent": true
+      "independent": true,
+      "discipline": "character"
     },
     {
       "year": "2026",
@@ -1378,7 +1423,8 @@
           }
         ]
       },
-      "image": "/works/editions-26/four-guardians-cover.webp"
+      "image": "/works/editions-26/four-guardians-cover.webp",
+      "discipline": "print"
     },
     {
       "year": "2026",
@@ -1405,22 +1451,23 @@
         ]
       },
       "image": "/works/editions-26/market-monsters-cover.webp",
-      "independent": true
+      "independent": true,
+      "discipline": "character"
     },
     {
       "year": "2026",
       "client": "KOOG DESIGN · 自主创作",
       "client_en": "KOOG DESIGN · Independent project",
       "id": "rooftops",
-      "title": "屋顶上的小神兽",
-      "title_en": "Rooftop Guardians",
+      "title": "故宫屋脊上的小神兽",
+      "title_en": "Rooftop Guardians of the Forbidden City",
       "category": "建筑插画 / 角色设计",
       "category_en": "Architectural Illustration / Character Design",
-      "description": "把古建筑屋脊上的仙人和神兽画成十二个角色。",
-      "description_en": "Twelve characters inspired by the figures that line the ridges of traditional Chinese roofs.",
+      "description": "从龙到行什，给太和殿屋脊上的十只小兽各画一个神态。",
+      "description_en": "Ten beasts line the roof of the Hall of Supreme Harmony. Each has its own expression.",
       "detail_content": {
-        "full_desc": "### 离开屋顶，还能看出它们的来历吗？\n\n留下骑凤仙人的坐姿、獬豸的独角和押鱼的鱼尾，再把眼睛和爪子画得大一点。\n\n### 怎么让人看清每只小兽？\n\n把屋脊上一字排开的队伍拆成十二张单图。狮子举爪，天马回头，摆在一起也方便比较。",
-        "full_desc_en": "### How do the characters keep their rooftop identities?\n\nThe immortal rides a phoenix, the xiezhi keeps its single horn and the yayu keeps its fish tail. The eyes and paws are larger now.\n\n### Why draw the figures separately?\n\nThe lion raises a paw. The winged horse looks back. Giving each figure its own drawing makes the poses easier to compare.",
+        "full_desc": "### 它们各有什么特点？\n\n龙昂着头，狮子眨了眨眼。给獬豸留一只角，给押鱼画一条高高翘起的尾巴，远看轮廓也能分清。\n\n### 整套插画里还有谁？\n\n十只小兽画完，我们又补上领头的骑凤仙人和守在末端的大垂兽。十二位排在一起，就像站回了屋脊上。",
+        "full_desc_en": "### How do you tell them apart?\n\nThe dragon lifts its head and the lion winks. The single horn of the xiezhi and the upturned tail of the yayu give each a distinct silhouette.\n\n### Who else joins the line?\n\nAfter drawing the ten beasts, we added the immortal riding a phoenix at the front and the large ridge guardian at the end. The full set brings all twelve figures together.",
         "images": [
           {
             "url": "/works/editions-26/ridge-collection.webp",
@@ -1432,7 +1479,8 @@
         ]
       },
       "image": "/works/editions-26/rooftops-cover.webp",
-      "independent": true
+      "independent": true,
+      "discipline": "character"
     },
     {
       "year": "2026",
@@ -1459,7 +1507,8 @@
         ]
       },
       "image": "/works/editions-26/lamps-cover.webp",
-      "independent": true
+      "independent": true,
+      "discipline": "illustration"
     },
     {
       "year": "2026",
@@ -1486,41 +1535,49 @@
         ]
       },
       "image": "/works/editions-26/door-guardians-cover.webp",
-      "independent": true
+      "independent": true,
+      "discipline": "character"
     },
     {
       "year": "2026",
-      "client": "KOOG DESIGN · 自主创作",
-      "client_en": "KOOG DESIGN · Independent project",
+      "client": "中国香港（地区）商会",
+      "client_en": "Hong Kong Chamber of Commerce in China",
       "id": "moon-print",
-      "title": "中秋双色海报",
-      "title_en": "Two Colors of the Moon",
-      "category": "海报 / 插画",
-      "category_en": "Poster Illustration",
-      "description": "一幅月兔赏桂图，做了三版双色中秋海报。",
-      "description_en": "Three two-color Mid-Autumn posters follow the Moon Rabbit toward a branch of osmanthus.",
+      "title": "香港商会 · 月满中秋",
+      "title_en": "HKCCC · Mid-Autumn Festival",
+      "category": "公众号海报 / 动效设计",
+      "category_en": "WeChat Poster / Motion Design",
+      "description": "我们为香港商会的公众号设计了一张会动的中秋海报。桂花枝轻轻摇，蝴蝶从月亮前飞过。",
+      "description_en": "For the Chamber’s WeChat account, we designed a Mid-Autumn greeting with swaying osmanthus branches and butterflies crossing the moon.",
       "detail_content": {
-        "full_desc": "### 月兔为什么朝右上方跳？\n\n左下角的月饼、跃起的兔子和右上角的桂枝连成一条斜线，正好用足竖版画面。\n\n### 三版配色有什么区别？\n\n湖蓝底分别配薄荷青和粉紫，一版清凉，一版温暖。换成浅青底，粉色的花和兔耳就更显眼。",
-        "full_desc_en": "### Why does the rabbit leap upward?\n\nThe mooncake at bottom left, the rabbit and the blossoms at top right form a diagonal across the tall poster.\n\n### How do the colors change the mood?\n\nMint gives the blue sky a cool glow, while lilac pink warms it up. On pale aqua, the pink blossoms and ears stand out.",
+        "show_cover": false,
+        "video": "/films/moon-07e39e81ef31.mp4",
+        "full_desc": "### 手机上先看到什么？\n\n我们把满月放在画面上方，「月满中秋」四个字分列两边。顺着桂花枝往下看，就能读到祝福和商会署名。\n\n### 为什么选蓝色？\n\n蓝底衬着浅色的桂花，像月光落在枝头。我们也试过紫色，商会公众号最终采用了蓝色版。",
+        "full_desc_en": "### What catches the eye on a phone?\n\nThe full moon sits near the top, framed by four Chinese characters. The flowering branches lead down to the greeting and the Chamber’s signature.\n\n### Why blue?\n\nPale osmanthus blossoms against blue look like branches lit by moonlight. We also explored violet. The Chamber chose blue for WeChat.",
         "images": [
           {
-            "url": "/works/editions-26/moon-print-01.webp",
-            "alt": "浅冰青与柔粉蓝的月夜",
-            "alt_en": "A pale aqua and powder blue moonlit scene",
-            "width": 1600,
-            "height": 2133
+            "url": "/works/beijing-26/moon-blue.webp",
+            "width": 1152,
+            "height": 2048,
+            "alt": "蓝色夜空下，蝴蝶飞过桂枝和圆月，底部署有中国香港（地区）商会标志",
+            "alt_en": "Butterflies, osmanthus and a full moon above the Chamber’s signature on blue",
+            "caption": "蓝色版 · 商会公众号采用稿",
+            "caption_en": "Blue · Selected for the Chamber’s WeChat account"
           },
           {
-            "url": "/works/editions-26/moon-print-02.webp",
-            "alt": "湖蓝和粉紫色的满月与云纹",
-            "alt_en": "A lavender moon and clouds against blue",
-            "width": 1600,
-            "height": 2133
+            "url": "/works/beijing-26/moon-purple.webp",
+            "width": 1080,
+            "height": 1920,
+            "alt": "紫色夜空下的月亮和蝴蝶，桂花枝从两侧探入",
+            "alt_en": "Branches frame a butterfly and moon against a violet sky",
+            "caption": "紫色版 · 配色提案",
+            "caption_en": "Violet · Colour study"
           }
         ]
       },
-      "image": "/works/editions-26/moon-print-cover.webp",
-      "independent": true
+      "image": "/works/beijing-26/moon-cover.webp",
+      "discipline": "print",
+      "collaboration": true
     },
     {
       "year": "2026",
@@ -1560,29 +1617,89 @@
           }
         ]
       },
-      "image": "/works/editions-26/clay-zodiac-cover.webp"
+      "image": "/works/editions-26/clay-zodiac-cover.webp",
+      "discipline": "illustration"
     },
     {
       "id": "01",
-      "title": "ContAI · 热点写手",
-      "category": "Web Design / UI & UX",
-      "client": "ContentAI Team",
+      "title": "ContentAI · 内容创作平台",
+      "category": "网页设计 / 交互设计",
+      "client": "KOOG DESIGN · 自有产品",
       "year": "2026",
-      "image": "/works/frame-55127.jpg",
-      "description": "写作工具的首页把实时热点榜和创作入口放在一起。",
+      "image": "/works/showcase/contentai.webp",
+      "description": "从找选题到写完一篇文章，我们为 ContentAI 设计了电脑和手机上的创作界面。",
       "detail_content": {
-        "full_desc": "### 还没想好写什么，首页能帮上什么忙？\n\n榜单列出标题、来源和热度，方便比较选题。已有想法的人可以直接点「免费开始创作」。\n\n### 手机上怎么安排这些内容？\n\n桌面把榜单放在右侧，手机把它移到创作按钮下方。深浅两种界面都用青色标出主按钮。",
-        "full_desc_en": "### How does the page help writers choose a topic?\n\nEach story shows a headline, source and popularity score for quick comparison. Writers with a topic in mind can go straight to a new draft.\n\n### What changes on a phone?\n\nThe list moves from the right column to below the writing button. Teal marks the main action in both light and dark modes."
+        "show_cover": false,
+        "full_desc": "### 电脑上怎么边看选题边写稿？\n\n看中一条热点，就能从卡片上点「创作」。进入编辑页，左边选写作风格，右边写正文。我们把常用入口收进左侧的半透明工具栏，给文章留出更多空间。\n\n### 手机版改了什么？\n\n我们把工具栏移到底部，方便拇指切换。热点一条条往下排，选好题目再看写作选项。文章写好后，可以在同一屏比较几个标题。\n\n[打开 ContentAI 创作中心](https://www.contentai.com.cn/create)",
+        "full_desc_en": "### How do writers go from a topic to a draft?\n\nEach topic has a Create button. In the editor, writers choose a style on the left and draft on the right. A narrow, translucent toolbar keeps the main tools nearby and leaves more room for the article.\n\n### What changes on a phone?\n\nNavigation moves to the bottom, within reach of a thumb. Topics stack in a single column. Once the draft is ready, writers can compare headline options on one screen.\n\n[Open ContentAI](https://www.contai.vip/create)",
+        "images": [
+          {
+            "url": "/works/showcase/trends.webp",
+            "alt": "深色版实时飙升榜与浅色手机界面",
+            "alt_en": "The dark desktop trend dashboard alongside the light mobile version",
+            "width": 2126,
+            "height": 1180,
+            "caption": "同一组入口，在电脑上靠左，在手机上靠下。",
+            "caption_en": "The same tools sit on the left on desktop and at the bottom on mobile."
+          },
+          {
+            "url": "/works/showcase/studio.webp",
+            "alt": "桌面双栏编辑器与手机创作页",
+            "alt_en": "Two-column desktop editor and mobile writing screen",
+            "width": 1900,
+            "height": 1108,
+            "caption": "电脑上左边选风格，右边写稿。手机上先填主题，再选风格。",
+            "caption_en": "Style and draft sit side by side on desktop. On mobile, the topic comes first."
+          },
+          {
+            "url": "/works/showcase/languages.webp",
+            "alt": "英文版热点首页",
+            "alt_en": "The English-language homepage",
+            "width": 1740,
+            "height": 1229,
+            "caption": "英文标题往往更长，卡片给换行留了位置。",
+            "caption_en": "Cards leave room for longer English headlines to wrap."
+          },
+          {
+            "url": "/works/showcase/titles.webp",
+            "alt": "电脑和手机上的标题建议窗口",
+            "alt_en": "Headline suggestions on desktop and mobile",
+            "width": 1806,
+            "height": 1060,
+            "caption": "写完正文，再从几种标题里挑一句。",
+            "caption_en": "Once the draft is ready, writers can compare possible headlines."
+          },
+          {
+            "url": "/works/showcase/mobile.webp",
+            "alt": "手机端选题、创作与标题建议",
+            "alt_en": "Topic selection, drafting and headline suggestions on mobile",
+            "width": 1480,
+            "height": 1100,
+            "caption": "从选题到挑标题，手机上每一步都可以单独完成。",
+            "caption_en": "Writers can go from a topic to a headline entirely on their phone."
+          },
+          {
+            "url": "/works/showcase/first.webp",
+            "alt": "早期首页的深浅模式和手机布局",
+            "alt_en": "Early homepage in light and dark modes and on mobile",
+            "width": 1860,
+            "height": 1380,
+            "caption": "第一版首页把创作入口和热榜并排放。",
+            "caption_en": "The early homepage paired the writing shortcut with a live list of topics."
+          }
+        ]
       },
-      "title_en": "ContAI · Trend-to-Content Workspace",
-      "category_en": "Web Design / UI & UX",
-      "client_en": "ContentAI Team",
-      "description_en": "The writing app’s homepage pairs a live list of trending stories with a shortcut to start a draft."
+      "title_en": "ContentAI · Writing Workspace",
+      "category_en": "Web & Interaction Design",
+      "client_en": "KOOG DESIGN · In-house product",
+      "description_en": "We designed ContentAI for desktop and mobile, from the first search for a topic to the finished article.",
+      "discipline": "web",
+      "independent": true
     },
     {
       "id": "2",
       "title": "汉代拓片重构",
-      "category": "数字艺术 / Digital Art",
+      "category": "数字艺术 / 生肖插画",
       "client": "个人创作",
       "year": "2025",
       "image": "/works/editions-26/2-cover.webp",
@@ -1601,15 +1718,16 @@
         "full_desc_en": "### What gives the drawing the texture of a rubbing?\n\nThe carved lines vary in weight. Small gaps along their edges let the paper show through.\n\n### How could the illustration be used?\n\nThe complete zodiac would work as a poster. The central horse and its red and green scrollwork could stand alone on a New Year card."
       },
       "title_en": "Han Dynasty Rubbings Reimagined",
-      "category_en": "Digital Art",
+      "category_en": "Digital Art / Zodiac Illustration",
       "client_en": "Personal Project",
       "description_en": "A horse leads the zodiac in a print inspired by Han dynasty rubbings.",
-      "independent": true
+      "independent": true,
+      "discipline": "illustration"
     },
     {
       "id": "3",
       "title": "瑞马迎新 · 生肖文创品牌视觉系统",
-      "category": "品牌设计 / Branding",
+      "category": "品牌设计 / 新春贺卡",
       "client": "文创初创公司",
       "year": "2025",
       "image": "/works/work3.jpg",
@@ -1635,13 +1753,14 @@
         "full_desc_en": "### What makes the horse recognizable?\n\nUpright ears, a long nose and a curved mane carry through from front views to profiles.\n\n### How do the greetings vary?\n\nSymmetrical clouds frame the forehead in front views. In profile, the mane opens into arcs of color. Shades of red and New Year greetings tie the series together."
       },
       "title_en": "Auspicious Horse · Zodiac Brand Identity",
-      "category_en": "Branding / Cultural Products",
+      "category_en": "Brand Identity / New Year Cards",
       "client_en": "Culture & Creative Startup",
-      "description_en": "A series of New Year greetings and illustrated cards for the Year of the Horse."
+      "description_en": "A series of New Year greetings and illustrated cards for the Year of the Horse.",
+      "discipline": "branding"
     },
     {
       "title": "文创生肖插画",
-      "category": "AI 插画 / AI Illustration",
+      "category": "AI 插画 / 生肖海报",
       "id": "5",
       "client": "文创产品公司",
       "year": "2025",
@@ -1738,9 +1857,10 @@
         "full_desc_en": "### Why give the snake so much space?\n\nThe broad S shape leaves room for flowers on the snake’s body and for other animals along its curves.\n\n### How does each animal get its own poster?\n\nThe name sits in the upper left, leaving the center free for the animal. Mouse ears, ox horns and rabbit ears have room to stand out across the set."
       },
       "title_en": "The Twelve Zodiac · Folk Illustrations",
-      "category_en": "AI Illustration",
+      "category_en": "AI Illustration / Zodiac Posters",
       "client_en": "Cultural Product Company",
-      "description_en": "Twelve zodiac posters come together around the Year of the Snake."
+      "description_en": "Twelve zodiac posters come together around the Year of the Snake.",
+      "discipline": "illustration"
     },
     {
       "id": "6",
@@ -1802,36 +1922,20 @@
           }
         ]
       },
-      "category": "AI 插画 / AI Illustration",
+      "category": "AI 插画 / 角色设计",
       "client": "文创街区",
       "title": "民俗国风小怪兽",
       "title_en": "Little Folk Monsters",
-      "category_en": "AI Illustration / Folk-Inspired Characters",
+      "category_en": "AI Illustration / Character Design",
       "client_en": "Cultural & Creative District",
-      "description_en": "Six little monsters borrow their wide eyes and decorated brows from traditional Chinese cloth tigers."
-    },
-    {
-      "id": "7",
-      "image": "/works/竖版主kv-419.jpg",
-      "category": "KV设计 / 动漫 / 国漫IP / 纪念展 / 线下活动",
-      "client": "哔哩哔哩·bilibili",
-      "year": "2025",
-      "description": "《镇魂街》十五周年纪念展的竖版主海报，以灯火下的街景衬托角色群像。",
-      "detail_content": {
-        "full_desc": "### 画面怎样呼应「破界之焰」？\n\n火星从人物身边向上飘，穿过红色街景，和展名里的金色火光相接。\n\n### 角色众多，怎么让观众一眼找到展讯？\n\n展名在上，人物集中在下方。中间留给日期和场地，放大的数字两侧各有一簇烟花。",
-        "full_desc_en": "### How does the poster pick up the exhibition’s fire theme?\n\nEmbers rise from the cast through the red streetscape to the golden glow of the title.\n\n### Where can visitors find the dates and venue?\n\nThe title sits above the cast, leaving the middle of the poster for event details. Fireworks flank the large dates."
-      },
-      "title": "镇魂街 · 十五周年 · 破界之焰纪念展",
-      "title_en": "Rakshasa Street · 15th Anniversary Exhibition",
-      "category_en": "Key Visual / Animation / IP / Exhibition",
-      "client_en": "bilibili",
-      "description_en": "A lantern-lit street sets the scene for the main poster of the Rakshasa Street 15th anniversary exhibition."
+      "description_en": "Six little monsters borrow their wide eyes and decorated brows from traditional Chinese cloth tigers.",
+      "discipline": "character"
     },
     {
       "id": "8",
       "image": "/works/img_6863.jpg",
       "title": "马年纪念邮票设计",
-      "category": "平面设计 / 生肖文创 / 插画",
+      "category": "平面设计 / 纪念邮票",
       "year": "2025",
       "description": "十二枚马年纪念邮票设计稿，画出马扬蹄、转身和奔跑的姿态。",
       "detail_content": {
@@ -1840,15 +1944,16 @@
       },
       "client": "文创公司",
       "title_en": "Year of the Horse · Commemorative Stamp Design",
-      "category_en": "Graphic Design / Zodiac / Illustration",
+      "category_en": "Graphic Design / Postage Stamps",
       "client_en": "Cultural Product Company",
-      "description_en": "Twelve stamp concepts for the Year of the Horse show horses lifting a hoof, turning and galloping."
+      "description_en": "Twelve stamp concepts for the Year of the Horse show horses lifting a hoof, turning and galloping.",
+      "discipline": "craft"
     },
     {
       "id": "9",
       "image": "/works/vffd11.jpg",
       "title": "大牙猫 · 非遗系列",
-      "category": "IP设计 / 文创设计 /  插画",
+      "category": "角色设计 / 非遗文创",
       "client": "文创公司",
       "year": "2025",
       "description": "从云南屋脊上的瓦猫取材，设计了四只咧嘴露牙的守护猫。",
@@ -1887,9 +1992,10 @@
         ]
       },
       "title_en": "Big-Tooth Cat · Heritage-Inspired Characters",
-      "category_en": "Character Design / Cultural Products / Illustration",
+      "category_en": "Character Design / Folk Art",
       "client_en": "Cultural Product Company",
-      "description_en": "Four grinning guardian cats inspired by the clay roof cats of Yunnan."
+      "description_en": "Four grinning guardian cats inspired by the clay roof cats of Yunnan.",
+      "discipline": "character"
     },
     {
       "year": "—",
@@ -1915,7 +2021,8 @@
           }
         ]
       },
-      "image": "/works/editions-26/animal-lineup-cover.webp"
+      "image": "/works/editions-26/animal-lineup-cover.webp",
+      "discipline": "illustration"
     },
     {
       "year": "—",
@@ -1941,7 +2048,8 @@
           }
         ]
       },
-      "image": "/works/editions-26/tea-windows-cover.webp"
+      "image": "/works/editions-26/tea-windows-cover.webp",
+      "discipline": "illustration"
     },
     {
       "year": "—",
@@ -1988,7 +2096,8 @@
           }
         ]
       },
-      "image": "/works/editions-26/horse-shapes-cover.webp"
+      "image": "/works/editions-26/horse-shapes-cover.webp",
+      "discipline": "illustration"
     },
     {
       "year": "—",
@@ -2005,6 +2114,13 @@
         "full_desc": "### 人物身上保留了哪些戏曲特征？\n\n头面上的彩球、上挑的眼妆和指尖的手势都画得很清楚，衣褶则简化成大块颜色。\n\n### 特写和全身像各适合放在哪里？\n\n海报可以用特写，让人先看见眼神和头饰。竖版节目单可以放全身像，留出上下空间，把甩袖的动作画完整。",
         "full_desc_en": "### Which details identify the performer?\n\nThe colorful pom-poms, upswept eye makeup and poised fingers are drawn in detail. Broad shapes of color suggest the folds of the costume.\n\n### Where would the two views work best?\n\nA close-up draws attention to the eyes and headdress on a poster. A tall program cover could show the full sweep of the sleeves.",
         "images": [
+          {
+            "url": "/works/未命名项目-图层-1-2025-09-30t144100.152.png",
+            "alt": "旦角垂眸，彩色水袖在身前交叠",
+            "alt_en": "An opera performer lowers her gaze as ribbons of colour cross her costume",
+            "width": 1440,
+            "height": 1920
+          },
           {
             "url": "/works/editions-26/legacy-opera-1.webp",
             "alt": "戏曲人物低眉，彩带从肩头绕过",
@@ -2035,7 +2151,8 @@
           }
         ]
       },
-      "image": "/works/未命名项目-图层-1-2025-09-30t144100.152.png"
+      "image": "/works/showcase/opera.webp",
+      "discipline": "illustration"
     }
   ]
 }

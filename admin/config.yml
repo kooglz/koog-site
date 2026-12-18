@@ -47,7 +47,7 @@ collections:
               - {label: "首页 (英)", name: "home_en", widget: "string"}
               - {label: "作品 (英)", name: "works_en", widget: "string"}
               - {label: "咨询合作 (英)", name: "inquiry_en", widget: "string"}
-          - label: "首页首屏 (Hero)"
+          - label: "工作室介绍与首页按钮"
             name: "hero"
             widget: "object"
             fields:
@@ -93,6 +93,8 @@ collections:
               - {label: "图片", name: "image", widget: "image", media_library: {config: {max_file_size: 12582912}}, hint: "3:4 竖版、宽 1200px 以上。自动压缩为 WebP 后保存，不裁切或放大。"}
               - {label: "描述 (Alt Text)", name: "alt", widget: "string", required: false}
               - {label: "描述 (英文)", name: "alt_en", widget: "string", required: false}
+              - {label: "轮播简介（留空沿用作品简介）", name: "description", widget: "string", required: false}
+              - {label: "轮播简介（英文）", name: "description_en", widget: "string", required: false}
               - {label: "关联作品 ID", name: "project_id", widget: "string", required: false}
           
           - label: "作品列表 (Works)"
@@ -104,18 +106,34 @@ collections:
               - {label: "ID (唯一编号)", name: "id", widget: "string", hint: "使用稳定的英文短名，如 museum-series。项目分享链接依赖此编号，上线后请勿随意更改。", pattern: ["^[a-zA-Z0-9_-]+$", "请只用英文字母、数字、短横线或下划线"]}
               - {label: "标题", name: "title", widget: "string"}
               - {label: "标题 (英文)", name: "title_en", widget: "string", required: false}
+              - label: "作品集主分类"
+                name: "discipline"
+                widget: "select"
+                required: false
+                options:
+                  - {label: "插画", value: "illustration"}
+                  - {label: "角色 IP", value: "character"}
+                  - {label: "文创设计", value: "craft"}
+                  - {label: "品牌包装", value: "branding"}
+                  - {label: "活动视觉", value: "event"}
+                  - {label: "平面设计", value: "print"}
+                  - {label: "网页设计", value: "web"}
+                  - {label: "视频短片", value: "film"}
+              - {label: "合作项目", name: "collaboration", widget: "boolean", required: false, default: false}
               - {label: "分类", name: "category", widget: "string"}
               - {label: "分类 (英文)", name: "category_en", widget: "string", required: false}
               - {label: "委托方 (Client)", name: "client", widget: "string", required: false}
               - {label: "委托方 (Client) (英文)", name: "client_en", widget: "string", required: false}
               - {label: "年份", name: "year", widget: "string"}
-              - {label: "封面图", name: "image", widget: "image", media_library: {config: {max_file_size: 12582912}}, hint: "建议 1200 × 1600px。先压缩为 WebP 再保存；卡片以 3:4 展示，详情保留原比例。"}
+              - {label: "封面图", name: "image", widget: "image", media_library: {config: {max_file_size: 12582912}}, hint: "建议 1200 × 1600px。先压缩为 WebP，再按 3:4 展示。发布时自动从封面生成微信分享图和 iOS 图标，沿用中英文标题。"}
               - {label: "简短描述", name: "description", widget: "text"}
               - {label: "简短描述 (英文)", name: "description_en", widget: "text", required: false}
               - label: "详情页内容"
                 name: "detail_content"
                 widget: "object"
                 fields:
+                  - {label: "详情显示封面", name: "show_cover", widget: "boolean", required: false, default: true}
+                  - {label: "视频文件路径", name: "video", widget: "string", required: false, hint: "站内已压缩的 MP4 地址，如 /films/name.mp4"}
                   - {label: "详细介绍", name: "full_desc", widget: "markdown"}
                   - {label: "详细介绍 (英文)", name: "full_desc_en", widget: "markdown", required: false}
                   - label: "作品详情图集"
