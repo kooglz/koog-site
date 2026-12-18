@@ -1,5 +1,5 @@
 .work-index {
-  padding: clamp(100px, 8.5vw, 122px) 0 clamp(72px, 9vw, 132px);
+  padding: clamp(22px, 8.5vw - var(--nav-bottom), 44px) 0 clamp(72px, 9vw, 132px);
   font-family: var(--font-base);
   letter-spacing: normal;
 }
@@ -145,7 +145,6 @@
   .work-index-header { gap: 12px; }
   .work-index-header h2 { font-size: clamp(1.25rem, 5.6vw, 1.4375rem); }
   .is-featured .work-index-header { margin-bottom: 11px; }
-  .work-index:not(.is-featured) { padding-top: 86px; }
   .work-index:not(.is-featured) .work-index-header { gap: 16px; margin-bottom: 20px; }
   .work-partners { font-size: 13px; padding-inline: 13px; }
   .work-filters button { border-radius: 10px; }

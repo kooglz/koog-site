@@ -2,7 +2,7 @@
   width: 100%;
   max-width: 1280px;
   margin-inline: auto;
-  padding: 98px 24px 96px;
+  padding: 20px 24px 96px;
   font-family: var(--font-base);
   letter-spacing: normal;
   overflow-wrap: anywhere;
@@ -152,7 +152,7 @@
 
 /* Let the cover sit between the title and the copy on smaller screens. */
 @media (max-width: 899px) {
-  .project-detail { max-width: 720px; padding: 88px 20px 56px; }
+  .project-detail { max-width: 720px; padding: 10px 20px 56px; }
   .project-layout { grid-template-columns: minmax(0, 1fr); gap: 22px; }
   .project-story, .project-images { display: contents; }
   .project-film { order: 1; width: min(100%, 40svh); }
@@ -164,6 +164,9 @@
   .project-intro { margin-bottom: 20px; font-size: 16px; }
   .project-qa h3, .project-qa h3 + p { padding-left: 27px; }
   .project-qa h3 { font-size: 16px; }
+}
+@media (max-width: 767px) {
+  .project-detail { padding-top: 24px; }
 }
 
 html:has(.project-viewer[open]) { overflow: hidden; }

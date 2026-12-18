@@ -1,3 +1,19 @@
+/* Reserve the expanded bar in every route, even while it shrinks on scroll. */
+:root {
+  --nav-min-top: 12px;
+  --nav-top: var(--nav-min-top);
+  --nav-height: 66px;
+  --nav-bottom: calc(var(--nav-top) + var(--nav-height));
+}
+/* Older mobile browsers must still reserve the bar when max() or env() is unavailable. */
+@supports (top: max(0px, env(safe-area-inset-top, 0px))) {
+  :root {
+    --nav-safe-top: env(safe-area-inset-top, 0px);
+    --nav-top: max(var(--nav-min-top), var(--nav-safe-top));
+  }
+}
+.page-content { padding-top: var(--nav-bottom); }
+
 /* Only the bar and its open popover need to sample artwork behind the glass. */
 .site-nav {
   --glass: 250 251 253;
@@ -6,8 +22,8 @@
   --glass-shadow: 26 31 49;
   --ease: cubic-bezier(.22,.72,.24,1);
   position: fixed; z-index: 50;
-  top: max(env(safe-area-inset-top), 12px); inset-inline: 0; margin-inline: auto;
-  width: min(1232px, 100% - 48px); height: 66px;
+  top: var(--nav-top); inset-inline: 0; margin-inline: auto;
+  width: min(1232px, 100% - 48px); height: var(--nav-height);
   padding-inline: 14px 11px;
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center;
   border-radius: 23px; font: 650 14px/1.25 var(--font-base);
@@ -40,7 +56,10 @@
   content: ''; position: absolute; inset: 0; border-radius: inherit; z-index: -1;
   transition: box-shadow .3s, border-color .3s;
 }
-.site-nav[data-compact] { height: 56px; translate: 0 -4px; }
+.site-nav[data-compact] {
+  height: 56px;
+  translate: 0 max(-4px, var(--nav-safe-top, 0px) - var(--nav-top));
+}
 .site-nav[data-compact]::before {
   border-color: rgb(var(--ink) / .13);
   box-shadow: inset 0 1px 1px var(--glass-rim), inset 0 -1px 1px rgb(var(--surface) / .52),
@@ -133,12 +152,19 @@
   .nav-contact { padding-inline: 14px; }
 }
 @media (max-width: 767px) {
+  :root {
+    --nav-min-top: 8px;
+    --nav-height: 56px;
+  }
   .site-nav {
-    display: flex; justify-content: space-between; height: 56px;
-    width: calc(100% - 28px); top: max(env(safe-area-inset-top), 8px);
+    display: flex; justify-content: space-between;
+    width: calc(100% - 28px);
     padding-inline: 9px 6px; border-radius: 20px;
   }
-  .site-nav[data-compact] { height: 50px; translate: 0 -2px; }
+  .site-nav[data-compact] {
+    height: 50px;
+    translate: 0 max(-2px, var(--nav-safe-top, 0px) - var(--nav-top));
+  }
   .site-nav .brand-home { gap: 8px; }
   .brand-icon { width: 35px; }
   .brand-name { font-size: 19px; }
