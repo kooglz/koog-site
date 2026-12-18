@@ -1,7 +1,7 @@
 // Tencent CDN sits between Cloudflare and COS. Refresh only release entrypoints, never artwork.
 const crypto = require('node:crypto');
 const https = require('node:https');
-const {readdirSync} = require('node:fs');
+const {readFileSync,readdirSync} = require('node:fs');
 const {SECRET_ID, SECRET_KEY} = process.env;
 if (!SECRET_ID || !SECRET_KEY) throw new Error('Tencent CDN purge needs the existing deployment credentials.');
 const host='cdn.tencentcloudapi.com', service='cdn';
@@ -28,6 +28,8 @@ async function call(action,params) {
 }
 (async()=>{
   const paths=['/','/index.html','/sw.js','/sw-upgrade.js','/manifest.webmanifest','/registerSW.js','/content/works.json','/content/site.json','/admin/','/admin/index.html','/admin/config.yml','/admin/studio.js?v=20261101-1','/admin/studio.css?v=20261101-1','/admin/preview.css?v=20261101-1'];
+  const {start_url} = JSON.parse(readFileSync('dist/manifest.webmanifest','utf8'));
+  if (start_url?.startsWith('/?') && !paths.includes(start_url)) paths.push(start_url);
   for (const lang of ['cn','en']) {
     for (const file of readdirSync('dist/share/'+lang)) {
       if (/^[a-zA-Z0-9_-]+\.html$/.test(file)) paths.push('/share/'+lang+'/'+file);

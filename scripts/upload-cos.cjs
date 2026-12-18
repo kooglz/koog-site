@@ -73,7 +73,9 @@ async function uploadFiles() {
   // Publish dependent assets first, then content and HTML, and activate the new worker last.
   const rank = file => {
     const key = path.relative(distPath, file).replace(/\\/g, '/');
-    if (key === 'sw.js') return 4;
+    // Keep the PWA shell and its worker adjacent, after all project share pages.
+    if (key === 'sw.js') return 5;
+    if (key === 'index.html') return 4;
     if (key.endsWith('.html')) return 3;
     if (key.startsWith('content/') || key.endsWith('.webmanifest')) return 2;
     return 1;
@@ -98,6 +100,9 @@ async function uploadFiles() {
         ContentType: mimeType,
         CacheControl: key.startsWith('assets/') ? 'public, max-age=31536000, immutable' : 'public, max-age=2592000',
       };
+
+      // Apple touch icons and social cards are linked with an explicit image format.
+      if (key.startsWith('share-images/')) putObjectParams.CacheControl += ', no-transform';
 
       // 强制让浏览器/微信在线显示 HTML，而不是下载
       if (mimeType === 'text/html') {

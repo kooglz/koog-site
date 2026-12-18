@@ -39,7 +39,7 @@ async function previews() {
     const square = await cover.clone().resize(512,512).blur(20)
       .composite([{input:inset,gravity:'centre'}]).png().toBuffer();
     await sharp(square).jpeg({quality:82,mozjpeg:true}).toFile(jpg);
-    await sharp(square).resize(180).png({palette:true,effort:7}).toFile(png);
+    await sharp(square).resize(180).png({compressionLevel:9,adaptiveFiltering:true}).toFile(png);
     records[id] = {source,jpg:digest(readFileSync(jpg)),png:digest(readFileSync(png))};
   }
   writeFileSync(manifest, JSON.stringify(records,null,2)+'\n');
