@@ -75,13 +75,10 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     
+    <!-- The film and first illustration can load while external fonts resolve. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <!-- 中英文字体：中文用 Noto Sans SC，英文用 Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet">
-    <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
     
     <style>
       #splash-screen {
@@ -117,8 +114,16 @@
         50% { opacity: 1; transform: scale(1.05); }
       }
     </style>
-    <script type="module" crossorigin src="/koog-site/assets/main-DrQfRlqW.js"></script>
-    <link rel="stylesheet" crossorigin href="/koog-site/assets/main-C3nlymWc.css">
+    <script>if (!location.pathname.includes('/share/') && !location.hash.startsWith('#work')) {
+            const art = document.createElement('link');
+            art.rel = 'preload';
+            art.as = 'image';
+            art.fetchPriority = 'high';
+            art.href = "/koog-site/works/editions-26/motion-warm-snow.webp?v=1b47cf914694";
+            document.head.append(art);
+          }</script>
+    <script type="module" crossorigin src="/koog-site/assets/main-DryO7fFp.js"></script>
+    <link rel="stylesheet" crossorigin href="/koog-site/assets/main-Bbizunok.css">
   <link rel="manifest" href="/koog-site/manifest.webmanifest"></head>
   <body>
     <img data-share-cover hidden loading="lazy" alt="" width="512" height="512" src="https://kooglz.github.io/koog-site/share-images/warm-snow.jpg?v=2068284a091d">
@@ -210,14 +215,12 @@
           setTimeout(hideSplash, 4000);
         }
         
-        if (window.netlifyIdentity) {
-          window.netlifyIdentity.on("init", user => {
-            if (!user) {
-              window.netlifyIdentity.on("login", () => {
-                document.location.href = "/admin/";
-              });
-            }
-          });
+        // Only identity callbacks need the editor's third-party widget on the public site.
+        if (/(?:^#|[?&])(?:access|confirmation|invite|recovery|email_change)_token=/.test(location.hash)) {
+          const widget = document.createElement('script');
+          widget.src = 'https://identity.netlify.com/v1/netlify-identity-widget.js';
+          widget.onload = () => window.netlifyIdentity.on('login', () => location.href = '/admin/');
+          document.head.append(widget);
         }
       })();
     </script>
