@@ -7,10 +7,22 @@
       "project_id": "warm-snow"
     },
     {
+      "image": "/works/dingwei-26/six-rams-cover.webp",
+      "alt": "羊羊得意",
+      "alt_en": "Six Rams in Spring",
+      "project_id": "six-rams"
+    },
+    {
       "image": "/works/editions-26/rooftops-cover.webp",
       "alt": "故宫屋脊十兽",
       "alt_en": "Ten Roof Guardians",
       "project_id": "rooftops"
+    },
+    {
+      "image": "/works/dingwei-26/black-ram-cover.webp",
+      "alt": "黑羊献瑞",
+      "alt_en": "Eight Lucky Rams",
+      "project_id": "black-ram"
     },
     {
       "image": "/works/beijing-26/winter-blooms.webp",
@@ -173,6 +185,79 @@
       "year": "2026",
       "client": "KOOG DESIGN · 自主创作",
       "client_en": "KOOG DESIGN · Independent project",
+      "id": "six-rams",
+      "title": "羊羊得意",
+      "title_en": "Six Rams in Spring",
+      "category": "角色设计 / 新春礼品",
+      "category_en": "Character Design & New Year Gifts",
+      "description": "六只小羊各穿一种花纹，结伴跑上新春礼盒。",
+      "description_en": "Six rams carry six patterns onto red envelopes, tea tins and pastry boxes.",
+      "detail_content": {
+        "show_cover": false,
+        "video": "/films/six-rams-590b59c0a2f9.mp4",
+        "video_aspect": "3:4",
+        "full_desc": "### 只看尾巴，能认出是哪只羊吗？\n\n桃粉羊的尾巴像一朵小花，橘红羊的像一片叶子。六只羊都有圆滚滚的身子和小小的蹄子。我们把区别藏在眼神、铃铛和尾巴里。\n\n### 羊身上的花纹从哪儿来？\n\n桃粉羊配钱币纹，湖蓝羊配菱格纹，橘红羊配海棠纹。藤紫、青绿和明黄三只，分别穿上鱼鳞纹、回纹和如意云纹。把六只羊排在一起，再各挑一只，分别印上红包、贺卡盒、糕点礼盒、手提袋、茶罐和糖盒。",
+        "full_desc_en": "### Can you tell them apart by their tails?\n\nThe peach ram has a little flower for a tail. The orange one has a leaf. All six have round bodies and tiny hooves, so we gave each a distinct expression, bell and tail.\n\n### What patterns do they wear?\n\nCoins for peach, diamonds for blue and crabapple blossoms for orange. The purple, green and yellow rams wear fish scales, a key fret and auspicious clouds. Each ram also has a place of its own on an envelope, a card box, a pastry box, a gift bag, a tea tin or a candy box.",
+        "images": [
+          {
+            "url": "/works/dingwei-26/six-rams-gifts.webp",
+            "alt": "六只小羊和新春礼品",
+            "alt_en": "The six rams and their New Year gifts",
+            "width": 1536,
+            "height": 2048
+          },
+          {
+            "url": "/works/dingwei-26/six-rams-peach.webp",
+            "alt": "桃粉羊身上的钱币纹和铃铛",
+            "alt_en": "The peach ram with a bell and coin motifs",
+            "width": 1536,
+            "height": 2048
+          },
+          {
+            "url": "/works/dingwei-26/six-rams-yellow.webp",
+            "alt": "明黄羊的如意云纹和卷尾",
+            "alt_en": "A curled tail and cloud motifs on the yellow ram",
+            "width": 1536,
+            "height": 2048
+          },
+          {
+            "url": "/works/dingwei-26/six-rams-envelopes.webp",
+            "alt": "六色迎春红包",
+            "alt_en": "New Year envelopes in six colours",
+            "width": 1536,
+            "height": 2048
+          },
+          {
+            "url": "/works/dingwei-26/six-rams-tea.webp",
+            "alt": "团圆茶罐上的青绿羊与弧面排字",
+            "alt_en": "The green ram and lettering on the curved tea tin",
+            "width": 1536,
+            "height": 2048
+          },
+          {
+            "url": "/works/dingwei-26/six-rams-boxes.webp",
+            "alt": "打开的新春糕点礼盒和茶罐",
+            "alt_en": "An open pastry box and tea tin",
+            "width": 1536,
+            "height": 2048
+          },
+          {
+            "url": "/works/dingwei-26/six-rams-packaging.webp",
+            "alt": "红包、卡盒、糕点礼盒、手提袋、茶罐和糖盒",
+            "alt_en": "Envelopes, greeting cards, pastry packaging, a gift bag, a tea tin and a candy box",
+            "width": 1536,
+            "height": 2048
+          }
+        ]
+      },
+      "image": "/works/dingwei-26/six-rams-cover.webp",
+      "independent": true,
+      "discipline": "character"
+    },
+    {
+      "year": "2026",
+      "client": "KOOG DESIGN · 自主创作",
+      "client_en": "KOOG DESIGN · Independent project",
       "id": "nine-dragons",
       "title": "龙生九子",
       "title_en": "Nine Sons of the Dragon",
@@ -196,6 +281,86 @@
       "image": "/works/editions-26/nine-dragons-cover.webp",
       "independent": true,
       "discipline": "illustration"
+    },
+    {
+      "year": "2026",
+      "client": "KOOG DESIGN · 自主创作",
+      "client_en": "KOOG DESIGN · Independent project",
+      "id": "black-ram",
+      "title": "丁未新春 · 黑羊献瑞",
+      "title_en": "Black Rams · Eight New Year Wishes",
+      "category": "民俗插画 / 红包封面",
+      "category_en": "Folk Illustration & Digital Red Envelopes",
+      "description": "黑羊驮着福字葫芦跃进团花，八句新春祝福各有一个动作。",
+      "description_en": "A ram leaps into a floral medallion with a lucky gourd. Each wish has its own gesture.",
+      "detail_content": {
+        "show_cover": false,
+        "video": "/films/black-ram-cb2c530085a1.mp4",
+        "video_aspect": "3:4",
+        "full_desc": "### 黑羊背上驮着什么？\n\n第一只驮着写了「福」的葫芦，四蹄腾空。到了「年年有余」，背上换成一尾跃出水面的锦鲤。画「团团圆圆」时，让羊扭过头，正好看见背上的一碗汤圆。\n\n### 八句祝福怎样放进一朵花里？\n\n每张海报取一句四字祝词，沿团花四角各放一个字。中间留给黑羊，身上的花、角上的彩纹和蹄尖都用亮色点出来。做成微信红包封面后，每句祝福有三秒钟，刚好让小羊迈步、回头，或一跃迎春。",
+        "full_desc_en": "### What is the ram carrying?\n\nThe first ram leaps with a gourd bearing the character for good fortune. For Abundance, a carp springs out of the waves on its back. In Together Again, the ram turns to look at a bowl of tangyuan, the round dumplings shared at family reunions.\n\n### How does a wish fit inside a flower?\n\nEach of the eight posters places the four characters of a wish around a floral medallion. A black ram takes the centre, with bright accents on its coat, horns and hooves. On WeChat red envelopes, each wish lasts three seconds, long enough for a step, a glance back or a leap into spring.",
+        "images": [
+          {
+            "url": "/works/dingwei-26/black-ram-01.webp",
+            "alt": "羊羊得意 · 福字葫芦",
+            "alt_en": "Good Fortune · A lucky gourd",
+            "width": 1536,
+            "height": 2048
+          },
+          {
+            "url": "/works/dingwei-26/black-ram-02.webp",
+            "alt": "年年有余 · 锦鲤跃浪",
+            "alt_en": "Abundance · A leaping carp",
+            "width": 1536,
+            "height": 2048
+          },
+          {
+            "url": "/works/dingwei-26/black-ram-03.webp",
+            "alt": "喜气羊羊 · 春燕衔花",
+            "alt_en": "Joyful Spring · A swallow with a flower",
+            "width": 1536,
+            "height": 2048
+          },
+          {
+            "url": "/works/dingwei-26/black-ram-04.webp",
+            "alt": "招财进宝 · 福袋悬钱",
+            "alt_en": "Prosperity · A purse with a hanging coin",
+            "width": 1536,
+            "height": 2048
+          },
+          {
+            "url": "/works/dingwei-26/black-ram-05.webp",
+            "alt": "团团圆圆 · 一碗汤圆",
+            "alt_en": "Together Again · A bowl of tangyuan",
+            "width": 1536,
+            "height": 2048
+          },
+          {
+            "url": "/works/dingwei-26/black-ram-06.webp",
+            "alt": "福星高照 · 花灯随行",
+            "alt_en": "Lucky Star · A bright lantern",
+            "width": 1536,
+            "height": 2048
+          },
+          {
+            "url": "/works/dingwei-26/black-ram-07.webp",
+            "alt": "平安喜乐 · 平安果",
+            "alt_en": "Peace & Joy · An apple",
+            "width": 1536,
+            "height": 2048
+          },
+          {
+            "url": "/works/dingwei-26/black-ram-08.webp",
+            "alt": "一跃迎春 · 春果开花",
+            "alt_en": "Hello Spring · A blossom on a spring fruit",
+            "width": 1536,
+            "height": 2048
+          }
+        ]
+      },
+      "image": "/works/dingwei-26/black-ram-cover.webp",
+      "independent": true,
+      "discipline": "craft"
     },
     {
       "id": "winter-blooms",
