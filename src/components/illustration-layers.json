@@ -489,7 +489,16 @@
         "name": [
           "报春燕",
           "Spring Swallow"
-        ]
+        ],
+        "svgMotion": {
+          "src": "/works/editions-26/spring-swallow-a042091a8a8c.svg",
+          "bounds": [
+            -1,
+            -13.9,
+            102.1,
+            123.8
+          ]
+        }
       },
       {
         "x": 291,
@@ -502,7 +511,16 @@
         "name": [
           "迎春羊",
           "Spring Ram"
-        ]
+        ],
+        "svgMotion": {
+          "src": "/works/editions-26/spring-spring-c1f8a38e7ee3.svg",
+          "bounds": [
+            -0.8,
+            -1.1,
+            101.5,
+            104.2
+          ]
+        }
       },
       {
         "x": 918,
@@ -515,7 +533,16 @@
           "团圆羊",
           "Reunion Ram"
         ],
-        "focus": "/works/hero-26/focus-spring-reunion.webp"
+        "focus": "/works/hero-26/focus-spring-reunion.webp",
+        "svgMotion": {
+          "src": "/works/editions-26/spring-reunion-fc4bea9e3b76.svg",
+          "bounds": [
+            -2.9,
+            -3.3,
+            105.9,
+            106.7
+          ]
+        }
       },
       {
         "x": 947,
@@ -528,7 +555,16 @@
           "平安羊",
           "Peace Ram"
         ],
-        "focus": "/works/hero-26/focus-spring-peace.webp"
+        "focus": "/works/hero-26/focus-spring-peace.webp",
+        "svgMotion": {
+          "src": "/works/editions-26/spring-peace-b82d8e606bdc.svg",
+          "bounds": [
+            -1,
+            -1.1,
+            101.5,
+            103.5
+          ]
+        }
       },
       {
         "x": 439,
@@ -540,10 +576,20 @@
         "name": [
           "如意羊",
           "Wishing Ram"
-        ]
+        ],
+        "svgMotion": {
+          "src": "/works/editions-26/spring-wishes-a6308b5e1263.svg",
+          "bounds": [
+            -2.9,
+            -1,
+            103.5,
+            103.4
+          ]
+        }
       }
     ],
-    "revision": "e6d72ee136ed"
+    "revision": "e6d72ee136ed",
+    "cycleMs": 3000
   },
   "十二生肖1.jpg": {
     "src": "/works/hero-26/motion-zodiac.webp",
@@ -1389,7 +1435,16 @@
           "明黄羊 · 如意云纹",
           "Yellow · Auspicious clouds"
         ],
-        "focus": "/works/dingwei-26/focus-six-rams-0.webp"
+        "focus": "/works/dingwei-26/focus-six-rams-0.webp",
+        "svgMotion": {
+          "src": "/works/dingwei-26/run-yellow-f47e64345bef.svg",
+          "bounds": [
+            -14,
+            -12,
+            125,
+            124
+          ]
+        }
       },
       {
         "x": 222,
@@ -1402,7 +1457,16 @@
           "湖蓝羊 · 菱格纹",
           "Blue · Diamonds"
         ],
-        "focus": "/works/dingwei-26/focus-six-rams-1.webp"
+        "focus": "/works/dingwei-26/focus-six-rams-1.webp",
+        "svgMotion": {
+          "src": "/works/dingwei-26/run-blue-5cf6b016b2f4.svg",
+          "bounds": [
+            -14,
+            -12,
+            125,
+            124
+          ]
+        }
       },
       {
         "x": 934,
@@ -1415,7 +1479,16 @@
           "青绿羊 · 回纹",
           "Green · Key fret"
         ],
-        "focus": "/works/dingwei-26/focus-six-rams-2.webp"
+        "focus": "/works/dingwei-26/focus-six-rams-2.webp",
+        "svgMotion": {
+          "src": "/works/dingwei-26/run-green-987b428bb535.svg",
+          "bounds": [
+            -14,
+            -12,
+            125,
+            124
+          ]
+        }
       },
       {
         "x": 171,
@@ -1428,7 +1501,16 @@
           "藤紫羊 · 鱼鳞纹",
           "Purple · Fish scales"
         ],
-        "focus": "/works/dingwei-26/focus-six-rams-3.webp"
+        "focus": "/works/dingwei-26/focus-six-rams-3.webp",
+        "svgMotion": {
+          "src": "/works/dingwei-26/run-purple-104f17c35997.svg",
+          "bounds": [
+            -14,
+            -12,
+            125,
+            124
+          ]
+        }
       },
       {
         "x": 1009,
@@ -1441,7 +1523,16 @@
           "橘红羊 · 海棠纹",
           "Orange · Crabapple blossoms"
         ],
-        "focus": "/works/dingwei-26/focus-six-rams-4.webp"
+        "focus": "/works/dingwei-26/focus-six-rams-4.webp",
+        "svgMotion": {
+          "src": "/works/dingwei-26/run-orange-752641fcbc41.svg",
+          "bounds": [
+            -14,
+            -12,
+            125,
+            124
+          ]
+        }
       },
       {
         "x": 592,
@@ -1454,10 +1545,20 @@
           "桃粉羊 · 钱币纹",
           "Peach · Coins"
         ],
-        "focus": "/works/dingwei-26/focus-six-rams-5.webp"
+        "focus": "/works/dingwei-26/focus-six-rams-5.webp",
+        "svgMotion": {
+          "src": "/works/dingwei-26/run-peach-7395788bd2f0.svg",
+          "bounds": [
+            -14,
+            -12,
+            125,
+            124
+          ]
+        }
       }
     ],
-    "revision": "7bb6e8e1fa06"
+    "revision": "7bb6e8e1fa06",
+    "cycleMs": 6000
   },
   "black-ram-cover.webp": {
     "src": "/works/dingwei-26/motion-black-ram-8eb2271223d8.webp",
@@ -1465,7 +1566,7 @@
     "height": 595,
     "layers": [
       {
-        "x": 189,
+        "x": 177,
         "y": 187,
         "r": -8,
         "left": 0,
@@ -1475,11 +1576,20 @@
           "喜气羊羊 · 春燕衔花",
           "Joyful Spring"
         ],
-        "focus": "/works/dingwei-26/focus-black-ram-0.webp"
+        "focus": "/works/dingwei-26/focus-black-ram-0.webp",
+        "svgMotion": {
+          "src": "/works/dingwei-26/swallow-4e7e8dfb2f75.svg",
+          "bounds": [
+            -2,
+            -2,
+            104,
+            104
+          ]
+        }
       },
       {
-        "x": 902,
-        "y": 810,
+        "x": 991,
+        "y": 825,
         "r": 8,
         "left": 282,
         "width": 285,
@@ -1488,7 +1598,16 @@
           "年年有余 · 锦鲤跃浪",
           "Abundance"
         ],
-        "focus": "/works/dingwei-26/focus-black-ram-1.webp"
+        "focus": "/works/dingwei-26/focus-black-ram-1.webp",
+        "svgMotion": {
+          "src": "/works/dingwei-26/carp-9be06bea86a9.svg",
+          "bounds": [
+            -2,
+            -2,
+            104,
+            104
+          ]
+        }
       },
       {
         "x": 623,
@@ -1501,9 +1620,19 @@
           "羊羊得意 · 福字葫芦",
           "Good Fortune"
         ],
-        "focus": "/works/dingwei-26/focus-black-ram-2.webp"
+        "focus": "/works/dingwei-26/focus-black-ram-2.webp",
+        "svgMotion": {
+          "src": "/works/dingwei-26/leap-a1f374cb1556.svg",
+          "bounds": [
+            -9,
+            -23,
+            118,
+            146
+          ]
+        }
       }
     ],
-    "revision": "42a6b253904b"
+    "revision": "42a6b253904b",
+    "cycleMs": 3000
   }
 }

@@ -80,10 +80,8 @@
 .figure-window, .figure-media, .figure-hit { position: absolute; inset: 0; }
 .figure-window { display: block; overflow: hidden; }
 .figure-loop { display: none; position: absolute; max-width: none; pointer-events: none; }
-@supports selector(:has(*)) {
-  .figure-loop.is-ready { display: block; }
-  .figure-media:has(.figure-loop.is-ready) .figure-window { visibility: hidden; }
-}
+.figure-loop.is-ready { display: block; }
+.figure-loop.is-ready + .figure-window { visibility: hidden; }
 .figure-window img {
   position: absolute; max-width: none; top: 0; pointer-events: none;
 }

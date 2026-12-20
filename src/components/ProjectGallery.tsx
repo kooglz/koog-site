@@ -10,7 +10,7 @@ interface Props {
   language: 'cn' | 'en';
   title: string;
   category: string;
-  film?: { src: string; poster: string; aspect?: '3:4' | '9:16' };
+  film?: { src: string; poster: string; aspect?: '3:4' | '9:16'; duration?: string };
   images: { url: string; alt?: string; caption?: string; width?: number; height?: number }[];
   children: ReactNode;
 }
@@ -71,6 +71,7 @@ function travel(dialog: HTMLDialogElement, source: HTMLImageElement | null, clos
 export default function ProjectGallery({ slides, language, title, category, images, film, children }: Props) {
   const cn = language === 'cn';
   const [playFilm, setPlayFilm] = useState(false);
+  const playLabel = cn ? (film?.duration ? '播放宣传片' : '播放短片') : 'Play film';
   const player = useRef<HTMLVideoElement>(null);
   const story = useRef<HTMLDivElement>(null);
   const viewer = useRef<HTMLDialogElement>(null);
@@ -158,9 +159,12 @@ export default function ProjectGallery({ slides, language, title, category, imag
               <video ref={player} controls playsInline autoPlay preload="none" src={film.src}
                 aria-label={title} poster={film.poster} />
             ) : (
-              <button type="button" onClick={() => setPlayFilm(true)} aria-label={cn ? '播放短片' : 'Play film'}>
+              <button type="button" onClick={() => setPlayFilm(true)} aria-label={[playLabel, film.duration].filter(Boolean).join(' ')}>
                 <img src={film.poster} width="900" height="1200" alt="" />
-                <span><Play size={17} fill="currentColor"/>{film.aspect !== '3:4' && (cn ? '播放短片' : 'Play film')}</span>
+                <span>
+                  <Play size={17} fill="currentColor"/>{film.aspect !== '3:4' && playLabel}
+                  {film.duration && <small>{film.duration}</small>}
+                </span>
               </button>
             )}
           </div>

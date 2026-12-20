@@ -117,6 +117,14 @@
   background: #f8f3df; color: #153a33;
 }
 .project-film button:focus-visible { outline-offset: -4px; }
+.project-film[data-aspect="9:16"] { background: #16144e; }
+.project-film[data-aspect="9:16"] button {
+  display: flex; flex-direction: column; background: linear-gradient(145deg, #0758f5 60%, #2314bc);
+}
+.project-film[data-aspect="9:16"] button span {
+  margin: auto; padding: min(1.4svh, 12px) 5%; background: white; color: #1a1a9e;
+}
+.project-film button small { font-variant-numeric: tabular-nums; font-weight: 500; }
 .project-film[data-aspect="3:4"] {
   aspect-ratio: 3 / 4; width: min(100%, 56svh); background: rgb(var(--surface-raised));
 }

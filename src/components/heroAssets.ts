@@ -1,15 +1,19 @@
 import sheets from './illustration-layers.json';
 import { getAssetUrl } from '../assetUrl';
 
+export type MotionAsset = { src: string; bounds: number[] };
+
 interface FigureSheet {
   src: string;
+  cycleMs?: number;
   width: number;
   height: number;
   layers: {
     x: number; y: number; r: number; left: number; width: number; height: number;
     name: string[];
     focus?: string;
-    loop?: { src: string; bounds: number[]; position?: { x: number; y: number; r: number } };
+    svgMotion?: MotionAsset;
+    loop?: MotionAsset & { position?: { x: number; y: number; r: number } };
   }[];
 }
 

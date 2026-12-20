@@ -4,7 +4,7 @@ import HeroArtwork from './HeroArtwork';
 import HeroAtmosphere from './HeroAtmosphere';
 import { sceneFor, sceneStyle, titleArt } from './heroScenes';
 import { getAssetUrl } from '../assetUrl';
-import { artworkSource, isLayered } from './heroAssets';
+import { artworkSource, isLayered, sheetFor } from './heroAssets';
 import ArtworkFocus from './ArtworkFocus';
 import { selectArtwork, type Selection } from './focusGeometry';
 import './hero-carousel.css';
@@ -55,6 +55,7 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
   const [hidden, setHidden] = useState(document.hidden);
   const [hovered, setHovered] = useState(false);
   const [touching, setTouching] = useState(false);
+  const [choosing, setChoosing] = useState(false);
   const [directOpen, setDirectOpen] = useState(() => matchMedia(phoneQuery).matches);
   const [ready, setReady] = useState(!document.getElementById('splash-screen'));
   const [selection, setSelection] = useState<Selection | null>(null);
@@ -67,10 +68,11 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
   const count = slides.length;
   const active = position % (count || 1);
   const current = slides[active];
+  const cycleMs = current && sheetFor(current.image)?.cycleMs;
   const cn = language === 'cn';
   // A pointer can hold the current slide without silencing the artwork.
   const playing = ready && visible && !hidden && !paused && !selection;
-  const running = count > 1 && playing && !hovered && !touching;
+  const running = count > 1 && playing && !hovered && !touching && !choosing;
   const move = useCallback((delta: number) => {
     if (selection || count < 2 || !delta) return;
     setBackward(delta < 0);
@@ -119,15 +121,30 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
     // Reuse the adjacent preload. On slow connections keep the current frame
     // visible until the next one can paint. Manual navigation stays immediate.
     let cancelled = false;
-    const timer = setTimeout(async () => {
+    const advance = async () => {
       await nextImage.current?.decode?.().catch(() => {});
       if (!cancelled) move(1);
-    }, slideIntervalMs);
+    };
+    // Allow one complete SVG cycle after loading. Slow or failed downloads
+    // must never stall the carousel or delay a manual swipe.
+    let timer: number;
+    if (cycleMs) {
+      const vectors = region.current?.querySelectorAll<HTMLImageElement>('.is-active .figure-loop') ?? [];
+      const loaded = Promise.allSettled(Array.from(vectors, img => img.decode?.()));
+      const timeout = new Promise(resolve => { timer = window.setTimeout(resolve, 2500); });
+      Promise.race([loaded, timeout]).then(() => {
+        if (cancelled) return;
+        clearTimeout(timer);
+        timer = window.setTimeout(advance, cycleMs + 600);
+      });
+    } else {
+      timer = window.setTimeout(advance, slideIntervalMs);
+    }
     return () => {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [running, move]);
+  }, [running, move, cycleMs]);
 
   const title = current?.alt || 'KOOG DESIGN';
   const compact = title.length > (cn ? 5 : 16);
@@ -140,7 +157,7 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
   const zoom = cn ? '放大查看' : 'Enlarge artwork';
   const view = cn ? '查看项目' : 'View project';
   const choose = cn ? '选择轮播项目' : 'Choose a project';
-  const artwork = current && <HeroArtwork image={current.image} alt={title} />;
+  const artwork = current && <HeroArtwork image={current.image} alt={title} playVectors={playing} />;
   return (
     <section ref={region} className="hero-carousel" data-work={name} data-scene={scene} style={sceneStyle(scene)} data-backward={backward} data-cutout={graphic} data-ready={ready} data-playing={playing}
       aria-roledescription={cn ? '轮播' : 'carousel'} aria-label={cn ? '精选作品轮播' : 'Selected projects'}
@@ -152,7 +169,9 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
           move(event.key === 'ArrowLeft' ? -1 : 1);
         }
       }}
-      onFocusCapture={event => { if (!selection && event.target.matches(':focus-visible')) setPaused(true); }}
+      onFocusCapture={event => {
+        if (!selection && event.target.matches(':focus-visible:not([data-pointer])')) setPaused(true);
+      }}
       onTouchStart={event => {
         if (selection) return;
         setTouching(true);
@@ -235,11 +254,11 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
           <label className="hero-picker" title={choose}>
             <SlideDots active={active} count={count}/>
             <select aria-label={choose} value={active}
-              onPointerDown={e => { e.currentTarget.dataset.pointer = ''; }}
+              onPointerDown={e => { e.currentTarget.dataset.pointer = ''; setChoosing(true); }}
+              onClick={() => setChoosing(false)}
               onKeyDown={e => { delete e.currentTarget.dataset.pointer; }}
-              onBlur={e => { delete e.currentTarget.dataset.pointer; }}
-              onFocus={() => { if (directOpen) setPaused(true); }}
-              onChange={e => move(Number(e.target.value) - active)}>
+              onBlur={e => { delete e.currentTarget.dataset.pointer; setChoosing(false); }}
+              onChange={e => { setChoosing(false); move(Number(e.target.value) - active); }}>
               {slides.map((s,i) => <option value={i} key={s.image}>{number(i+1)} · {s.alt}</option>)}
             </select>
           </label>

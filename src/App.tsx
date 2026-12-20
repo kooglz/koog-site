@@ -50,6 +50,7 @@ interface WorkItem {
     show_cover?: boolean;
     video?: string;
     video_aspect?: '3:4' | '9:16';
+    video_duration?: string;
     full_desc?: string;
     full_desc_en?: string;
     images?: { url: string; alt?: string; alt_en?: string; caption?: string; caption_en?: string; width?: number; height?: number }[];
@@ -495,6 +496,7 @@ const App: React.FC = () => {
               film={selectedProject.detail_content?.video ? {
                 src: getAssetUrl(selectedProject.detail_content.video),
                 aspect: selectedProject.detail_content.video_aspect,
+                duration: selectedProject.detail_content.video_duration,
                 poster: selectedProject.image,
               } : undefined}
               images={[

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
 import sharp from 'sharp';
-import { checkHeroSheet } from './check-hero-sheets.mjs';
+import { checkHeroMotion, checkHeroSheet } from './check-hero-sheets.mjs';
 
 // Two figures, one transparent gutter, and a barely visible pixel on the last row.
 const alpha = [
@@ -60,4 +60,19 @@ test('rejects a missing figure or even one clipped translucent pixel', async () 
 test('rejects a crop covering only the transparent gutter', async () => {
   const layers = [left, { left: 2, width: 1, height: 3 }, right];
   await assert.rejects(checkHeroSheet({ ...sheet, layers }, bytes), /empty crop at 2/);
+});
+
+test('motion allows transparent margins and requires versioned, self-contained SVG loops', () => {
+  const loop = '<animate attributeName="opacity" dur="3s" repeatCount="indefinite" values="0;1;0"/>';
+  const svg = content => Buffer.from(`<svg viewBox="0 0 10 10">${content}</svg>`);
+  const asset = data => ({src: pathFor(data).replace('.webp', '.svg'), bounds: [-5, -10, 110, 120]});
+  const data = svg(loop);
+  checkHeroMotion(asset(data), 3000, data);
+  assert.throws(() => checkHeroMotion(asset(data), 3000, svg('')), /new filename/);
+  assert.throws(() => checkHeroMotion({...asset(data), bounds: [0, 0, 0, 1]}, 3000, data), /bounds/);
+  assert.throws(() => checkHeroMotion(asset(data), 6000, data), /cycleMs/);
+  const still = svg('<path d="M0 0"/>');
+  assert.throws(() => checkHeroMotion(asset(still), 3000, still), /animation/);
+  const external = svg(loop + '<use href="other.svg#ram"/>');
+  assert.throws(() => checkHeroMotion(asset(external), 3000, external), /self-contained/);
 });

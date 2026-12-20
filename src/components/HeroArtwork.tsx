@@ -1,25 +1,26 @@
 import { useState, type CSSProperties } from 'react';
-import { sheetFor } from './heroAssets';
+import { sheetFor, type MotionAsset } from './heroAssets';
 import { getAssetUrl } from '../assetUrl';
 
 interface ArtworkProps {
   image: string;
   alt: string;
+  playVectors?: boolean;
   showcase?: 'playing' | 'paused';
 }
 
 // Register each transparent loop against the static figure's visible bounds.
 // Keep the high-resolution sprite in place until the motion file has decoded.
-function CharacterLoop({src, bounds}: {src: string; bounds: number[]}) {
+function CharacterLoop({src, bounds}: MotionAsset) {
   const [left, top, width, height] = bounds;
   return <img className="figure-loop" src={getAssetUrl(src)} alt="" draggable={false}
-    decoding="async" fetchPriority="low"
+    decoding="async" fetchPriority={src.endsWith('.svg') ? 'auto' : 'low'}
     style={{left:left+'%',top:top+'%',width:width+'%',height:height+'%'}}
     onLoad={e=>e.currentTarget.classList.add('is-ready')}
     onError={e=>e.currentTarget.classList.remove('is-ready')}/>;
 }
 
-export default function HeroArtwork({ image, alt, showcase }: ArtworkProps) {
+export default function HeroArtwork({ image, alt, showcase, playVectors }: ArtworkProps) {
   const [error, setError] = useState(false);
   const sheet = sheetFor(image);
   if (!sheet || error) return (
@@ -29,14 +30,14 @@ export default function HeroArtwork({ image, alt, showcase }: ArtworkProps) {
   );
 
   const src = getAssetUrl(sheet.src);
-  // The carousel uses all the stills. The project player keeps its own cast
-  // and positions even while paused, so the figures never jump on resume.
+  // GIF loops and their custom layout belong only to the project player.
   const layers = showcase ? sheet.layers.filter(layer => layer.loop) : sheet.layers;
   return (
     <span className="paper-scene" role="img" aria-label={alt}>
       {layers.map((layer, i) => {
         const {left,width,height} = layer;
         const {x,y,r} = (showcase && layer.loop?.position) || layer;
+        const motion = showcase === 'playing' ? layer.loop : playVectors ? layer.svgMotion : undefined;
         const lead = i === layers.length - 1;
         return (
           <span key={i} className="paper-figure" style={{
@@ -49,6 +50,7 @@ export default function HeroArtwork({ image, alt, showcase }: ArtworkProps) {
             '--origin-y': ((500-y)/28) + '%',
           } as CSSProperties}>
             <span className="figure-media">
+              {motion && <CharacterLoop {...motion}/>}
               <span className="figure-window">
                 <img src={src} alt="" draggable={false} decoding="async" fetchPriority="high"
                   onLoad={({ currentTarget: img }) => {
@@ -64,7 +66,6 @@ export default function HeroArtwork({ image, alt, showcase }: ArtworkProps) {
                     left: -100 * left / width + '%',
                   }} />
               </span>
-              {showcase === 'playing' && layer.loop && <CharacterLoop {...layer.loop}/>}
             </span>
             <span className="figure-hit" />
           </span>

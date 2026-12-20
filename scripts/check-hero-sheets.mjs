@@ -51,10 +51,30 @@ export async function checkHeroSheet({src, width, height, layers}, bytes) {
   assert(!alpha.some(value => value > 0), `${src}: artwork outside crop boundaries`);
 }
 
+export function checkHeroMotion({src, bounds}, cycleMs, bytes) {
+  const digest = createHash('sha256').update(bytes).digest('hex').slice(0, 12);
+  assert(src.endsWith(`-${digest}.svg`), `${src}: use a new filename ending in -${digest}.svg`);
+  assert(Array.isArray(bounds) && bounds.length === 4 && bounds.every(Number.isFinite)
+    && bounds[2] > 0 && bounds[3] > 0, `${src}: invalid SVG bounds`);
+  const svg = bytes.toString('utf8');
+  assert(/<svg\b[^>]*\bviewBox=/.test(svg) && !/<(?:script|foreignObject|image)\b|\bhref=["'](?!#)/i.test(svg),
+    `${src}: expected a self-contained vector with a viewBox`);
+  const loops = svg.match(/<animate(?:Transform|Motion)?\b[^>]*>/g) ?? [];
+  assert(Number.isFinite(cycleMs) && cycleMs > 0 && loops.some(tag =>
+    tag.includes('repeatCount="indefinite"') && tag.includes(`dur="${cycleMs / 1000}s"`)),
+    `${src}: no repeating animation matching cycleMs`);
+}
+
 export async function checkHeroSheets() {
   const sheets = JSON.parse(await readFile('src/components/illustration-layers.json', 'utf8'));
+  let vectors = 0;
   for (const sheet of Object.values(sheets)) {
     await checkHeroSheet(sheet, await readFile('public' + sheet.src));
+    for (const {svgMotion} of sheet.layers) {
+      if (!svgMotion) continue;
+      checkHeroMotion(svgMotion, sheet.cycleMs, await readFile('public' + svgMotion.src));
+      vectors++;
+    }
   }
-  console.log(`Checked ${Object.keys(sheets).length} hero sheets, versioned paths and crop bounds.`);
+  console.log(`Checked ${Object.keys(sheets).length} hero sheets and ${vectors} SVG loops, versioned paths and bounds.`);
 }
