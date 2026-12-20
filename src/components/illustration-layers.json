@@ -85,7 +85,7 @@
     "revision": "0c10f51018d9"
   },
   "hero-duck.webp": {
-    "src": "/works/editions-26/motion-winter-duck.webp",
+    "src": "/works/editions-26/motion-winter-duck-60bfae316050.webp",
     "width": 1959,
     "height": 704,
     "layers": [
@@ -360,7 +360,7 @@
     "revision": "67f9db5bb4c0"
   },
   "tangtouya-cover.jpg": {
-    "src": "/works/editions-26/motion-tangtouya-ip.webp",
+    "src": "/works/editions-26/motion-tangtouya-ip-ff393373f5cf.webp",
     "width": 1924,
     "height": 752,
     "layers": [
@@ -474,7 +474,7 @@
     "revision": "d2be14543d91"
   },
   "spring-box-cover.webp": {
-    "src": "/works/editions-26/motion-spring-box.webp",
+    "src": "/works/editions-26/motion-spring-box-915f20196a55.webp",
     "width": 2142,
     "height": 557,
     "layers": [
@@ -1372,5 +1372,138 @@
       }
     ],
     "revision": "d0c6ca802fad"
+  },
+  "six-rams-cover.webp": {
+    "src": "/works/dingwei-26/motion-six-rams-03fcbffabf9c.webp",
+    "width": 2105,
+    "height": 549,
+    "layers": [
+      {
+        "x": 576,
+        "y": 179,
+        "r": 6,
+        "left": 0,
+        "width": 251,
+        "height": 246,
+        "name": [
+          "明黄羊 · 如意云纹",
+          "Yellow · Auspicious clouds"
+        ],
+        "focus": "/works/dingwei-26/focus-six-rams-0.webp"
+      },
+      {
+        "x": 222,
+        "y": 245,
+        "r": -5,
+        "left": 257,
+        "width": 338,
+        "height": 328,
+        "name": [
+          "湖蓝羊 · 菱格纹",
+          "Blue · Diamonds"
+        ],
+        "focus": "/works/dingwei-26/focus-six-rams-1.webp"
+      },
+      {
+        "x": 934,
+        "y": 241,
+        "r": 9,
+        "left": 601,
+        "width": 328,
+        "height": 316,
+        "name": [
+          "青绿羊 · 回纹",
+          "Green · Key fret"
+        ],
+        "focus": "/works/dingwei-26/focus-six-rams-2.webp"
+      },
+      {
+        "x": 171,
+        "y": 709,
+        "r": -10,
+        "left": 935,
+        "width": 279,
+        "height": 274,
+        "name": [
+          "藤紫羊 · 鱼鳞纹",
+          "Purple · Fish scales"
+        ],
+        "focus": "/works/dingwei-26/focus-six-rams-3.webp"
+      },
+      {
+        "x": 1009,
+        "y": 710,
+        "r": 4,
+        "left": 1220,
+        "width": 305,
+        "height": 305,
+        "name": [
+          "橘红羊 · 海棠纹",
+          "Orange · Crabapple blossoms"
+        ],
+        "focus": "/works/dingwei-26/focus-six-rams-4.webp"
+      },
+      {
+        "x": 592,
+        "y": 628,
+        "r": -3,
+        "left": 1531,
+        "width": 568,
+        "height": 549,
+        "name": [
+          "桃粉羊 · 钱币纹",
+          "Peach · Coins"
+        ],
+        "focus": "/works/dingwei-26/focus-six-rams-5.webp"
+      }
+    ],
+    "revision": "7bb6e8e1fa06"
+  },
+  "black-ram-cover.webp": {
+    "src": "/works/dingwei-26/motion-black-ram-8eb2271223d8.webp",
+    "width": 1429,
+    "height": 595,
+    "layers": [
+      {
+        "x": 189,
+        "y": 187,
+        "r": -8,
+        "left": 0,
+        "width": 276,
+        "height": 278,
+        "name": [
+          "喜气羊羊 · 春燕衔花",
+          "Joyful Spring"
+        ],
+        "focus": "/works/dingwei-26/focus-black-ram-0.webp"
+      },
+      {
+        "x": 902,
+        "y": 810,
+        "r": 8,
+        "left": 282,
+        "width": 285,
+        "height": 286,
+        "name": [
+          "年年有余 · 锦鲤跃浪",
+          "Abundance"
+        ],
+        "focus": "/works/dingwei-26/focus-black-ram-1.webp"
+      },
+      {
+        "x": 623,
+        "y": 495,
+        "r": -10,
+        "left": 573,
+        "width": 850,
+        "height": 595,
+        "name": [
+          "羊羊得意 · 福字葫芦",
+          "Good Fortune"
+        ],
+        "focus": "/works/dingwei-26/focus-black-ram-2.webp"
+      }
+    ],
+    "revision": "42a6b253904b"
   }
 }

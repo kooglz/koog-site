@@ -19,6 +19,7 @@
     "check-content": "node scripts/check-content.mjs",
     "check:image-cache": "node scripts/check-image-cache.mjs",
     "test:share": "node --test scripts/test-project-previews.mjs",
+    "test:hero": "node --test scripts/test-hero-sheets.mjs",
     "prepare:media": "node scripts/project-previews.mjs images && node scripts/generate-media-revisions.mjs",
     "predev": "npm run prepare:media"
   },

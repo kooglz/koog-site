@@ -3,6 +3,8 @@ import type { CSSProperties } from 'react';
 // The artwork, its reflection of light and the dark background share a palette.
 const palettes = {
   snow:     ['#cfe6ff', '#242354', '#507fef', '#ffa8c4'],
+  rams:     ['#ffdfdf', '#591333', '#d12657', '#ffcd64'],
+  fortune:  ['#ffe5ac', '#581222', '#c43020', '#ffce58'],
   dragon:   ['#ffdb9f', '#591b27', '#d84023', '#ffc25c'],
   spring:   ['#ffe0d4', '#652033', '#db3555', '#ffb136'],
   frost:    ['#cfecee', '#103851', '#1284ab', '#8beaff'],
@@ -23,6 +25,7 @@ const palettes = {
 };
 export type Scene = keyof typeof palettes;
 const projects: Record<string, Scene> = {
+  'six-rams': 'rams', 'black-ram': 'fortune',
   'warm-snow': 'snow', 'rooftops': 'dragon', 'spring-box': 'spring',
   'winter-blooms': 'flower',
   'happiness-market': 'market', 'tangtouya-ip': 'music', 'museum-showstoppers': 'museum',
@@ -46,6 +49,8 @@ export function sceneStyle(scene: Scene) {
 // Each small SVG contains outlines for both themes, without an installed typeface.
 // Edited or new titles always fall back to the current live text.
 export const titleArt: Record<string, string> = {
+  "羊羊得意": 'rams',
+  "黑羊献瑞": 'fortune',
   "故宫屋脊十兽": 'rooftops',
   "四季团花 · 冬": 'flower',
   "好事卷卷来": 'spring',

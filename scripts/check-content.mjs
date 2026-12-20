@@ -1,4 +1,5 @@
 import { readFileSync, existsSync } from 'node:fs';
+import { checkHeroSheets } from './check-hero-sheets.mjs';
 
 const content = JSON.parse(readFileSync('public/content/works.json', 'utf8'));
 const errors = [];
@@ -34,4 +35,5 @@ if (errors.length) {
   console.error(errors.join('\n'));
   process.exit(1);
 }
+await checkHeroSheets();
 console.log(`Content check passed: ${ids.size} bilingual projects, ${content.hero_images.length} bilingual slides and all image paths.`);

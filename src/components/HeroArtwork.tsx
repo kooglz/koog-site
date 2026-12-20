@@ -51,6 +51,14 @@ export default function HeroArtwork({ image, alt, showcase }: ArtworkProps) {
             <span className="figure-media">
               <span className="figure-window">
                 <img src={src} alt="" draggable={false} decoding="async" fetchPriority="high"
+                  onLoad={({ currentTarget: img }) => {
+                    // Never expose a crop until the decoded atlas fits this layout.
+                    if (img.naturalWidth !== sheet.width || img.naturalHeight !== sheet.height) {
+                      setError(true);
+                      return;
+                    }
+                    img.classList.add('is-ready');
+                  }}
                   onError={() => setError(true)} style={{
                     width: 100 * sheet.width / width + '%', height: 100 * sheet.height / height + '%',
                     left: -100 * left / width + '%',

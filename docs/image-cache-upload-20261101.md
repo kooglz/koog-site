@@ -14,6 +14,12 @@
 
 参照 [Workbox 预缓存与参数匹配](https://developer.chrome.com/docs/workbox/modules/workbox-precaching)。
 
+## 首页轮播拼图
+
+预缓存可能按不带 `?v=` 的路径下载图片。重排透明拼图时，旧图和新裁切坐标混用会把角色切碎。新增或更新拼图请使用 `motion-名称-<WebP 文件 SHA-256 前 12 位>.webp`，同步更新 `src/components/illustration-layers.json` 的路径、尺寸及各图层坐标。已有固定路径仅允许沿用原图，不扩充旧路径清单。
+
+`npm run check-content` 在构建时核对文件摘要、尺寸及各图层的可见像素范围。`npm run test:hero` 可复查校验逻辑。发布前用旧版 PWA 升级测试，断网切换检查角色，再模拟返回尺寸不符的旧拼图，确认整图回退。
+
 ## 后台上传
 
 Decap 在浏览器内把新上传的 JPG、PNG、WebP 编码为质量 86 的 WebP，再提交本地后台；同步命令将已经压缩的文件上传腾讯云。保留原尺寸、比例与透明通道，无强制裁切或放大。GIF 不参与转换，保留动画。Logo 和二维码字段覆盖默认转换配置，保留原格式。

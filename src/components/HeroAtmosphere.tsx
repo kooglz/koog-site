@@ -56,6 +56,8 @@ const motifs = {
 type Mark = keyof typeof motifs;
 type Accent = [Mark, number, number, number]; // centre x/y and width, as percentages of the art cell
 const accents: Record<Exclude<Scene, 'snow'|'frost'>, Accent[]> = {
+  rams: [['haitang',10,46,6],['firework',69,87,8],['bloom',89,45,5],['star',34,13,4]],
+  fortune: [['firework',85,24,12],['haitang',16,84,6],['bloom',65,12,5],['knot',10,53,4]],
   dragon: [['haitang',10,22,7],['haitang',90,74,6],['bloom',17,80,4],['knot',79,12,5]],
   spring: [['firework',10,45,14],['firework',85,16,13],['haitang',12,85,6],['haitang',92,60,5]],
   flower: [['jade',10,43,9],['petal',35,9,5],['petal',87,38,6],['petal',76,87,4],['petal',13,80,4]],
@@ -101,6 +103,16 @@ function plate(scene: Scene, id: string) {
   </>;
 
   switch (scene) {
+    case 'rams': // Square-holed coins on the peach ram
+      return print(27, <>
+        <path fillRule="evenodd" d="M-10 0a10 10 0 1 0 20 0a10 10 0 1 0-20 0M-4-4h8v8h-8Z"/>
+        {lozenge}
+      </>, 20);
+    case 'fortune':
+      return print(30, <>
+        {radial(8, <path d="M0-4Q-7-9 0-14Q7-9 0-4Z"/>)}
+        <circle r="2.6"/>{lozenge}
+      </>, -10);
     case 'dragon': // Glazed tile ends along a roof ridge
       return print(24, <>
         <path fill="none" stroke="currentColor" strokeWidth="2.6"

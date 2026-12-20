@@ -87,6 +87,7 @@
 .figure-window img {
   position: absolute; max-width: none; top: 0; pointer-events: none;
 }
+.figure-window img:not(.is-ready) { visibility: hidden; }
 .figure-hit {
   pointer-events: auto;
   clip-path: ellipse(45% 45% at 50% 52%);
@@ -166,6 +167,10 @@
   background-color: #ffbd63;
   background-image: linear-gradient(170deg,#fff2b3,#ff922f);
   border: 3px double #fff3ca;
+}
+.hero-carousel[data-scene="fortune"] .hero-art::before {
+  background: linear-gradient(145deg, #fff8dc, #ffd568 67%, #ffa743);
+  border: 3px double #fff5cd;
 }
 .hero-carousel[data-scene="ink"] .hero-art::before {
   background: radial-gradient(circle at 38% 36%,#fff6d9,#efbd8a);
@@ -269,7 +274,7 @@
   }
   [data-ready="true"] .paper-figure { animation: figure-in .42s cubic-bezier(.24,.64,.25,1) var(--delay) backwards; }
   [data-ready=true]:is([data-scene=flower],[data-scene=dragon],[data-scene=ink],[data-scene=tea],[data-scene=portrait],[data-scene=opera],[data-scene=geometry]) .paper-figure { animation-name: unfurl; animation-duration: .52s; }
-  [data-ready=true]:is([data-scene=wings],[data-scene=horses],[data-scene=spring]) .paper-figure { animation-name: fly-in; animation-duration: .54s; }
+  [data-ready=true]:is([data-scene=wings],[data-scene=horses],[data-scene=spring],[data-scene=rams],[data-scene=fortune]) .paper-figure { animation-name: fly-in; animation-duration: .54s; }
   .hero-art::before { transition: background-color .46s ease; }
   /* Only one moving layer per disc. Printed scenes rotate their SVG instead. */
   .hero-art:not(:has(.medallion))::before {

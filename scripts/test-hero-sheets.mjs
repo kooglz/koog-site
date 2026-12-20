@@ -1,0 +1,63 @@
+import assert from 'node:assert/strict';
+import { createHash } from 'node:crypto';
+import test from 'node:test';
+import sharp from 'sharp';
+import { checkHeroSheet } from './check-hero-sheets.mjs';
+
+// Two figures, one transparent gutter, and a barely visible pixel on the last row.
+const alpha = [
+  255, 255, 0, 255, 255,
+  255,   0, 0,   0, 255,
+    0,   1, 0,   0,   0,
+];
+const pixels = Buffer.from(alpha.flatMap(a => [24, 80, 120, a]));
+const bytes = await sharp(pixels, { raw: { width: 5, height: 3, channels: 4 } })
+  .webp({ lossless: true }).toBuffer();
+const pathFor = data => '/works/motion-test-' + createHash('sha256').update(data).digest('hex').slice(0, 12) + '.webp';
+const left = { left: 0, width: 2, height: 3 };
+const right = { left: 3, width: 2, height: 2 };
+const sheet = { src: pathFor(bytes), width: 5, height: 3, layers: [right, left] };
+
+test('valid strips may be listed in drawing order without changing that order', async () => {
+  await checkHeroSheet(sheet, bytes);
+  assert.deepEqual(sheet.layers, [right, left]);
+});
+
+test('rejects stale bytes even at matching dimensions, and replaced legacy files', async () => {
+  const old = await sharp(bytes).negate({ alpha: false }).webp({ lossless: true }).toBuffer();
+  assert.notEqual(pathFor(old), sheet.src);
+  await assert.rejects(checkHeroSheet(sheet, old), /new filename/);
+  for (const src of ['/works/motion-test.webp', '/works/editions-26/motion-warm-snow.webp']) {
+    await assert.rejects(checkHeroSheet({ ...sheet, src }, bytes), /new filename/);
+  }
+});
+
+test('requires the declared sheet dimensions and an alpha channel', async () => {
+  for (const size of [{ width: 6 }, { height: 4 }]) {
+    await assert.rejects(checkHeroSheet({ ...sheet, ...size }, bytes), /expected transparent/);
+  }
+  const opaque = await sharp(bytes).removeAlpha().webp({ lossless: true }).toBuffer();
+  await assert.rejects(checkHeroSheet({ ...sheet, src: pathFor(opaque) }, opaque), /expected transparent/);
+});
+
+test('rejects overlapping, off-sheet, zero-size and fractional crops', async () => {
+  for (const crop of [
+    { left: 1 }, { left: -1 }, { width: 3 }, { height: 4 },
+    { width: 0 }, { height: 0 }, { left: 2.5 },
+  ]) {
+    const layers = [{ ...right, ...crop }, left];
+    await assert.rejects(checkHeroSheet({ ...sheet, layers }, bytes), /overlapping or out-of-bounds/);
+  }
+});
+
+test('rejects a missing figure or even one clipped translucent pixel', async () => {
+  await assert.rejects(checkHeroSheet({ ...sheet, layers: [] }, bytes), /no figure crops/);
+  for (const layers of [[left], [right, { ...left, height: 2 }]]) {
+    await assert.rejects(checkHeroSheet({ ...sheet, layers }, bytes), /artwork outside crop/);
+  }
+});
+
+test('rejects a crop covering only the transparent gutter', async () => {
+  const layers = [left, { left: 2, width: 1, height: 3 }, right];
+  await assert.rejects(checkHeroSheet({ ...sheet, layers }, bytes), /empty crop at 2/);
+});
