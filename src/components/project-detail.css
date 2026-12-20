@@ -7,32 +7,6 @@
   letter-spacing: normal;
   overflow-wrap: anywhere;
 }
-.nav-identity { display: flex; align-items: center; gap: 20px; }
-.project-back {
-  display: inline-flex; align-items: center; justify-content: center;
-  min-height: 44px; gap: 5px; padding: 0 16px 0 11px;
-  font: 700 14px/1 var(--font-base); white-space: nowrap;
-  background: var(--control-glaze) rgb(var(--surface-raised)); box-shadow: var(--control-rim);
-  color: rgb(var(--ink)); border-radius: 24px;
-  touch-action: manipulation;
-}
-.project-back:active { transform: scale(.96); }
-@media (max-width: 1023px) {
-  .has-back .brand-name { display: none; }
-  .nav-identity { gap: 10px; }
-  .project-back { padding: 0 12px 0 7px; gap: 2px; font-size: 13px; }
-}
-@media (max-width: 365px) {
-  .nav-identity { gap: 6px; }
-  .project-back { font-size: 12px; }
-}
-.project-back svg { transition: transform 180ms; }
-.project-back:is(:focus-visible, :active) { color: rgb(var(--accent)); }
-@media (hover: hover) and (pointer: fine) {
-  .project-back:hover { color: rgb(var(--accent)); background-color: rgb(var(--surface)); }
-  .project-back:hover svg { transform: translateX(-3px); }
-}
-
 .project-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.22fr) minmax(0, 1fr);
