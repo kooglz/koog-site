@@ -41,12 +41,15 @@ async function call(action,params) {
 async function refresh(paths) {
   const result=await call('PurgeUrlsCache',{Urls:paths.map(path=>'https://www.koogdesign.top'+path)});
   console.log(`Tencent CDN purge submitted: ${paths.length} entrypoints. Task ${result.TaskId}`);
-  for(let attempt=0;attempt<18;attempt++) {
+  // A batch can still be processing after 90 seconds. Poll the same task
+  // for up to five minutes, without resubmitting the URLs.
+  const deadline = Date.now() + 5 * 60 * 1000;
+  for (;;) {
     const status=await call('DescribePurgeTasks',{TaskId:result.TaskId,Limit:100});
     const logs=status.PurgeLogs||[];
     if(logs.some(log=>log.Status==='fail'))throw new Error('Tencent CDN purge reported a failed URL');
     if(logs.length && logs.every(log=>log.Status==='done')) {console.log('Tencent CDN entrypoint purge completed. Artwork caches retained.');return;}
+    if (Date.now() >= deadline) throw new Error(`Tencent CDN purge ${result.TaskId} still processing after five minutes.`);
     await new Promise(done=>setTimeout(done,5000));
   }
-  throw new Error('Tencent CDN purge is still processing; check the task in the CDN console.');
 }
