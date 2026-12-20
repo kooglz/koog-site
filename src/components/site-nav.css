@@ -4,6 +4,18 @@
   --nav-top: var(--nav-min-top);
   --nav-height: 66px;
   --nav-bottom: calc(var(--nav-top) + var(--nav-height));
+  /* Shared with the portfolio and viewer controls. No extra backdrop sampling. */
+  --control-glaze: linear-gradient(155deg, #fff4, transparent 45%, #8ea5ce0d 76%, #fff2);
+  --control-rim: inset 0 1px 1px #ffffffad, inset 0 -1px 2px #27385418,
+    0 0 0 1px #27385411, 0 3px 7px -4px #27385438;
+}
+:root[data-theme=dark] {
+  --control-glaze: linear-gradient(155deg, #ffffff1f, transparent 45%, #8ea5ce09 76%, #ffffff0d);
+  --control-rim: inset 0 1px 1px #ffffff36, inset 0 -1px 2px #0002,
+    0 0 0 1px #ffffff12, 0 3px 7px -4px #0006;
+}
+@media (prefers-reduced-transparency: reduce) {
+  :root, :root[data-theme=dark] { --control-glaze: none; --control-rim: none; }
 }
 /* Older mobile browsers must still reserve the bar when max() or env() is unavailable. */
 @supports (top: max(0px, env(safe-area-inset-top, 0px))) {
@@ -80,9 +92,9 @@
   background: #050505; color: white; box-shadow: 0 1px 3px #0002, 0 0 0 1px rgb(var(--ink) / .1);
   transition: transform .35s var(--ease);
 }
-.brand-icon::after {
-  content: ''; position: absolute; inset: 0; border-radius: inherit;
-  box-shadow: inset 0 1px 1px #fff6; background: linear-gradient(118deg, transparent 36%, #fff6 49%, transparent 62%) 105% 0 / 280% 100% no-repeat;
+.brand-icon::before {
+  content: ''; position: absolute; inset: 0; border-radius: inherit; pointer-events: none;
+  box-shadow: inset 0 1px 1px #fff6;
 }
 .brand-name {
   display: grid; font: 900 22px/1 var(--font-en); letter-spacing: -.045em;
@@ -114,7 +126,10 @@
 .site-nav[data-page=detail] .nav-pages button:last-child,
 .site-nav [aria-current=page] { color: rgb(var(--accent)); }
 .nav-tools { justify-self: end; gap: 14px; }
-.nav-contact { gap: 9px; padding-inline: 19px; background: rgb(var(--ink)); color: rgb(var(--surface)); }
+.nav-contact {
+  gap: 9px; padding-inline: 19px; color: rgb(var(--surface));
+  background: var(--control-glaze) rgb(var(--ink)); box-shadow: var(--control-rim);
+}
 .nav-contact svg { transition: transform .25s var(--ease); }
 .site-nav .nav-language { gap: 6px; padding-inline: 12px 15px; font: 700 12px/1 var(--font-base); }
 .nav-settings::before {
@@ -139,10 +154,39 @@
 .theme-options button[aria-checked=true] svg { color: rgb(var(--accent)); }
 .site-nav .nav-menu-toggle, .nav-drawer { display: none; }
 @keyframes glass-open { from { opacity: 0; transform: translateY(-6px) scale(.98); } }
-@keyframes logo-light { to { background-position: -5% 0; } }
+@keyframes logo-light { to { transform: translateX(110%); } }
+@keyframes nav-reflection {
+  0% { opacity: 0; transform: translateX(0); }
+  35% { opacity: 1; }
+  100% { opacity: 0; transform: translateX(220%); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .brand-icon::after {
+    content: ''; position: absolute; inset: 0; pointer-events: none;
+    background: linear-gradient(115deg, transparent 25%, #bde8ff38 37%, #fff9 48%, #ffe0c638 55%, transparent 68%);
+    transform: translateX(-110%); animation: logo-light .85s .16s ease-in-out;
+  }
+  /* Start the single entrance pass only after the existing splash is removed. */
+  #splash-screen ~ #root .brand-icon::after { animation: none; }
+  .brand-home:focus-visible .brand-icon::after {
+    transform: translateX(110%); transition: transform .65s ease-in-out;
+  }
+  .site-nav[data-compact]::after {
+    content: ''; position: absolute; top: 0; left: 10%; width: 25%; height: 2px;
+    background: linear-gradient(90deg, transparent, #85b8fa80 30%, #fff 55%, #ffad9673 70%, transparent);
+    pointer-events: none; opacity: 0; animation: nav-reflection .64s ease-out;
+  }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .brand-home:hover .brand-icon::after {
+    transform: translateX(110%); transition: transform .65s ease-in-out;
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .brand-icon::after, .site-nav[data-compact]::after { content: none; }
+}
 @media (hover: hover) and (pointer: fine) {
-  .brand-home:hover .brand-icon::after { animation: logo-light .75s var(--ease); }
-  .nav-contact:hover { background: #c51919; color: white; }
+  .nav-contact:hover { background-color: #c51919; color: white; }
   .nav-contact:hover svg { transform: translate(2px,-2px); }
   .nav-pages button:hover, .nav-settings button:hover { color: rgb(var(--accent)); }
 }
@@ -185,7 +229,8 @@
     position: relative; display: inline-flex; color: rgb(var(--surface));
   }
   .nav-menu-toggle::before {
-    content: ''; position: absolute; border-radius: 50%; background: rgb(var(--ink));
+    content: ''; position: absolute; border-radius: 50%; pointer-events: none;
+    background: var(--control-glaze) rgb(var(--ink)); box-shadow: var(--control-rim);
   }
   .nav-menu-toggle span {
     position: absolute; width: 14px; height: 1.6px; border-radius: 2px;

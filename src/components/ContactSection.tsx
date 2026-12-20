@@ -75,6 +75,8 @@ function ContactCard({ title, account, qr, cn }: { title: string; account: strin
           aria-label={(cn ? '放大' : 'Enlarge ') + alt}
           onClick={event => {
             event.currentTarget.focus({ preventScroll: true });
+            // WebKit can apply :focus-visible to the dialog's first button even after a tap.
+            preview.current?.toggleAttribute('data-pointer', event.detail > 0);
             preview.current?.showModal();
           }}>
           <img loading="lazy" decoding="async" src={src} alt={alt} width="72" height="72" />
@@ -94,10 +96,11 @@ function ContactCard({ title, account, qr, cn }: { title: string; account: strin
         </div>
       </div>
       <dialog ref={preview} className="contact-preview" aria-label={alt}
+        onKeyDown={event => event.currentTarget.removeAttribute('data-pointer')}
         onClick={event => { if (event.target === event.currentTarget) event.currentTarget.close(); }}>
         <div>
           <button type="button" className="contact-close" aria-label={cn ? '关闭' : 'Close'}
-            onClick={() => preview.current?.close()}><X size={19} aria-hidden="true"/></button>
+            onClick={() => preview.current?.close()}><X size={16} strokeWidth={2.25} aria-hidden="true"/></button>
           <p>{title}</p>
           <img loading="lazy" src={src} width="400" height="400" alt={alt}/>
           <strong>{account}</strong>

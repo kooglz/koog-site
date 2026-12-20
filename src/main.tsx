@@ -30,7 +30,9 @@ if ('serviceWorker' in navigator) {
   workers.addEventListener('message', event => {
     if (event.data?.type === 'KOOG_UPDATE_CAPABLE') event.ports[0]?.postMessage({ ready: true });
   });
-  registerSW({ immediate: true, onNeedReload: reloadOnce });
+  // Let the film and first screen use the connection before a new install
+  // starts precaching the collection. Check existing installations immediately.
+  registerSW({ immediate: !!controller, onNeedReload: reloadOnce });
 
   // Use the active registration even when the launch was offline.
   void workers.ready.then(registration => {

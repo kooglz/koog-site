@@ -301,8 +301,10 @@ html:has(.contact-preview[open]) { overflow: hidden; }
 .contact-preview {
   --code-size: min(256px, 100vw - 88px, 100dvh - 172px);
   margin: auto; border-radius: 26px; padding: 0;
-  color: rgb(var(--ink)); background: rgb(var(--surface-alt));
-  box-shadow: inset 0 1px var(--rim), 0 22px 66px #0004;
+  color: rgb(var(--ink));
+  background: linear-gradient(140deg, var(--shine), transparent 32%, transparent 78%, var(--shine)),
+    rgb(var(--surface-alt) / .93);
+  box-shadow: inset 0 1px var(--rim), inset 0 0 0 1px var(--edge), 0 22px 66px #0004;
 }
 .contact-preview::backdrop {
   background: #1015218c; -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
@@ -316,17 +318,31 @@ html:has(.contact-preview[open]) { overflow: hidden; }
 }
 .contact-preview strong { font: 700 17px var(--font-en); }
 .contact-close {
-  position: absolute; top: 5px; right: 6px; width: 44px; height: 44px;
+  position: absolute; top: 6px; right: 12px; width: 44px; height: 44px;
   display: grid; place-items: center; border-radius: 50%; color: rgb(var(--body));
+  touch-action: manipulation; -webkit-tap-highlight-color: transparent; transition-property: none;
 }
-.contact-close:active { background-color: rgb(var(--ink) / .08); }
+.contact-close svg {
+  box-sizing: content-box; padding: 5px; border-radius: 50%;
+  background: rgb(var(--ink) / .07);
+  box-shadow: inset 0 1px 1px var(--rim), inset 0 -1px 1px var(--edge);
+}
+.contact-close:focus-visible { outline-offset: -8px; }
+.contact-preview[data-pointer] .contact-close:focus-visible { outline: none; }
+.contact-close:active svg { background: rgb(var(--ink) / .16); }
+@media (hover: hover) and (pointer: fine) {
+  .contact-close:hover svg { background: rgb(var(--ink) / .12); color: rgb(var(--ink)); }
+}
 @keyframes contact-open { from { opacity: 0; transform: translateY(8px) scale(.95); } }
 @keyframes contact-dim { from { opacity: 0; } }
 @media (prefers-reduced-motion: no-preference) {
   .contact-preview[open] { animation: contact-open .26s cubic-bezier(.18,.78,.24,1); }
   .contact-preview[open]::backdrop { animation: contact-dim .18s ease-out; }
+  .contact-close svg { transition: transform .18s ease-out; }
+  .contact-close:active svg { transform: scale(.91); }
 }
 @media (prefers-reduced-transparency: reduce) {
+  .contact-preview { background: rgb(var(--surface-alt)); }
   .contact-section::before, .contact-section::after { display: none; }
   .contact-preview::backdrop { backdrop-filter: none; -webkit-backdrop-filter: none; background: #101521e8; }
   .contact-card, .studio-profile::before {

@@ -167,6 +167,10 @@ const App: React.FC = () => {
 
     // 添加时间戳防止浏览器缓存 works.json
     fetch(getAssetUrl(`content/works.json?v=${new Date().getTime()}`))
+      .catch(error => {
+        if (!navigator.serviceWorker?.controller) throw error;
+        return fetch(getAssetUrl('content/works.json?offline=1'));
+      })
       .then(res => res.json())
       .then(data => {
         if (data.works) {

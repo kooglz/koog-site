@@ -1,7 +1,45 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
+import { createHash } from 'node:crypto'
 import { VitePWA } from 'vite-plugin-pwa'
+import catalogue from './public/content/works.json'
+import sheets from './src/components/illustration-layers.json'
+import revisions from './src/generated/media-revisions.json'
+
+const base = process.env.GITHUB_PAGES === 'true' ? '/koog-site/' : '/';
+
+// Start the first scene alongside the opening film, before React fetches the catalogue.
+// Mirror sheetFor's source guard so an edited CMS poster never preloads an old atlas.
+function preloadHero(): Plugin {
+  return {
+    name: 'preload-home-illustration',
+    apply: 'build',
+    transformIndexHtml: {
+      order: 'pre',
+      handler() {
+        const poster = catalogue.hero_images[0]?.image.replace(/^\/+/, '');
+        if (!poster || !Object.hasOwn(revisions, poster)) return;
+        const key = poster.split('/').pop() as keyof typeof sheets;
+        const sheet = Object.hasOwn(sheets, key) ? sheets[key] : undefined;
+        const path = sheet && sheet.revision === revisions[poster as keyof typeof revisions]
+          ? sheet.src.replace(/^\/+/, '') : poster;
+        const url = base + path + '?v=' + revisions[path as keyof typeof revisions];
+        return [{
+          tag: 'script', injectTo: 'head',
+          children: `if (!location.pathname.includes('/share/') && !location.hash.startsWith('#work')) {
+            const art = document.createElement('link');
+            art.rel = 'preload';
+            art.as = 'image';
+            art.fetchPriority = 'high';
+            art.href = ${JSON.stringify(url).replace(/</g, '\\u003c')};
+            document.head.append(art);
+          }`,
+        }];
+      },
+    },
+  };
+}
 
 // Vite's SPA fallback otherwise serves the portfolio at /admin/ during local editing.
 const adminEntry = (): Plugin => {
@@ -31,6 +69,7 @@ export default defineConfig({
   plugins: [
     react(),
     adminEntry(),
+    preloadHero(),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: [
@@ -84,6 +123,11 @@ export default defineConfig({
         // Artwork URLs use stable ?v=content-hash values. Reuse the same revisioned
         // precache as the original URLs instead of downloading every image twice.
         ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
+        // Keep a separate offline entry. Live CMS requests with ?v= must always go to the network.
+        additionalManifestEntries: [{
+          url: 'content/works.json?offline=1',
+          revision: createHash('sha256').update(JSON.stringify(catalogue)).digest('hex').slice(0, 12),
+        }],
         globPatterns: [
           '**/*.{js,css,html,ico,png,svg,woff2,mp4,jpg,jpeg,webp,gif}',
         ],
@@ -201,7 +245,7 @@ export default defineConfig({
       },
     }),
   ],
-  base: process.env.GITHUB_PAGES === 'true' ? '/koog-site/' : '/',
+  base,
   build: {
     rollupOptions: {
       input: {

@@ -57,7 +57,7 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
   const [touching, setTouching] = useState(false);
   const [choosing, setChoosing] = useState(false);
   const [directOpen, setDirectOpen] = useState(() => matchMedia(phoneQuery).matches);
-  const [ready, setReady] = useState(!document.getElementById('splash-screen'));
+  const [ready, setReady] = useState(!document.querySelector('#splash-screen:not(.hidden)'));
   const [selection, setSelection] = useState<Selection | null>(null);
   const [departing, setDeparting] = useState<number | null>(null);
   const [backward, setBackward] = useState(false);
@@ -101,20 +101,24 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
     document.addEventListener('visibilitychange', visibility);
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
     if (region.current) observer.observe(region.current);
+    // Bring the artwork in during the film's fade, so it never disappears
+    // and restarts its entrance after the opening screen has gone.
+    const cover = document.getElementById('splash-screen');
     const splash = new MutationObserver(() => {
-      if (document.getElementById('splash-screen')) return;
-      setReady(true);
-      splash.disconnect();
+      if (cover?.classList.contains('hidden')) setReady(true);
     });
-    if (document.getElementById('splash-screen')) splash.observe(document.body, {childList: true});
-    else if (!ready) queueMicrotask(() => setReady(true));
+    if (cover && !cover.classList.contains('hidden')) {
+      splash.observe(cover, { attributes: true, attributeFilter: ['class'] });
+    } else {
+      queueMicrotask(() => setReady(true));
+    }
     return () => {
       observer.disconnect();
       splash.disconnect();
       query.removeEventListener('change', motion);
       document.removeEventListener('visibilitychange', visibility);
     };
-  }, [ready]);
+  }, []);
 
   useEffect(() => {
     if (!running) return;
@@ -197,12 +201,12 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
               {title}
               {lettering && (
                 <span aria-hidden="true" className="hero-lettering">
-                  <img alt="" src={getAssetUrl('/works/hero-26/title-' + lettering + '.svg')}
+                  <img alt="" fetchPriority="high" src={getAssetUrl('/works/hero-26/title-' + lettering + '.svg')}
                     onLoad={event => event.currentTarget.classList.add('is-ready')} />
                 </span>
               )}
               {snowTitle && (
-                <img alt="" src={getAssetUrl('/works/editions-26/warm-snow-type.webp')}
+                <img alt="" fetchPriority="high" src={getAssetUrl('/works/editions-26/warm-snow-type.webp')}
                   onLoad={event => event.currentTarget.classList.add('is-ready')} />
               )}
             </h1>
@@ -235,10 +239,10 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
               <span className="hero-magnify" aria-hidden="true"><ZoomIn size={18}/><span>{zoom}</span></span>
             </button>
           )}
-          {slides.map((slide, i) => i !== active &&
+          {ready && visible && !hidden && slides.map((slide, i) => i !== active &&
             (i === (active + 1) % count || i === (active + count - 1) % count) &&
             <img key={slide.image} ref={i === (active + 1) % count ? nextImage : null}
-              hidden alt="" fetchPriority="low" src={artworkSource(slide.image)} />
+              hidden alt="" fetchPriority={playing && i === (active + 1) % count ? 'high' : 'low'} src={artworkSource(slide.image)} />
           )}
         </div>
         {/* One native target covers both image and title, below the independent controls. */}

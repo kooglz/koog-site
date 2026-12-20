@@ -12,7 +12,8 @@
   display: inline-flex; align-items: center; justify-content: center;
   min-height: 44px; gap: 5px; padding: 0 16px 0 11px;
   font: 700 14px/1 var(--font-base); white-space: nowrap;
-  background: rgb(var(--surface-raised)); color: rgb(var(--ink)); border-radius: 24px;
+  background: var(--control-glaze) rgb(var(--surface-raised)); box-shadow: var(--control-rim);
+  color: rgb(var(--ink)); border-radius: 24px;
   touch-action: manipulation;
 }
 .project-back:active { transform: scale(.96); }
@@ -26,8 +27,11 @@
   .project-back { font-size: 12px; }
 }
 .project-back svg { transition: transform 180ms; }
-.project-back:hover { color: rgb(var(--accent)); }
-.project-back:hover svg { transform: translateX(-3px); }
+.project-back:is(:focus-visible, :active) { color: rgb(var(--accent)); }
+@media (hover: hover) and (pointer: fine) {
+  .project-back:hover { color: rgb(var(--accent)); background-color: rgb(var(--surface)); }
+  .project-back:hover svg { transform: translateX(-3px); }
+}
 
 .project-layout {
   display: grid;
@@ -133,6 +137,9 @@
   width: 44px; height: 44px; padding: 0 0 0 2px;
   background: #18181bd9; color: white; backdrop-filter: blur(10px);
 }
+@media (prefers-reduced-transparency: reduce) {
+  .project-film[data-aspect="3:4"] button span { background: #18181b; backdrop-filter: none; }
+}
 .project-image {
   width: 100%;
   position: relative;
@@ -157,13 +164,17 @@
   display: grid;
   place-items: center;
   padding: 10px;
-  background: rgb(var(--surface) / .95);
-  box-shadow: 0 1px 8px #0002;
+  background: var(--control-glaze) rgb(var(--surface) / .95);
+  box-shadow: var(--control-rim);
   border-radius: 50%;
   transition: opacity 200ms, transform 260ms;
 }
 @media (hover: hover) and (pointer: fine) {
   .project-image:not(:hover, :focus-visible) > span { opacity: 0; transform: translateY(4px); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .project-film button span { transition: transform .2s ease-out; }
+  .project-image:active > span, .project-film button:active span { transform: scale(.9); }
 }
 
 /* Let the cover sit between the title and the copy on smaller screens. */
@@ -222,10 +233,18 @@ html:has(.project-viewer[open]) { overflow: hidden; }
   display: grid;
   place-items: center;
   border-radius: 50%;
-  background: rgb(var(--surface-raised));
+  background: var(--control-glaze) rgb(var(--surface-raised));
+  box-shadow: var(--control-rim); -webkit-tap-highlight-color: transparent;
   transition: color 180ms, background-color 180ms;
 }
-.project-viewer :is(header, footer) button:hover { background: #e61919; color: white; }
+@media (hover: hover) and (pointer: fine) {
+  .project-viewer :is(header, footer) button:hover { background-color: #c72128; color: white; }
+}
+.project-viewer :is(header, footer) button:active { background-color: #ac141a; color: white; }
+@media (prefers-reduced-motion: no-preference) {
+  .project-viewer :is(header, footer) button svg { transition: transform .2s cubic-bezier(.2,.85,.3,1.35); }
+  .project-viewer :is(header, footer) button:active svg { transform: scale(.82); }
+}
 .project-viewer-stage { overflow: hidden; min-width: 0; }
 .project-viewer[data-travel] .project-viewer-stage { overflow: visible; }
 .project-viewer-stage button {
@@ -263,9 +282,12 @@ html:has(.project-viewer[open]) { overflow: hidden; }
 }
 .character-controls button {
   display: inline-grid; place-items: center; height: 44px; min-width: 44px;
-  padding-inline: 16px; background: rgb(var(--surface) / .65); border-radius: 25px;
+  padding-inline: 16px; background: var(--control-glaze) rgb(var(--surface) / .65); border-radius: 25px;
+  box-shadow: var(--control-rim); transition: color .18s, background-color .18s;
 }
-.character-controls button[aria-pressed=true] { background: rgb(var(--ink)); color: rgb(var(--surface)); }
+.character-controls button[aria-pressed=true], .character-controls button:active {
+  background-color: rgb(var(--ink)); color: rgb(var(--surface));
+}
 .character-controls strong { padding-left: 8px; }
 .character-controls button:last-child { margin-left: auto; padding-inline: 10px; }
 @media (max-width: 899px) {

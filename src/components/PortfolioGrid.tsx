@@ -1,4 +1,5 @@
 import { filters, disciplineFor, type Filter } from './portfolioFilters';
+import { useEffect, useRef, useState } from 'react';
 import { ArrowRight, Handshake } from 'lucide-react';
 import { useReveal } from '../hooks/useReveal';
 import ProjectCard from './ProjectCard';
@@ -27,6 +28,8 @@ interface Props {
 
 export default function PortfolioGrid({ works, language, featured, onOpen, selected, onSelect, onAll }: Props) {
   const cn = language === 'cn';
+  const grid = useRef<HTMLDivElement>(null);
+  const [nearby, setNearby] = useState(() => 'IntersectionObserver' in window ? 2 : Infinity);
   const counts = new Map<Filter, number>([['all', works.length]]);
   const visible = featured ? works.slice(0, 12) : works.filter(work => {
     const group = disciplineFor(work);
@@ -36,6 +39,38 @@ export default function PortfolioGrid({ works, language, featured, onOpen, selec
   });
 
   useReveal(featured ? 'featured' : selected, visible.length);
+
+  // Native lazy loading on cellular can request the entire grid before
+  // the first illustration. Keep a row ahead without competing for the film.
+  useEffect(() => {
+    if (!featured || !grid.current || visible.length <= 2 || !('IntersectionObserver' in window)) return;
+    const cards = Array.from(grid.current.children);
+    const observer = new IntersectionObserver(entries => {
+      for (const entry of entries) {
+        if (!entry.isIntersecting) continue;
+        observer.unobserve(entry.target);
+        setNearby(count => Math.max(count, cards.indexOf(entry.target) + 1));
+      }
+    }, { rootMargin: '280px 0px' });
+    // On phones finish the first pair during the opening film. A missing
+    // or stalled cover must never block the other projects.
+    let waiting = true;
+    const start = () => {
+      if (!waiting) return;
+      waiting = false;
+      cards.slice(2).forEach(card => observer.observe(card));
+    };
+    const timeout = window.setTimeout(start, 1800);
+    if (matchMedia('(max-width: 559px)').matches && document.getElementById('splash-screen')) {
+      const firstRow = Array.from(grid.current.querySelectorAll('img'));
+      void Promise.allSettled(firstRow.map(image => image.decode?.())).then(start);
+    } else start();
+    return () => {
+      waiting = false;
+      window.clearTimeout(timeout);
+      observer.disconnect();
+    };
+  }, [featured, visible.length]);
 
   return (
     <section className={featured ? 'work-index is-featured' : 'work-index'} aria-labelledby="work-index-title">
@@ -76,10 +111,11 @@ export default function PortfolioGrid({ works, language, featured, onOpen, selec
             </>
           )}
         </header>
-        <div className="portfolio-grid">
-          {visible.map(work => (
+        <div className="portfolio-grid" ref={grid}>
+          {visible.map((work, index) => (
             <ProjectCard
               key={work.id}
+              priority={!featured ? 'auto' : index < 2 ? 'high' : index < nearby ? 'low' : 'defer'}
               id={String(work.id)}
               work={{
                 image: work.image,

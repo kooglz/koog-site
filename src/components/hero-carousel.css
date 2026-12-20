@@ -106,8 +106,8 @@
 .hero-magnify {
   position: absolute; top: 12px; right: -8px; z-index: 5; display: flex;
   align-items: center; height: 40px; padding: 0 11px; border-radius: 24px;
-  font: 600 12px/1 var(--font-base); color: rgb(var(--ink)); background: rgb(var(--surface) / .76);
-  box-shadow: 0 3px 12px #17234a0a; pointer-events: none;
+  font: 600 12px/1 var(--font-base); color: rgb(var(--ink)); background: var(--control-glaze) rgb(var(--surface) / .76);
+  box-shadow: var(--control-rim); pointer-events: none;
 }
 .hero-magnify span { white-space: nowrap; width: 0; overflow: hidden; opacity: 0; }
 /* Keep the glow behind the art, leaving room for high-contrast type. */
@@ -259,6 +259,8 @@
   to { transform: translate(-50%,-50%) rotate(1turn); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  .hero-play svg, .hero-magnify svg { transition: transform .18s ease-out; }
+  .hero-play:active svg, .hero-carousel-card:active .hero-magnify svg { transform: scale(.86); }
   .hero-carousel { transition: background-color .4s ease; }
   [data-ready="true"] .hero-text > * { animation: slide-arrive .36s cubic-bezier(.22,.75,.2,1) backwards; }
   [data-ready="true"] .hero-text > h1 { animation-delay: .02s; }
@@ -365,7 +367,7 @@
   /* Keep pause reachable without adding another item to the centered pager. */
   .hero-controls .hero-play {
     position: absolute; top: 1px; right: 1px; width: 44px; height: 44px; color: rgb(var(--ink) / .72);
-    background: rgb(var(--surface) / .44); background-clip: content-box; padding: 8px;
+    background: var(--control-glaze) rgb(var(--surface) / .44); background-clip: content-box; padding: 8px;
   }
   .hero-controls .hero-play svg { width: 12px; height: 12px; }
   .hero-controls button:active { color: rgb(var(--accent)); }
