@@ -434,7 +434,7 @@ const App: React.FC = () => {
   return (
     <div className="min-h-screen w-full bg-surface text-ink font-sans selection:bg-[#E61919] selection:text-white antialiased overflow-x-clip">
       <SiteNav page={currentPage} language={language} labels={{ ...t.nav, back: t.works.back }}
-        logo={getAssetUrl(siteSettings?.logo || 'new-logo.png')} onNavigate={navigateTo}
+        logo={getAssetUrl(siteSettings?.logo || 'koog-glass.svg')} onNavigate={navigateTo}
         onLanguage={toggleLanguage} onContact={showContact}/>
 
       <main className="page-content w-full">

@@ -101,7 +101,7 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
     document.addEventListener('visibilitychange', visibility);
     const observer = new IntersectionObserver(([entry]) => setVisible(entry.isIntersecting));
     if (region.current) observer.observe(region.current);
-    // Bring the artwork in during the film's fade, so it never disappears
+    // Bring the artwork in during the splash fade, so it never disappears
     // and restarts its entrance after the opening screen has gone.
     const cover = document.getElementById('splash-screen');
     const splash = new MutationObserver(() => {

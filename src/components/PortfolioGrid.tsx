@@ -41,7 +41,7 @@ export default function PortfolioGrid({ works, language, featured, onOpen, selec
   useReveal(featured ? 'featured' : selected, visible.length);
 
   // Native lazy loading on cellular can request the entire grid before
-  // the first illustration. Keep a row ahead without competing for the film.
+  // the first illustration. Keep a row ahead without competing with the hero.
   useEffect(() => {
     if (!featured || !grid.current || visible.length <= 2 || !('IntersectionObserver' in window)) return;
     const cards = Array.from(grid.current.children);
@@ -52,7 +52,7 @@ export default function PortfolioGrid({ works, language, featured, onOpen, selec
         setNearby(count => Math.max(count, cards.indexOf(entry.target) + 1));
       }
     }, { rootMargin: '280px 0px' });
-    // On phones finish the first pair during the opening film. A missing
+    // On phones finish the first pair during the opening. A missing
     // or stalled cover must never block the other projects.
     let waiting = true;
     const start = () => {

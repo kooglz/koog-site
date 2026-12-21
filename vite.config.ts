@@ -1,6 +1,7 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
 import { resolve } from 'path'
+import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { VitePWA } from 'vite-plugin-pwa'
 import catalogue from './public/content/works.json'
@@ -9,7 +10,19 @@ import revisions from './src/generated/media-revisions.json'
 
 const base = process.env.GITHUB_PAGES === 'true' ? '/koog-site/' : '/';
 
-// Start the first scene alongside the opening film, before React fetches the catalogue.
+// Inline the complete mark before first paint, without a media or script request.
+function inlineOpening(): Plugin {
+  const file = resolve(__dirname, 'src/assets/koog-opening.svg');
+  return {
+    name: 'inline-koog-opening',
+    buildStart() { this.addWatchFile(file); },
+    transformIndexHtml(html) {
+      return html.replace('<!--koog-opening-->', () => readFileSync(file, 'utf8'));
+    },
+  };
+}
+
+// Start the first scene during the opening, before React fetches the catalogue.
 // Mirror sheetFor's source guard so an edited CMS poster never preloads an old atlas.
 function preloadHero(): Plugin {
   return {
@@ -69,6 +82,7 @@ export default defineConfig({
   plugins: [
     react(),
     adminEntry(),
+    inlineOpening(),
     preloadHero(),
     VitePWA({
       registerType: 'autoUpdate',
@@ -78,7 +92,6 @@ export default defineConfig({
         'apple-touch-icon-precomposed.png',
         'icons/*.png', 
         'icons/*.ico',
-        'logo-animation.mp4',
         'og-share.jpg'
       ],
       manifest: {
@@ -114,8 +127,8 @@ export default defineConfig({
       workbox: {
         importScripts: process.env.NODE_ENV === 'production' ? ['sw-upgrade.js'] : [],
         navigateFallbackDenylist: [/\/admin(?:\/|$)/],
-        // Portfolio films stream on request. Keep the existing splash and artwork precache.
-        globIgnores: ['**/admin/**', 'films/*.mp4'],
+        // Keep the legacy splash MP4 available to old pages without caching it on new installs.
+        globIgnores: ['**/admin/**', '**/*.mp4'],
         cacheId: 'koogdesign-v1.1.1', // 复用现有缓存，普通发布只按文件 revision 更新
         skipWaiting: true,
         clientsClaim: true,
@@ -202,21 +215,6 @@ export default defineConfig({
               expiration: {
                 maxEntries: 100,
                 maxAgeSeconds: 60 * 60 * 24 * 30,
-              },
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
-            },
-          },
-          // Cache logo animation video
-          {
-            urlPattern: /\/logo-animation\.mp4$/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'splash-video-cache',
-              expiration: {
-                maxEntries: 1,
-                maxAgeSeconds: 60 * 60 * 24 * 365, // 1 year
               },
               cacheableResponse: {
                 statuses: [0, 200],

@@ -118,6 +118,7 @@
 .brand-home { gap: 11px; }
 .brand-icon {
   position: relative; display: grid; place-items: center; overflow: hidden;
+  isolation: isolate;
   width: 41px; aspect-ratio: 1; border-radius: 30%;
   background: #050505; color: white; box-shadow: 0 1px 3px #0002, 0 0 0 1px rgb(var(--ink) / .1);
   transition: transform .35s var(--ease);
@@ -185,23 +186,48 @@
 .theme-options button[aria-checked=true] svg { color: rgb(var(--accent)); }
 .site-nav .nav-menu-toggle, .nav-drawer { display: none; }
 @keyframes glass-open { from { opacity: 0; transform: translateY(-4px) scale(.99); } }
-@keyframes logo-light { to { transform: translateX(110%); } }
+/* A short sweep, then a still interval. The black surface stays dark under the reflection. */
+@keyframes logo-light {
+  0% { transform: translateX(-95%) rotate(-6deg); opacity: 0; }
+  7% { opacity: 1; }
+  17%, 100% { transform: translateX(95%) rotate(8deg); opacity: 0; }
+}
+@keyframes logo-return {
+  0% { transform: translateX(95%) rotate(8deg); opacity: 0; }
+  48% { opacity: 1; }
+  100% { transform: translateX(-95%) rotate(-6deg); opacity: 0; }
+}
+@keyframes logo-glint {
+  0%, 3%, 14%, 100% { opacity: 0; }
+  8% { opacity: .88; }
+}
 @keyframes nav-reflection {
   0% { opacity: 0; transform: translateX(0); }
   35% { opacity: 1; }
   100% { opacity: 0; transform: translateX(220%); }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .brand-icon::after {
-    content: ''; position: absolute; inset: 0; pointer-events: none;
-    background: linear-gradient(115deg, transparent 25%, #bde8ff38 37%, #fff9 48%, #ffe0c638 55%, transparent 68%);
-    transform: translateX(-110%); animation: logo-light .85s .16s ease-in-out;
+  .brand-icon::before {
+    z-index: 1; opacity: 0; box-shadow: none;
+    background: radial-gradient(ellipse 14% 10% at 20% 61%, #fff, #d6eeff61 35%, transparent),
+                radial-gradient(ellipse 16% 12% at 80% 36%, #fff, #d3e8ff66 35%, transparent);
+    animation: logo-glint 7.2s .16s infinite ease-in-out;
   }
-  /* Start the single entrance pass only after the existing splash is removed. */
+  .brand-icon::after {
+    content: ''; position: absolute; inset: -18%; pointer-events: none;
+    background: radial-gradient(ellipse 18% 85% at 48% 50%, #fff, #d4eeff99 40%, transparent 82%),
+                radial-gradient(ellipse 9% 60% at 66% 40%, #fff5dca6, transparent);
+    background-position: center;
+    mix-blend-mode: overlay;
+    opacity: 0; animation: logo-light 7.2s .16s infinite ease-in-out;
+  }
+  #splash-screen ~ #root .brand-icon::before,
   #splash-screen ~ #root .brand-icon::after { animation: none; }
   .brand-home:focus-visible .brand-icon::after {
-    transform: translateX(110%); transition: transform .65s ease-in-out;
+    animation: logo-return .8s ease-in-out;
   }
+  .brand-icon img { transition: filter .56s ease-out; }
+  .brand-home:active .brand-icon img { filter: brightness(1.45); transition: none; }
   .site-nav[data-compact]::after {
     content: ''; position: absolute; top: 0; left: 10%; width: 25%; height: 2px;
     background: linear-gradient(90deg, transparent, #85b8fa55 30%, var(--glass-highlight) 55%, #ffad9655 70%, transparent);
@@ -210,11 +236,11 @@
 }
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .brand-home:hover .brand-icon::after {
-    transform: translateX(110%); transition: transform .65s ease-in-out;
+    animation: logo-return .8s ease-in-out;
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .brand-icon::after, .site-nav[data-compact]::after { content: none; }
+  .brand-icon::before, .brand-icon::after, .site-nav[data-compact]::after { content: none; }
   .site-nav::before, .site-nav .theme-options, .nav-drawer { background: rgb(var(--glass)); }
   .site-nav .project-back::before { background: rgb(var(--surface-raised)); }
 }
