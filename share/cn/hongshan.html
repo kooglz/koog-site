@@ -75,7 +75,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
     
-    <!-- The film and first illustration can load while external fonts resolve. -->
+    <!-- The opening and first illustration can load while external fonts resolve. -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Noto+Sans+SC:wght@400;500;700;900&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
@@ -87,6 +87,7 @@
         left: 0;
         width: 100vw;
         height: 100vh;
+        height: 100dvh;
         background: #000;
         display: flex;
         align-items: center;
@@ -98,20 +99,14 @@
         opacity: 0;
         pointer-events: none;
       }
-      #splash-screen video {
-        max-width: 80vw;
-        max-height: 80vh;
-        -o-object-fit: contain;
-           object-fit: contain;
+      /* Match the centred 800 × 640 detail in the original 2160 × 3840 frame. */
+      #koog-opening {
+        width: 29.63vw;
+        max-width: 16.667vh;
+        height: auto;
       }
-      #splash-logo {
-        width: 120px;
-        height: 120px;
-        animation: pulse 1.5s ease-in-out infinite;
-      }
-      @keyframes pulse {
-        0%, 100% { opacity: 0.6; transform: scale(1); }
-        50% { opacity: 1; transform: scale(1.05); }
+      @media (prefers-reduced-motion: reduce) {
+        #splash-screen { transition: none; }
       }
     </style>
     <script>if (!location.pathname.includes('/share/') && !location.hash.startsWith('#work')) {
@@ -122,99 +117,270 @@
             art.href = "/koog-site/works/editions-26/motion-warm-snow.webp?v=1b47cf914694";
             document.head.append(art);
           }</script>
-    <script type="module" crossorigin src="/koog-site/assets/main-qDL7mUQC.js"></script>
-    <link rel="stylesheet" crossorigin href="/koog-site/assets/main-F4mM9Sws.css">
+    <script type="module" crossorigin src="/koog-site/assets/main-Dhvjb4Wb.js"></script>
+    <link rel="stylesheet" crossorigin href="/koog-site/assets/main-Ccw10_xH.css">
   <link rel="manifest" href="/koog-site/manifest.webmanifest"></head>
   <body>
     <img data-share-cover hidden loading="lazy" alt="" width="512" height="512" src="https://kooglz.github.io/koog-site/share-images/hongshan.jpg?v=222fc8f659b3">
-    <div id="splash-screen">
-      <video id="splash-video" autoplay muted playsinline>
-        <source src="/koog-site/logo-animation.mp4" type="video/mp4">
-      </video>
-      <svg id="splash-logo" style="display: none;" viewBox="0 0 100 100">
-        <circle cx="50" cy="50" r="40" fill="none" stroke="#E61919" stroke-width="2"/>
-        <text x="50" y="58" text-anchor="middle" fill="white" font-size="24" font-weight="bold">K</text>
-      </svg>
-    </div>
+    <div id="splash-screen" aria-hidden="true"><svg id="koog-opening" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 800 640" aria-label="KOOG" role="img">
+  <style>
+    /* The resting artwork is complete even if all animations are disabled. */
+    #koog-opening .ink, #koog-opening .glint, #koog-opening .spark,
+    #koog-opening .comet, #koog-opening .flash-left, #koog-opening .flash-right { opacity: 0 }
+    #koog-opening .back { opacity: 0 }
+    #koog-opening .star { transform-origin: 380px 304px }
+    #koog-opening .orbit-in { stroke-dasharray: 970 1560 }
+    /* 50 frames at 30 fps. Every 2% corresponds to a reference frame. */
+    @keyframes koog-star {
+      0%, 4% { transform: scale(0) }
+      6% { transform: scale(.37) }
+      10% { transform: scale(.63) }
+      14% { transform: scale(.82) }
+      20%, 100% { transform: scale(1) }
+    }
+    @keyframes koog-spark {
+      0%, 5% { opacity: 1 }
+      18% { opacity: .25 }
+      31%, 100% { opacity: 0 }
+    }
+    @keyframes koog-ink {
+      0%, 11% { opacity: 0; stroke-width: 1 }
+      17% { opacity: 1; stroke-width: 1.65 }
+      30%, 60% { opacity: 1; stroke-width: 4.5 }
+      64% { opacity: .95; stroke-width: 2.4 }
+      68%, 100% { opacity: 0; stroke-width: 1 }
+    }
+    @keyframes koog-bevel {
+      0%, 19% { opacity: 0; stroke-width: 2 }
+      31%, 59% { opacity: .36; stroke-width: 11 }
+      66%, 100% { opacity: .18; stroke-width: 9 }
+    }
+    @keyframes koog-right {
+      0%, 12% { stroke-dasharray: 0 1194 0 1400 }
+      16% { stroke-dasharray: 155 1031 20 1400 }
+      18% { stroke-dasharray: 272 774 150 1400 }
+      22% { stroke-dasharray: 574 291 340 1400 }
+      26% { stroke-dasharray: 759 32 420 1400 }
+      28%, 100% { stroke-dasharray: 1200 0 0 1400 }
+    }
+    @keyframes koog-left {
+      0%, 13% { stroke-dasharray: 0 1071 0 1400 }
+      22% { stroke-dasharray: 220 851 0 1400 }
+      26% { stroke-dasharray: 379 414 290 1400 }
+      28% { stroke-dasharray: 558 139 385 1400 }
+      31%, 100% { stroke-dasharray: 1080 0 0 1400 }
+    }
+    @keyframes koog-back {
+      0%, 8%, 42%, 100% { opacity: 0 }
+      18%, 28% { opacity: .65 }
+    }
+    @keyframes koog-orbit {
+      0%, 8% { stroke-dashoffset: 970 }
+      10% { stroke-dashoffset: 635 }
+      12% { stroke-dashoffset: 450 }
+      14% { stroke-dashoffset: 186 }
+      18%, 24% { stroke-dashoffset: 0 }
+      34% { stroke-dashoffset: -420 }
+      42% { stroke-dashoffset: -734 }
+      50%, 100% { stroke-dashoffset: -1100 }
+    }
+    /* One travelling head, shared by the reveal and all widths of its tail. */
+    @keyframes koog-lap {
+      0%, 29% { stroke-dashoffset: 0 }
+      34% { stroke-dashoffset: -197 }
+      38% { stroke-dashoffset: -275 }
+      42% { stroke-dashoffset: -355 }
+      46% { stroke-dashoffset: -440 }
+      48% { stroke-dashoffset: -476 }
+      50%, 52% { stroke-dashoffset: -528 }
+      54% { stroke-dashoffset: -571 }
+      56% { stroke-dashoffset: -645 }
+      58% { stroke-dashoffset: -710 }
+      60% { stroke-dashoffset: -811 }
+      62% { stroke-dashoffset: -921 }
+      64% { stroke-dashoffset: -987 }
+      66% { stroke-dashoffset: -1080 }
+      68% { stroke-dashoffset: -1130 }
+      70% { stroke-dashoffset: -1160 }
+      74% { stroke-dashoffset: -1290 }
+      82%, 100% { stroke-dashoffset: -1770 }
+    }
+    @keyframes koog-comet {
+      0%, 29% { opacity: 0; stroke-width: 1 }
+      36% { opacity: .65; stroke-width: 1.7 }
+      46% { opacity: 1; stroke-width: 2.8 }
+      53%, 65% { opacity: 1; stroke-width: 6.1 }
+      74% { opacity: .86; stroke-width: 4 }
+      80%, 100% { opacity: 0; stroke-width: 1 }
+    }
+    @keyframes koog-foil {
+      0%, 54% { transform: translateX(-910px) }
+      58% { transform: translateX(-787px) }
+      64% { transform: translateX(-640px) }
+      68%, 100% { transform: translateX(-485px) }
+    }
+    @keyframes koog-foot-in {
+      0%, 58% { opacity: 0 }
+      61%, 100% { opacity: 1 }
+    }
+    @keyframes koog-glint {
+      0%, 56% { transform: translateX(210px) skewX(-30deg); opacity: 0 }
+      61% { opacity: 1 }
+      74% { transform: translateX(695px) skewX(-30deg); opacity: 1 }
+      78%, 100% { transform: translateX(840px) skewX(-30deg); opacity: 0 }
+    }
+    @keyframes koog-left-flare {
+      0%, 52%, 63%, 100% { opacity: 0 }
+      58% { opacity: .74 }
+    }
+    @keyframes koog-right-flare {
+      0%, 66%, 82%, 100% { opacity: 0 }
+      74% { opacity: 1 }
+    }
+    #koog-opening .star { animation-name: koog-star }
+    #koog-opening .spark { animation-name: koog-spark }
+    #koog-opening .ink { animation-name: koog-ink }
+    #koog-opening .bevel { animation-name: koog-bevel }
+    #koog-opening .right { animation-name: koog-right }
+    #koog-opening .left { animation-name: koog-left }
+    #koog-opening .back { animation-name: koog-back }
+    #koog-opening .lap { animation-name: koog-lap }
+    #koog-opening .orbit-in { animation-name: koog-orbit }
+    #koog-opening .comet { animation-name: koog-comet }
+    #koog-opening .foil-in { animation-name: koog-foil }
+    #koog-opening .foot-in { animation-name: koog-foot-in }
+    #koog-opening .glint { animation-name: koog-glint }
+    #koog-opening .flash-left { animation-name: koog-left-flare }
+    #koog-opening .flash-right { animation-name: koog-right-flare }
+    #koog-opening [class] {
+      animation-duration: 1667ms;
+      animation-timing-function: linear;
+      animation-fill-mode: both;
+    }
+    @media (prefers-reduced-motion: reduce) {
+      #koog-opening [class] { animation-name: none }
+    }
+  </style>
+  <defs>
+    <path id="koog-edge-right" d="M394 230 C404 141 465 85 615 93 L499 243 C471 278 471 322 495 359 L597 533 C512 533 457 529 425 483 C395 435 397 349 449 308"/>
+    <path id="koog-edge-left" d="M358 372 C357 488 285 533 210 533 L276 93 C408 88 439 211 240 336"/>
+    <!-- Four folded faces, with the dark ends of the gradients at the centre. -->
+    <linearGradient id="koog-top" gradientUnits="userSpaceOnUse" x1="306" y1="138" x2="397" y2="232">
+      <stop stop-color="#f0f0f0"/><stop offset=".29" stop-color="#dcdcdc"/>
+      <stop offset=".54" stop-color="#919191"/><stop offset=".82" stop-color="#272727"/><stop offset="1"/>
+    </linearGradient>
+    <linearGradient id="koog-left" gradientUnits="userSpaceOnUse" x1="344" y1="368" x2="218" y2="502">
+      <stop stop-color="#080808"/><stop offset=".18" stop-color="#232323"/>
+      <stop offset=".59" stop-color="#b2b2b2"/><stop offset=".82" stop-color="#e3e3e3"/><stop offset="1" stop-color="#f1f1f1"/>
+    </linearGradient>
+    <linearGradient id="koog-wing" gradientUnits="userSpaceOnUse" x1="447" y1="276" x2="577" y2="149">
+      <stop/><stop offset=".13" stop-color="#141414"/><stop offset=".58" stop-color="#b8b8b8"/>
+      <stop offset=".81" stop-color="#e1e1e1"/><stop offset="1" stop-color="#f0f0f0"/>
+    </linearGradient>
+    <linearGradient id="koog-foot" gradientUnits="userSpaceOnUse" x1="432" y1="333" x2="546" y2="438">
+      <stop/><stop offset=".13" stop-color="#222"/><stop offset=".64" stop-color="#c8c8c8"/>
+      <stop offset=".82" stop-color="#e5e5e5"/><stop offset="1" stop-color="#f1f1f1"/>
+    </linearGradient>
+    <linearGradient id="koog-glint">
+      <stop stop-color="white" stop-opacity="0"/><stop offset=".14" stop-color="white" stop-opacity=".78"/>
+      <stop offset=".59" stop-color="white" stop-opacity=".69"/><stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="koog-backlight">
+      <stop stop-color="white"/>
+      <stop offset=".75" stop-color="white" stop-opacity=".84"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </linearGradient>
+    <radialGradient id="koog-halo">
+      <stop stop-color="white"/><stop offset=".32" stop-color="white" stop-opacity=".35"/>
+      <stop offset="1" stop-color="white" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="koog-bloom" x="-30%" y="-40%" width="160%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="koog-lumen" x="-25%" y="-30%" width="150%" height="160%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="8" result="soft"/>
+      <feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <path id="koog-a" d="M237 338 C442 211 410 85 274 90 L237 338Z"/>
+    <path id="koog-b" d="M237 338 Q263 322 284 305 C308 308 345 319 350 330 C357 343 359 375 358 400 C358 494 285 533 207 536Z"/>
+    <path id="koog-c" d="M480 305 Q478 274 501 244 L620 90 C446 80 393 151 395 230 Q394 274 405 283 C417 293 451 301 480 305Z"/>
+    <path id="koog-d" d="M480 305 Q479 333 497 359 L601 536 C512 536 457 531 423 484 C392 437 396 350 461 305Z"/>
+    <clipPath id="koog-silhouette">
+      <use xlink:href="#koog-a"/><use xlink:href="#koog-b"/><use xlink:href="#koog-c"/><use xlink:href="#koog-d"/>
+    </clipPath>
+    <clipPath id="koog-wipe">
+      <path class="foil-in" d="M-300 0H1200L830 640H-670Z"/>
+    </clipPath>
+    <!-- The luminous orbit tapers past the K. Its ends tuck behind the two faces. -->
+    <path id="koog-orbit" d="M245 289 C99 380 93 455 260 423 C363 406 495 343 560 298 C685 213 674 157 556 174 C708 150 692 220 560 301 C478 355 363 406 260 428 C59 467 92 385 245 289Z"/>
+    <path id="koog-track" d="M245 289 C95 382 75 461 260 426 C363 406 487 349 560 300 C689 216 691 154 556 174"/>
+    <path id="koog-lap" d="M556 174 Q412 193 245 289 C95 382 75 461 260 426 C363 406 487 349 560 300 C689 216 691 154 556 174"/>
+    <!-- The mask trails the rounded glint by 14 units. Blur only the reveal, never clip the bloom. -->
+    <mask id="koog-trace" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="640">
+      <g fill="none" stroke="white" stroke-width="76" filter="url(#koog-bloom)">
+        <use xlink:href="#koog-track" class="orbit-in"/>
+        <use xlink:href="#koog-track" class="lap" stroke-dasharray="0 1220 2431 349"/>
+      </g>
+    </mask>
+    <g id="koog-flare" fill="url(#koog-halo)">
+      <circle r="135" opacity=".45"/><ellipse rx="145" ry="9" opacity=".57"/><ellipse rx="7" ry="21"/>
+    </g>
+  </defs>
+  <!-- Connected corners with a narrow white centre and translucent silver bevel. -->
+  <g class="ink" filter="url(#koog-lumen)">
+    <g class="bevel" fill="none" stroke="white" stroke-linejoin="miter" stroke-linecap="round">
+      <use class="right" xlink:href="#koog-edge-right"/>
+      <use class="left" xlink:href="#koog-edge-left"/>
+    </g>
+    <g fill="none" stroke="white" stroke-linejoin="miter" stroke-linecap="round">
+      <use class="right" xlink:href="#koog-edge-right"/>
+      <use class="left" xlink:href="#koog-edge-left"/>
+    </g>
+  </g>
+  <g clip-path="url(#koog-wipe)">
+    <use xlink:href="#koog-a" fill="url(#koog-top)"/>
+    <use xlink:href="#koog-c" fill="url(#koog-wing)"/>
+  </g>
+  <g class="foot-in">
+    <use xlink:href="#koog-b" fill="url(#koog-left)"/>
+    <use xlink:href="#koog-d" fill="url(#koog-foot)"/>
+  </g>
+  <g clip-path="url(#koog-silhouette)">
+    <path class="glint" d="M0 0H190V640H0Z" fill="url(#koog-glint)"/>
+  </g>
+  <g class="star">
+    <circle class="spark" cx="380" cy="304" r="128" fill="url(#koog-halo)"/>
+    <path fill="#eee" stroke="#fff" stroke-width=".65" d="M284 305 C345 295 377 288 398 197 C395 234 393 272 405 283 Q418 294 479 305 C398 315 380 327 356 418 C358 382 359 348 350 330 Q343 317 284 305Z"/>
+  </g>
+  <g filter="url(#koog-lumen)">
+    <path class="back" fill="none" stroke="url(#koog-backlight)" stroke-width="1.2" d="M245 289 Q414 193 556 174"/>
+    <g mask="url(#koog-trace)">
+      <use xlink:href="#koog-orbit" fill="#fafafa" stroke="white" stroke-width=".72"/>
+    </g>
+    <g class="comet" fill="none" stroke="white" stroke-linecap="round">
+      <use xlink:href="#koog-lap" class="lap" stroke-dasharray="0 1380 620 0" stroke-width="1.25"/>
+      <use xlink:href="#koog-lap" class="lap" stroke-dasharray="0 1710 290 0" stroke-width="2.55"/>
+      <use xlink:href="#koog-lap" class="lap" stroke-dasharray="0 1750 250 0"/>
+      <use xlink:href="#koog-lap" class="lap" stroke-dasharray="0 1850 150 0" stroke-width="4.4"/>
+      <use xlink:href="#koog-lap" class="lap" stroke-dasharray="0 1998 2 0" stroke-width="7"/>
+    </g>
+  </g>
+  <use xlink:href="#koog-flare" class="flash-left" x="145" y="421"/>
+  <use xlink:href="#koog-flare" class="flash-right" x="652" y="219"/>
+</svg>
+</div>
     <div id="root"></div>
     <script>
       (function() {
         const splash = document.getElementById('splash-screen');
-        const video = document.getElementById('splash-video');
-        const fallbackLogo = document.getElementById('splash-logo');
-        const ua = navigator.userAgent;
-        
-        // 精确检测浏览器类型
-        const isWeChat = /MicroMessenger/i.test(ua);
-        const isQQ = /QQ\//i.test(ua) || /Qzone/i.test(ua);
-        const isWeibo = /Weibo/i.test(ua);
-        const isDouyin = /aweme|douyin/i.test(ua);
-        const isInAppBrowser = isWeChat || isQQ || isWeibo || isDouyin;
-        
-        // Safari 和 Chrome 强制使用 MP4
-        const isSafari = /^((?!chrome|android).)*safari/i.test(ua) && !isInAppBrowser;
-        const isChrome = /Chrome/i.test(ua) && !/Edge|Edg|OPR|Opera/i.test(ua) && !isInAppBrowser;
-        const isModernBrowser = isSafari || isChrome || /Firefox/i.test(ua) || /Edge/i.test(ua);
-        
-        // 强制使用视频的现代浏览器列表
-        const forceVideo = isModernBrowser && !isInAppBrowser;
-        
-        console.log('[Splash] UA:', ua.substring(0, 100));
-        console.log('[Splash] isWeChat:', isWeChat, 'isInApp:', isInAppBrowser, 'forceVideo:', forceVideo);
-        
-        function hideSplash() {
+        const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        // The carousel starts on .hidden and the nav highlight starts on removal.
+        // Keep a bounded exit even if the browser suppresses CSS animations.
+        setTimeout(() => {
           splash.classList.add('hidden');
-          setTimeout(() => splash.remove(), 500);
-        }
-        
-        // 仅在真正的微信/内置浏览器中使用SVG回退
-        if (isInAppBrowser && !forceVideo) {
-          console.log('[Splash] Using SVG fallback for in-app browser');
-          video.style.display = 'none';
-          fallbackLogo.style.display = 'block';
-          setTimeout(hideSplash, 2000);
-        } else {
-          // Safari/Chrome/现代浏览器：强制使用MP4视频
-          console.log('[Splash] Using MP4 video for modern browser');
-          
-          // 确保视频元素可见并尝试播放
-          video.style.display = 'block';
-          fallbackLogo.style.display = 'none';
-          
-          // 尝试自动播放
-          const playPromise = video.play();
-          if (playPromise !== undefined) {
-            playPromise.catch(function(error) {
-              console.log('[Splash] Autoplay blocked:', error);
-              // 自动播放被阻止，显示回退
-              video.style.display = 'none';
-              fallbackLogo.style.display = 'block';
-              setTimeout(hideSplash, 2000);
-            });
-          }
-          
-          video.addEventListener('canplaythrough', () => {
-            console.log('[Splash] Video can play through');
-            video.style.display = 'block';
-            fallbackLogo.style.display = 'none';
-          });
-          
-          video.addEventListener('ended', () => {
-            console.log('[Splash] Video ended');
-            hideSplash();
-          });
-          
-          video.addEventListener('error', (e) => {
-            console.log('[Splash] Video error:', e);
-            video.style.display = 'none';
-            fallbackLogo.style.display = 'block';
-            setTimeout(hideSplash, 2000);
-          });
-          
-          //  Safeguard: 4秒后无论如何都隐藏启动屏
-          setTimeout(hideSplash, 4000);
-        }
-        
+          setTimeout(() => splash.remove(), reduced ? 0 : 500);
+        }, reduced ? 350 : 1667);
+
         // Only identity callbacks need the editor's third-party widget on the public site.
         if (/(?:^#|[?&])(?:access|confirmation|invite|recovery|email_change)_token=/.test(location.hash)) {
           const widget = document.createElement('script');

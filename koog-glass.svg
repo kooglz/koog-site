@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-23 -102 840 840" role="img" aria-label="KOOG">
+  <defs>
+    <radialGradient id="glass" cx=".22" cy="-.15" r="1.2">
+      <stop stop-color="#6a717a"/><stop offset=".29" stop-color="#24262b"/>
+      <stop offset=".62" stop-color="#07080a"/><stop offset=".84" stop-color="#020203"/>
+      <stop offset="1" stop-color="#17191d"/>
+    </radialGradient>
+    <linearGradient id="koog-top" gradientUnits="userSpaceOnUse" x1="306" y1="138" x2="397" y2="232">
+      <stop stop-color="#fff"/><stop offset=".29" stop-color="#d6dce3"/>
+      <stop offset=".54" stop-color="#818791"/><stop offset=".82" stop-color="#1c1f24"/><stop offset="1" stop-color="#08090c"/>
+    </linearGradient>
+    <linearGradient id="koog-left" gradientUnits="userSpaceOnUse" x1="344" y1="370" x2="218" y2="502">
+      <stop stop-color="#0a0b0e"/><stop offset=".18" stop-color="#212329"/>
+      <stop offset=".59" stop-color="#a9b2be"/><stop offset=".82" stop-color="#dee4ec"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="koog-wing" gradientUnits="userSpaceOnUse" x1="447" y1="276" x2="577" y2="149">
+      <stop stop-color="#0b0d10"/><stop offset=".13" stop-color="#16191e"/><stop offset=".58" stop-color="#acb5c1"/>
+      <stop offset=".81" stop-color="#e1e5eb"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <linearGradient id="koog-foot" gradientUnits="userSpaceOnUse" x1="432" y1="333" x2="546" y2="438">
+      <stop stop-color="#040508"/><stop offset=".13" stop-color="#1d2026"/><stop offset=".64" stop-color="#b8c0cc"/>
+      <stop offset=".82" stop-color="#e0e5ed"/><stop offset="1" stop-color="#fff"/>
+    </linearGradient>
+    <!-- Feathered glass reflections. Each face shares its boundary with its highlight. -->
+    <radialGradient id="soft" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1">
+      <stop stop-color="#fff" stop-opacity=".40"/>
+      <stop offset=".34" stop-color="#ebf5ff" stop-opacity=".27"/>
+      <stop offset=".68" stop-color="#c1dbff" stop-opacity=".09"/>
+      <stop offset="1" stop-color="#d7edff" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="light-0" xlink:href="#soft" gradientTransform="translate(302 174) rotate(-46) scale(111 47)"/>
+    <radialGradient id="light-1" xlink:href="#soft" gradientTransform="translate(279 477) rotate(-40) scale(136 64)"/>
+    <radialGradient id="light-2" xlink:href="#soft" gradientTransform="translate(487 131) rotate(-32) scale(151 65)"/>
+    <radialGradient id="light-3" xlink:href="#soft" gradientTransform="translate(502 482) rotate(46) scale(145 69)"/>
+    <path id="face-top" d="M237 338 C442 211 410 85 274 90 L237 338Z"/>
+    <path id="face-left" d="M237 338 Q263 322 284 305 C308 308 345 319 350 330 C357 343 359 375 358 400 C358 494 285 533 207 536Z"/>
+    <path id="face-wing" d="M480 305 Q478 274 501 244 L620 90 C446 80 393 151 395 230 Q394 274 405 283 C417 293 451 301 480 305Z"/>
+    <path id="face-foot" d="M480 305 Q479 333 497 359 L601 536 C512 536 457 531 423 484 C392 437 396 350 461 305Z"/>
+    <radialGradient id="glow">
+      <stop stop-color="white" stop-opacity=".77"/><stop offset=".52" stop-color="#c0d2ed" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#c6dfff" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="reflection" x="-25%" y="-40%" width="150%" height="180%" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="11"/>
+    </filter>
+    <path id="koog-orbit" d="M245 289 C99 380 93 455 260 423 C363 406 495 343 560 298 C685 213 674 157 556 174 C708 150 692 220 560 301 C478 355 363 406 260 428 C59 467 92 385 245 289Z"/>
+  </defs>
+  <rect x="-23" y="-102" width="840" height="840" rx="252" fill="url(#glass)"/>
+  <g>
+    <use xlink:href="#face-top" fill="url(#koog-top)"/>
+    <use xlink:href="#face-top" fill="url(#light-0)"/>
+    <use xlink:href="#face-left" fill="url(#koog-left)"/>
+    <use xlink:href="#face-left" fill="url(#light-1)"/>
+    <use xlink:href="#face-wing" fill="url(#koog-wing)"/>
+    <use xlink:href="#face-wing" fill="url(#light-2)"/>
+    <use xlink:href="#face-foot" fill="url(#koog-foot)"/>
+    <use xlink:href="#face-foot" fill="url(#light-3)"/>
+  </g>
+  <circle cx="380" cy="305" r="108" fill="url(#glow)" opacity=".68"/>
+  <path fill="white" d="M284 305 C345 295 377 288 398 197 C395 234 393 272 405 283 Q418 294 480 305 C398 315 380 327 356 418 C358 382 359 348 350 330 Q343 317 284 305Z"/>
+  <use xlink:href="#koog-orbit" fill="#e1eeff" filter="url(#reflection)" opacity=".84"/>
+  <use xlink:href="#koog-orbit" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round"/>
+</svg>
