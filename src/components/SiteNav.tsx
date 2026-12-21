@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState, type MouseEventHandler } from 'react';
 import { ArrowUpRight, ChevronLeft, Languages } from 'lucide-react';
+import { getAssetUrl } from '../assetUrl';
+import NavLogoLight from './NavLogoLight';
 import ThemeToggle from './ThemeToggle';
 import { useTheme } from '../hooks/useTheme';
 import './site-nav.css';
@@ -80,6 +82,7 @@ export default function SiteNav({ page, language, labels, logo, onNavigate, onLa
         <button type="button" className="brand-home" aria-label={labels.home + ' · KOOG DESIGN'} onClick={() => go('home')}>
           <span className="brand-icon">
             {logo === failedLogo ? 'K' : <img src={logo} alt="" width="44" height="44" onError={() => setFailedLogo(logo)}/>}
+            {logo !== failedLogo && logo === getAssetUrl('koog-glass.svg') && <NavLogoLight/>}
           </span>
           <span className="brand-name">KOOG<small>DESIGN</small></span>
         </button>
