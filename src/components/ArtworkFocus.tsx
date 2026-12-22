@@ -108,6 +108,8 @@ export default function ArtworkFocus({selection, cn, title, onDismiss, onOpen}: 
             setZoom(!zoom);
           }}>
           <span className={zoom ? 'is-large' : ''}>
+            {item.underlayX !== undefined && <img alt="" src={item.src} draggable={false}
+              style={{width: (10000/w)+'%', height: (10000/h)+'%', left: (-100*item.underlayX/w)+'%', top: (-100*y/h)+'%'}} />}
             <img key={item.src} alt={label} src={item.src} draggable={false}
               style={{width: (10000/w)+'%', height: (10000/h)+'%', left: (-100*x/w)+'%', top: (-100*y/h)+'%'}} />
             {item.upgrade && <img key={item.upgrade} className="focus-hd" alt="" src={item.upgrade} draggable={false}

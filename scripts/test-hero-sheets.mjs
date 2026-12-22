@@ -23,6 +23,16 @@ test('valid strips may be listed in drawing order without changing that order', 
   assert.deepEqual(sheet.layers, [right, left]);
 });
 
+test('a swaying layer must have its own complete strip and a valid pivot', async () => {
+  const paired = (leftOffset, origin) => checkHeroSheet({
+    ...sheet, layers: [{ ...left, sway: { left: leftOffset, origin } }],
+  }, bytes);
+  await paired(3, [45, 60]);
+  await assert.rejects(paired(1, [45, 60]), /overlapping/);
+  await assert.rejects(paired(4, [45, 60]), /out-of-bounds/);
+  await assert.rejects(paired(3, [45, 105]), /invalid sway pivot/);
+});
+
 test('rejects stale bytes even at matching dimensions, and replaced legacy files', async () => {
   const old = await sharp(bytes).negate({ alpha: false }).webp({ lossless: true }).toBuffer();
   assert.notEqual(pathFor(old), sheet.src);

@@ -1,7 +1,9 @@
 import type { CSSProperties } from 'react';
+import { getAssetUrl } from '../assetUrl';
 
 // The artwork, its reflection of light and the dark background share a palette.
 const palettes = {
+  koi:      ['#fff1dc', '#242041', '#73528c', '#ffc982'],
   snow:     ['#cfe6ff', '#242354', '#507fef', '#ffa8c4'],
   rams:     ['#ffdfdf', '#591333', '#d12657', '#ffcd64'],
   fortune:  ['#ffe5ac', '#581222', '#c43020', '#ffce58'],
@@ -25,6 +27,7 @@ const palettes = {
 };
 export type Scene = keyof typeof palettes;
 const projects: Record<string, Scene> = {
+  'spring-koi': 'koi',
   'six-rams': 'rams', 'black-ram': 'fortune',
   'warm-snow': 'snow', 'rooftops': 'dragon', 'spring-box': 'spring',
   'winter-blooms': 'flower',
@@ -43,12 +46,19 @@ export function sceneFor(project = '', image = ''): Scene {
 
 export function sceneStyle(scene: Scene) {
   const [paper, night, glow, glint] = palettes[scene];
-  return { '--paper': paper, '--night': night, '--glow': glow, '--glint': glint } as CSSProperties;
+  const colors = { '--paper': paper, '--night': night, '--glow': glow, '--glint': glint };
+  if (scene !== 'koi') return colors as CSSProperties;
+  const motif = (name: string) => `url("${getAssetUrl('/works/koi-26/' + name + '.svg')}")`;
+  return {
+    ...colors, '--brocade': motif('brocade'), '--corner': motif('corner'),
+    '--butterfly': motif('butterfly'), '--plum': motif('plum'),
+  } as CSSProperties;
 }
 
 // Each small SVG contains outlines for both themes, without an installed typeface.
 // Edited or new titles always fall back to the current live text.
 export const titleArt: Record<string, string> = {
+  "锦鳞迎春": 'koi',
   "羊羊得意": 'rams',
   "黑羊献瑞": 'fortune',
   "故宫屋脊十兽": 'rooftops',

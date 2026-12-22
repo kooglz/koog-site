@@ -35,7 +35,7 @@ export default function HeroArtwork({ image, alt, showcase, playVectors }: Artwo
   return (
     <span className="paper-scene" role="img" aria-label={alt}>
       {layers.map((layer, i) => {
-        const {left,width,height} = layer;
+        const {left,width,height,sway} = layer;
         const {x,y,r} = (showcase && layer.loop?.position) || layer;
         const motion = showcase === 'playing' ? layer.loop : playVectors ? layer.svgMotion : undefined;
         const lead = i === layers.length - 1;
@@ -51,21 +51,24 @@ export default function HeroArtwork({ image, alt, showcase, playVectors }: Artwo
           } as CSSProperties}>
             <span className="figure-media">
               {motion && <CharacterLoop {...motion}/>}
-              <span className="figure-window">
-                <img src={src} alt="" draggable={false} decoding="async" fetchPriority="high"
-                  onLoad={({ currentTarget: img }) => {
-                    // Never expose a crop until the decoded atlas fits this layout.
-                    if (img.naturalWidth !== sheet.width || img.naturalHeight !== sheet.height) {
-                      setError(true);
-                      return;
-                    }
-                    img.classList.add('is-ready');
-                  }}
-                  onError={() => setError(true)} style={{
-                    width: 100 * sheet.width / width + '%', height: 100 * sheet.height / height + '%',
-                    left: -100 * left / width + '%',
-                  }} />
-              </span>
+              {(sway ? [sway.left, left] : [left]).map(offset => (
+                <span key={offset} className="figure-window"
+                  style={sway && offset === sway.left ? { transformOrigin: sway.origin.join('% ') + '%' } : undefined}>
+                  <img src={src} alt="" draggable={false} decoding="async" fetchPriority="high"
+                    onLoad={({ currentTarget: img }) => {
+                      // Never expose a crop until the decoded atlas fits this layout.
+                      if (img.naturalWidth !== sheet.width || img.naturalHeight !== sheet.height) {
+                        setError(true);
+                        return;
+                      }
+                      img.classList.add('is-ready');
+                    }}
+                    onError={() => setError(true)} style={{
+                      width: 100 * sheet.width / width + '%', height: 100 * sheet.height / height + '%',
+                      left: -100 * offset / width + '%',
+                    }} />
+                </span>
+              ))}
             </span>
             <span className="figure-hit" />
           </span>

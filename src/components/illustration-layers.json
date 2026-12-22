@@ -1634,5 +1634,94 @@
     ],
     "revision": "42a6b253904b",
     "cycleMs": 3000
+  },
+  "spring-koi-cover.webp": {
+    "src": "/works/koi-26/motion-spring-koi-fc17d50ec1f4.webp",
+    "width": 3320,
+    "height": 848,
+    "cycleMs": 4800,
+    "layers": [
+      {
+        "x": 143,
+        "y": 406,
+        "r": 9,
+        "left": 0,
+        "width": 304,
+        "height": 405,
+        "sway": {
+          "left": 310,
+          "origin": [
+            23.33,
+            39
+          ]
+        },
+        "focus": "/works/koi-26/pink.webp",
+        "name": [
+          "粉梅游鲤",
+          "Plum Blossom Carp"
+        ]
+      },
+      {
+        "x": 1006,
+        "y": 269,
+        "r": 7,
+        "left": 620,
+        "width": 340,
+        "height": 453,
+        "sway": {
+          "left": 966,
+          "origin": [
+            81.5,
+            48.625
+          ]
+        },
+        "focus": "/works/koi-26/jade.webp",
+        "name": [
+          "青锦鱼灯",
+          "Jade Lantern"
+        ]
+      },
+      {
+        "x": 1010,
+        "y": 698,
+        "r": -6,
+        "left": 1312,
+        "width": 356,
+        "height": 475,
+        "sway": {
+          "left": 1674,
+          "origin": [
+            68.33,
+            63.625
+          ]
+        },
+        "focus": "/works/koi-26/moon.webp",
+        "name": [
+          "月纹锦鲤",
+          "Moon Carp"
+        ]
+      },
+      {
+        "x": 565,
+        "y": 503,
+        "r": -5,
+        "left": 2036,
+        "width": 636,
+        "height": 848,
+        "sway": {
+          "left": 2678,
+          "origin": [
+            42.17,
+            54
+          ]
+        },
+        "focus": "/works/koi-26/dragon-eye.webp",
+        "name": [
+          "蝶尾龙睛",
+          "Butterfly Telescope"
+        ]
+      }
+    ],
+    "revision": "d846f95dad11"
   }
 }

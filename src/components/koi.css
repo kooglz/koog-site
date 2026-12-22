@@ -1,0 +1,78 @@
+/* 锦鳞迎春 · keep the paper continuous behind the type and the lanterns. */
+.hero-carousel[data-scene="koi"]::before {
+  --trim: var(--corner) left 14px top 14px / clamp(21px, 3.3vw, 41px) auto no-repeat;
+  background:
+    var(--trim),
+    radial-gradient(ellipse 63% 115% at 97% 8%, #bee9df, transparent),
+    linear-gradient(125deg, #ffe2cd, #fff3de 48%, #efdeea);
+}
+.hero-carousel[data-scene="koi"]::after {
+  background: var(--brocade) repeat 50% / 27px 27px;
+  opacity: .032;
+}
+[data-theme="dark"] .hero-carousel[data-scene="koi"]::before {
+  background: var(--trim), radial-gradient(ellipse at 90% 2%, #245662, transparent 60%),
+    linear-gradient(125deg, #291e3b, #502f58);
+}
+[data-theme="dark"] .hero-carousel[data-scene="koi"]::after {
+  filter: brightness(4);
+  opacity: .024;
+}
+.hero-carousel[data-scene="koi"] .hero-art::before {
+  background: linear-gradient(165deg, #fffff696, #ffedce85 58%, #f3b58a70);
+  border-color: #bb743d51;
+}
+[data-theme="dark"] .hero-carousel[data-scene="koi"] .hero-art::before {
+  background: linear-gradient(165deg, #6fcac255, #b588e44d 55%, #ffb46863);
+  border-color: #ffe4ad73;
+}
+.koi-garden {
+  position: absolute;
+  inset: 0;
+  background: var(--plum) 97% 47% / 4.5% auto no-repeat, var(--plum) 15% 87% / 4% auto no-repeat;
+}
+.koi-garden::before, .koi-garden::after {
+  content: '';
+  position: absolute;
+  left: 7%;
+  top: 68%;
+  width: 10%;
+  aspect-ratio: 1;
+  background: var(--butterfly) center / contain no-repeat;
+  rotate: 23deg;
+}
+.koi-garden::after { left: 59%; top: 4%; width: 6%; rotate: -19deg; }
+
+@keyframes lantern-swim {
+  0%, 100% { translate: -1.5% 3%; rotate: -3deg; }
+  45% { translate: 2.3% -4%; rotate: 2.8deg; }
+  74% { translate: -1.1% -1%; rotate: 1deg; }
+}
+@keyframes lantern-tail {
+  from { transform: rotate(-6deg); }
+  to { transform: rotate(6deg); }
+}
+@keyframes lantern-flutter {
+  from { translate: -6% 13%; scale: .76 1; }
+  to { translate: 13% -16%; scale: 1 1; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  [data-scene="koi"] .paper-figure .figure-media:not(:has(.figure-loop)) {
+    animation: lantern-swim 4.8s ease-in-out var(--phase) infinite;
+  }
+  [data-scene="koi"] .paper-figure:nth-child(2n) .figure-media {
+    animation-direction: reverse;
+  }
+  /* The rear strip is the original tail, hinged at its own root in the drawing. */
+  [data-scene="koi"] .figure-window:not(:last-child) {
+    animation: lantern-tail 1.2s ease-in-out var(--phase) infinite alternate;
+  }
+  .koi-garden::before, .koi-garden::after {
+    animation: lantern-flutter 1.2s ease-in-out infinite alternate;
+  }
+  .koi-garden::after { animation-delay: -.7s; }
+  .hero-carousel[data-scene="koi"][data-playing="false"] :is(.figure-media, .figure-window),
+  [data-playing="false"] .koi-garden::before, [data-playing="false"] .koi-garden::after {
+    animation-play-state: paused;
+  }
+}

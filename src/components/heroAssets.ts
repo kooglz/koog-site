@@ -12,6 +12,8 @@ interface FigureSheet {
     x: number; y: number; r: number; left: number; width: number; height: number;
     name: string[];
     focus?: string;
+    // A second strip shares the figure's bounds and pivots behind it.
+    sway?: { left: number; origin: number[] };
     svgMotion?: MotionAsset;
     loop?: MotionAsset & { position?: { x: number; y: number; r: number } };
   }[];

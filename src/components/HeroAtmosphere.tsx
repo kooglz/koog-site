@@ -55,7 +55,7 @@ const motifs = {
 };
 type Mark = keyof typeof motifs;
 type Accent = [Mark, number, number, number]; // centre x/y and width, as percentages of the art cell
-const accents: Record<Exclude<Scene, 'snow'|'frost'>, Accent[]> = {
+const accents: Record<Exclude<Scene, 'snow'|'frost'|'koi'>, Accent[]> = {
   rams: [['haitang',10,46,6],['firework',69,87,8],['bloom',89,45,5],['star',34,13,4]],
   fortune: [['firework',85,24,12],['haitang',16,84,6],['bloom',65,12,5],['knot',10,53,4]],
   dragon: [['haitang',10,22,7],['haitang',90,74,6],['bloom',17,80,4],['knot',79,12,5]],
@@ -225,6 +225,7 @@ export default function HeroAtmosphere({scene}: {scene:Scene}) {
     <span className="hero-weather" aria-hidden="true">
       <DialPrint scene={scene}/>
       {scene==='snow' || scene==='frost' ? <Snow/> :
+        scene==='koi' ? <span className="koi-garden" /> :
         <span className="hero-accents">{accents[scene].map(ornament)}</span>
       }
       <span className="hero-glints">{glints.map(ornament)}</span>

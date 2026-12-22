@@ -1,6 +1,12 @@
 {
   "hero_images": [
     {
+      "image": "/works/koi-26/spring-koi-cover.webp",
+      "alt": "锦鳞迎春",
+      "alt_en": "Spring Koi Lanterns",
+      "project_id": "spring-koi"
+    },
+    {
       "image": "/works/editions-26/hero-snow.webp",
       "alt": "暖雪镇",
       "alt_en": "Warm Snow Town",
@@ -132,6 +138,94 @@
     }
   ],
   "works": [
+    {
+      "year": "2026",
+      "client": "KOOG DESIGN · 自主创作",
+      "client_en": "KOOG DESIGN · Independent project",
+      "id": "spring-koi",
+      "title": "锦鳞迎春",
+      "title_en": "Spring Koi Lanterns",
+      "category": "节日插画 / 元宵鱼灯",
+      "category_en": "Illustration / Lantern Festival",
+      "description": "蝶尾龙睛一转身，三盏鱼灯也跟着游了过来。",
+      "description_en": "The butterfly-tailed goldfish turns, and three more lanterns follow.",
+      "detail_content": {
+        "show_cover": false,
+        "video": "/films/spring-koi-52f20d1f5fcb.mp4",
+        "video_aspect": "9:16",
+        "video_duration": "01:12",
+        "full_desc": "### 鱼灯怎么拐弯？\n\n第一稿的鱼肚子圆滚滚的。我把尾巴根儿收细，让鱼身弯过来。正面看，蝶尾龙睛的长尾一展开，像一双蝴蝶翅膀。等它转过身，鱼鳍下的小穗子才慢悠悠地跟上。\n\n### 把星光画进鱼鳞里\n\n粉梅游鲤身上，桃花粉挨着薄荷青，再压一笔深蓝，粉色就亮了。青锦鱼灯藏着团花，月纹锦鲤披着一弯弯小月亮。顺着鱼鳞一排排点下去，小白点游到尾巴上，绕成了一朵云。",
+        "full_desc_en": "### How does a fish lantern turn?\n\nMy first sketch had a perfectly round belly. I narrowed the base of the tail so the fish could bend into a turn. Seen head-on, the telescope goldfish spreads its tail like a pair of butterfly wings. The little tassels under its fins trail behind.\n\n### Starlight on the scales\n\nA stroke of deep blue brings out the peach pink against the mint green of the Plum Blossom Carp. The Jade Lantern carries a floral medallion, and the Moon Carp wears rows of little crescents. I followed the scales with white dots, curling them into a cloud at the tail.",
+        "images": [
+          {
+            "url": "/works/koi-26/quartet.webp",
+            "alt": "四盏鱼灯合游，锦鳞迎春",
+            "alt_en": "The four fish lanterns swimming together",
+            "width": 1440,
+            "height": 1920
+          },
+          {
+            "url": "/works/koi-26/dragon-eye-silk.webp",
+            "alt": "蝶尾龙睛，胸前一朵梅花，尾鳍像一双蝶翼",
+            "alt_en": "Butterfly Telescope with a plum blossom on its chest and a fan of violet fins",
+            "width": 1440,
+            "height": 1920
+          },
+          {
+            "url": "/works/koi-26/dragon-eye-detail.webp",
+            "alt": "蝶尾龙睛局部，双眼里的星光",
+            "alt_en": "Stars reflected in the eyes of the Butterfly Telescope",
+            "width": 1440,
+            "height": 1920
+          },
+          {
+            "url": "/works/koi-26/pink-silk.webp",
+            "alt": "粉梅游鲤，桃粉和薄荷青的长尾",
+            "alt_en": "Plum Blossom Carp with a long pink and mint tail",
+            "width": 1440,
+            "height": 1920
+          },
+          {
+            "url": "/works/koi-26/pink-detail.webp",
+            "alt": "粉梅游鲤局部，花饰下的细穗",
+            "alt_en": "Fine threads hanging from the blossom on the pink carp",
+            "width": 1440,
+            "height": 1920
+          },
+          {
+            "url": "/works/koi-26/jade-silk.webp",
+            "alt": "青锦鱼灯，蓝绿鱼鳞间的锦团花",
+            "alt_en": "Jade Lantern with floral medallions among blue and green scales",
+            "width": 1440,
+            "height": 1920
+          },
+          {
+            "url": "/works/koi-26/jade-detail.webp",
+            "alt": "青锦鱼灯局部，层层花瓣与金色勾边",
+            "alt_en": "Layered petals and gold outlines on the Jade Lantern",
+            "width": 1440,
+            "height": 1920
+          },
+          {
+            "url": "/works/koi-26/moon-silk.webp",
+            "alt": "月纹锦鲤，深蓝鱼身和青色尾鳍",
+            "alt_en": "Moon Carp with a midnight blue body and a turquoise tail",
+            "width": 1440,
+            "height": 1920
+          },
+          {
+            "url": "/works/koi-26/moon-detail.webp",
+            "alt": "月纹锦鲤局部，层叠的月纹鱼鳞",
+            "alt_en": "Crescent shapes in the overlapping scales of the Moon Carp",
+            "width": 1440,
+            "height": 1920
+          }
+        ]
+      },
+      "image": "/works/koi-26/spring-koi-cover.webp",
+      "independent": true,
+      "discipline": "illustration"
+    },
     {
       "year": "2026",
       "client": "KOOG DESIGN · 自主创作",

@@ -7,6 +7,7 @@ type Item = {
   ratio: number;
   label?: string[];
   crop?: number[];
+  underlayX?: number;
   upgrade?: string;
   transparent?: boolean;
   rotation?: number;
@@ -33,6 +34,7 @@ export function selectArtwork(root: HTMLElement, target: HTMLElement, url: strin
       src: getAssetUrl(sheet.src), ratio: part.width / part.height, transparent: true,
       upgrade: 'focus' in part && typeof part.focus === 'string' ? getAssetUrl(part.focus) : undefined,
       label: part.name, rotation: part.r,
+      underlayX: part.sway && 100 * part.sway.left / sheet.width,
       crop: [100 * part.left / sheet.width, 0, 100 * part.width / sheet.width, 100 * part.height / sheet.height],
       bounds: () => figures[i].getBoundingClientRect(),
     }));

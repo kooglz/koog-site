@@ -8,6 +8,7 @@ import { artworkSource, isLayered, sheetFor } from './heroAssets';
 import ArtworkFocus from './ArtworkFocus';
 import { selectArtwork, type Selection } from './focusGeometry';
 import './hero-carousel.css';
+import './koi.css';
 
 export interface HeroSlide {
   image: string;

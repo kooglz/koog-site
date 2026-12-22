@@ -35,7 +35,14 @@ export async function checkHeroSheet({src, width, height, layers}, bytes) {
   const alpha = await image.extractChannel('alpha').raw().toBuffer();
   assert(layers.length > 0, `${src}: no figure crops defined`);
   let end = 0;
-  for (const part of [...layers].sort((a, b) => a.left - b.left)) {
+  const strips = layers.flatMap(part => {
+    if (!part.sway) return [part];
+    const { origin, left } = part.sway;
+    assert(Array.isArray(origin) && origin.length === 2 && origin.every(n => Number.isFinite(n) && n >= 0 && n <= 100),
+      `${src}: invalid sway pivot at ${left}`);
+    return [part, { ...part, left }];
+  });
+  for (const part of strips.sort((a, b) => a.left - b.left)) {
     const {left, width: w, height: h} = part;
     assert([left, w, h].every(Number.isInteger) && left >= end && w > 0 && h > 0
       && left + w <= width && h <= height, `${src}: overlapping or out-of-bounds crop at ${left}`);
