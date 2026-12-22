@@ -1,47 +1,48 @@
-/* 锦鳞迎春 · keep the paper continuous behind the type and the lanterns. */
+/* 锦鳞迎春 · leave the card clear outside the double rim. */
 .hero-carousel[data-scene="koi"]::before {
-  --trim: var(--corner) left 14px top 14px / clamp(21px, 3.3vw, 41px) auto no-repeat;
   background:
-    var(--trim),
     radial-gradient(ellipse 63% 115% at 97% 8%, #bee9df, transparent),
     linear-gradient(125deg, #ffe2cd, #fff3de 48%, #efdeea);
 }
-.hero-carousel[data-scene="koi"]::after {
-  background: var(--brocade) repeat 50% / 27px 27px;
-  opacity: .032;
-}
 [data-theme="dark"] .hero-carousel[data-scene="koi"]::before {
-  background: var(--trim), radial-gradient(ellipse at 90% 2%, #245662, transparent 60%),
+  background: radial-gradient(ellipse at 90% 2%, #245662, transparent 60%),
     linear-gradient(125deg, #291e3b, #502f58);
 }
-[data-theme="dark"] .hero-carousel[data-scene="koi"]::after {
-  filter: brightness(4);
-  opacity: .024;
-}
+/* The opaque paper, brocade and light share the existing circular clip and
+   rotation. The ink fades out towards the centre, behind the dragon eye. */
 .hero-carousel[data-scene="koi"] .hero-art::before {
-  background: linear-gradient(165deg, #fffff696, #ffedce85 58%, #f3b58a70);
-  border-color: #bb743d51;
+  --lantern: #fffbea 8%, #ffedc6fc 40%, #ffda9ef7 73%, #ffba86f1;
+  background:
+    radial-gradient(circle closest-side, var(--lantern)),
+    var(--brocade) center / 7% auto repeat #ffe3b1;
+  border-color: #fff9df;
+  animation-duration: 68s;
 }
 [data-theme="dark"] .hero-carousel[data-scene="koi"] .hero-art::before {
-  background: linear-gradient(165deg, #6fcac255, #b588e44d 55%, #ffb46863);
-  border-color: #ffe4ad73;
+  --lantern: #fff1cd 8%, #ffdaa9fc 40%, #ffb58bf7 73%, #f48e81f1;
+  border-color: #ffe4ad;
 }
+/* Anchor the flowers and butterflies to the dial even on wide cards. */
 .koi-garden {
   position: absolute;
-  inset: 0;
-  background: var(--plum) 97% 47% / 4.5% auto no-repeat, var(--plum) 15% 87% / 4% auto no-repeat;
+  top: 50%;
+  left: 50%;
+  translate: -50% -50%;
+  width: min(100cqw, 110cqh);
+  height: min(100cqw, 100cqh);
+  background: var(--plum) 99% 48% / 6% auto no-repeat, var(--plum) 30% 95% / 5% auto no-repeat;
 }
 .koi-garden::before, .koi-garden::after {
   content: '';
   position: absolute;
-  left: 7%;
-  top: 68%;
+  left: 3%;
+  top: 74%;
   width: 10%;
   aspect-ratio: 1;
   background: var(--butterfly) center / contain no-repeat;
   rotate: 23deg;
 }
-.koi-garden::after { left: 59%; top: 4%; width: 6%; rotate: -19deg; }
+.koi-garden::after { left: 61%; top: 4%; width: 7%; rotate: -19deg; }
 
 @keyframes lantern-swim {
   0%, 100% { translate: -1.5% 3%; rotate: -3deg; }
