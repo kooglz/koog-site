@@ -11,18 +11,26 @@
 /* The opaque paper, brocade and light share the existing circular clip and
    rotation. The ink fades out towards the centre, behind the dragon eye. */
 .hero-carousel[data-scene="koi"] .hero-art::before {
-  --lantern: #fffbea 8%, #ffedc6fc 40%, #ffda9ef7 73%, #ffba86f1;
+  --lantern: #fafdff 6%, #e7f5fffc 38%, #c8dffbf7 71%, #bbb7eff1;
+  --lagoon: #78efde9c;
+  --pearl: #ffaadc82;
   background:
+    radial-gradient(ellipse 75% 72% at 16% 24%, var(--lagoon), transparent),
+    radial-gradient(ellipse 68% 76% at 80% 90%, var(--pearl), transparent),
     radial-gradient(circle closest-side, var(--lantern)),
-    var(--brocade) center / 7% auto repeat #ffe3b1;
-  border-color: #fff9df;
+    var(--brocade) center / 7% auto repeat #ebfaff;
+  border-color: #f5ffff;
   animation-duration: 68s;
 }
 [data-theme="dark"] .hero-carousel[data-scene="koi"] .hero-art::before {
-  --lantern: #fff1cd 8%, #ffdaa9fc 40%, #ffb58bf7 73%, #f48e81f1;
-  border-color: #ffe4ad;
+  --lantern: #567ab4 6%, #485fa1fc 38%, #394481f7 71%, #303066f1;
+  --lagoon: #21d6cd9c;
+  --pearl: #ce65ce80;
+  border-color: #bcefff99;
 }
 /* Anchor the flowers and butterflies to the dial even on wide cards. */
+[data-scene="koi"] .hero-glints { color: #ffffff9e; }
+[data-scene="koi"] .hero-glints .ornament:nth-child(3) { margin-top: 8cqh; }
 .koi-garden {
   position: absolute;
   top: 50%;
@@ -30,7 +38,20 @@
   translate: -50% -50%;
   width: min(100cqw, 110cqh);
   height: min(100cqw, 100cqh);
-  background: var(--plum) 99% 48% / 6% auto no-repeat, var(--plum) 30% 95% / 5% auto no-repeat;
+}
+.koi-plum {
+  position: absolute;
+  left: 100%;
+  top: 52%;
+  translate: -50% -50%;
+  width: 6%;
+  aspect-ratio: 1;
+  background: var(--plum) center / contain no-repeat;
+}
+.koi-plum + .koi-plum {
+  left: 25%;
+  top: 91%;
+  width: 5%;
 }
 .koi-garden::before, .koi-garden::after {
   content: '';
@@ -42,38 +63,152 @@
   background: var(--butterfly) center / contain no-repeat;
   rotate: 23deg;
 }
-.koi-garden::after { left: 61%; top: 4%; width: 7%; rotate: -19deg; }
+.koi-garden::after { left: 61%; top: 5%; width: 7%; rotate: -19deg; }
+/* Isolate the round 寿 at the centre of the existing 280-unit brocade tile. */
+.koi-seals::before, .koi-seals::after {
+  content: '';
+  position: absolute;
+  width: 6%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  left: 21%;
+  top: 6%;
+  background: linear-gradient(145deg, #0fbdb6, #486ebd);
+  -webkit-mask: var(--brocade) center / 184% no-repeat;
+  mask: var(--brocade) center / 184% no-repeat;
+}
+.koi-seals::after { left: 67%; top: 90%; width: 5%; }
+[data-theme="dark"] .koi-seals::before, [data-theme="dark"] .koi-seals::after {
+  background: linear-gradient(145deg, #ffedb0, #ffac8a);
+}
 
+/* Offset the horizontal glide by a quarter cycle so the fish turn in arcs.
+   Both halves travel together; only the tail pivots on its original hinge. */
 @keyframes lantern-swim {
-  0%, 100% { translate: -1.5% 3%; rotate: -3deg; }
-  45% { translate: 2.3% -4%; rotate: 2.8deg; }
-  74% { translate: -1.1% -1%; rotate: 1deg; }
+  0%, 100% { translate: 0 calc(-1 * var(--rise)); rotate: var(--bank); }
+  50% { translate: 0 var(--rise); rotate: calc(-1 * var(--bank)); }
+}
+@keyframes lantern-glide {
+  0%, 100% { translate: var(--from-x) 0; }
+  50% { translate: var(--to-x) 0; }
 }
 @keyframes lantern-tail {
-  from { transform: rotate(-6deg); }
-  to { transform: rotate(6deg); }
+  from { transform: rotate(-10deg); }
+  to { transform: rotate(10deg); }
 }
 @keyframes lantern-flutter {
-  from { translate: -6% 13%; scale: .76 1; }
-  to { translate: 13% -16%; scale: 1 1; }
+  from { scale: .55 1; }
+  to { scale: 1 1; }
+}
+@keyframes koi-butterfly {
+  0%, 100% { transform: translate(-10%, 28%) rotate(-14deg); }
+  42% { transform: translate(32%, -35%) rotate(12deg); }
+  72% { transform: translate(-20%, -16%) rotate(-6deg); }
+}
+@keyframes koi-blossom {
+  0% { transform: translate(-8%, 24%) rotate(0deg) scale(.82); }
+  25% { transform: translate(17%, -8%) rotate(90deg) scale(1.15); }
+  50% { transform: translate(-6%, -28%) rotate(180deg) scale(.92); }
+  75% { transform: translate(-26%, 2%) rotate(270deg) scale(1.14); }
+  100% { transform: translate(-8%, 24%) rotate(360deg) scale(.82); }
+}
+@keyframes koi-bubbles {
+  from { opacity: 0; transform: translate(0, 1cqh) scale(.5); }
+  18% { opacity: .96; }
+  50% { transform: translate(2cqh, -7cqh) scale(.9); }
+  72% { opacity: .8; }
+  to { opacity: 0; transform: translate(-1cqh, -16cqh) scale(1.1); }
+}
+@keyframes koi-seal {
+  from { transform: translate(-32%, 14%) rotate(-26deg); }
+  to { transform: translate(30%, -16%) rotate(24deg); }
 }
 @media (prefers-reduced-motion: no-preference) {
+  /* Stagger turns so the side fish clear the telescope's fins. */
+  [data-scene="koi"] .paper-figure:first-child .figure-media {
+    --phase: -3.6s;
+    --rise: 11%;
+    --from-x: -8%;
+    --to-x: 2%;
+    --bank: -5deg;
+    --beat: .8s;
+  }
+  [data-scene="koi"] .paper-figure:nth-child(2) .figure-media {
+    --rise: 6%;
+    --from-x: 0%;
+    --to-x: -10%;
+    --bank: -5deg;
+    --beat: .8s;
+    --tail-phase: calc(var(--phase) - .56s);
+  }
+  [data-scene="koi"] .paper-figure:nth-child(3) .figure-media {
+    --phase: -1.98s;
+    --rise: 9%;
+    --from-x: 5%;
+    --to-x: -5%;
+    --bank: -5deg;
+    --beat: 1.2s;
+  }
+  [data-scene="koi"] .paper-figure:last-child .figure-media {
+    --rise: -6.2%;
+    --from-x: 4.3%;
+    --to-x: -4.3%;
+    --bank: 4deg;
+    --beat: 1.2s;
+  }
   [data-scene="koi"] .paper-figure .figure-media:not(:has(.figure-loop)) {
     animation: lantern-swim 4.8s ease-in-out var(--phase) infinite;
   }
-  [data-scene="koi"] .paper-figure:nth-child(2n) .figure-media {
-    animation-direction: reverse;
+  [data-scene="koi"] .figure-window {
+    --glide: lantern-glide 4.8s ease-in-out calc(var(--phase) - 1.2s) infinite;
+    animation: var(--glide);
   }
-  /* The rear strip is the original tail, hinged at its own root in the drawing. */
   [data-scene="koi"] .figure-window:not(:last-child) {
-    animation: lantern-tail 1.2s ease-in-out var(--phase) infinite alternate;
+    animation: var(--glide), lantern-tail var(--beat) ease-in-out var(--tail-phase, var(--phase)) infinite alternate;
   }
+  .koi-plum { animation: koi-blossom 4.8s linear -3.6s infinite; }
+  .koi-plum + .koi-plum { animation: koi-blossom 6s linear -2s infinite reverse; }
+  .koi-seals::before, .koi-seals::after {
+    animation: koi-seal 2.4s ease-in-out infinite alternate;
+  }
+  .koi-seals::after { animation-delay: -2.4s; }
   .koi-garden::before, .koi-garden::after {
-    animation: lantern-flutter 1.2s ease-in-out infinite alternate;
+    animation: lantern-flutter .42s ease-in-out infinite alternate, koi-butterfly 3.6s ease-in-out infinite;
   }
-  .koi-garden::after { animation-delay: -.7s; }
-  .hero-carousel[data-scene="koi"][data-playing="false"] :is(.figure-media, .figure-window),
-  [data-playing="false"] .koi-garden::before, [data-playing="false"] .koi-garden::after {
+  .koi-garden::after { animation-delay: -.35s, -1.7s; }
+  .koi-bubbles {
+    position: absolute;
+    --rim: #36a2c580;
+    --reflection: #65cce691;
+  }
+  [data-theme="dark"] .koi-bubbles { --rim: #cffdffae; --reflection: #76f5f587; }
+  .koi-bubbles.left { left: 13%; top: 69%; width: 3.1%; --delay: -.7s; }
+  .koi-bubbles.right { left: 70%; top: 56%; width: 3.6%; --delay: -2s; }
+  .koi-bubbles.upper { left: 71%; top: 21%; width: 2.6%; --delay: -1.3s; }
+  .koi-bubbles::before, .koi-bubbles::after {
+    content: '';
+    position: absolute;
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: 50%;
+    border: 1px solid var(--rim);
+    background: radial-gradient(circle at 28% 27%, white 9%, transparent 22%),
+      radial-gradient(circle at 42% 37%, transparent 34%, var(--reflection) 68%, white);
+    animation: koi-bubbles 3.2s linear var(--delay) infinite;
+  }
+  .koi-bubbles::after {
+    left: -65%;
+    width: 58%;
+    animation-duration: 2.4s;
+    animation-delay: calc(var(--delay) - 1s);
+  }
+  .hero-carousel[data-scene="koi"][data-playing="false"] :is(.figure-media, .figure-window, .koi-plum),
+  [data-playing="false"] :is(.koi-garden, .koi-bubbles, .koi-seals)::before,
+  [data-playing="false"] :is(.koi-garden, .koi-bubbles, .koi-seals)::after {
     animation-play-state: paused;
+  }
+  /* Keep the upper fish's moving tail clear of the play/zoom control. */
+  @media (max-width: 360px), (min-width: 768px) and (max-width: 1100px) {
+    [data-scene="koi"] .paper-figure:nth-child(2) { translate: -6% 6%; }
   }
 }

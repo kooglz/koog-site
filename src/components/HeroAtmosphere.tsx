@@ -225,7 +225,16 @@ export default function HeroAtmosphere({scene}: {scene:Scene}) {
     <span className="hero-weather" aria-hidden="true">
       <DialPrint scene={scene}/>
       {scene==='snow' || scene==='frost' ? <Snow/> :
-        scene==='koi' ? <span className="koi-garden" /> :
+        scene==='koi' ? (
+          <span className="koi-garden">
+            <span className="koi-plum" />
+            <span className="koi-plum" />
+            <span className="koi-seals" />
+            <span className="koi-bubbles left" />
+            <span className="koi-bubbles right" />
+            <span className="koi-bubbles upper" />
+          </span>
+        ) :
         <span className="hero-accents">{accents[scene].map(ornament)}</span>
       }
       <span className="hero-glints">{glints.map(ornament)}</span>
