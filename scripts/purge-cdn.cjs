@@ -27,7 +27,7 @@ async function call(action,params) {
   });
 }
 (async()=>{
-  const paths=['/','/index.html','/sw.js','/sw-upgrade.js','/manifest.webmanifest','/registerSW.js','/content/works.json','/content/site.json','/content/works.json?offline=1','/content/site.json?offline=1','/admin/','/admin/index.html','/admin/config.yml','/admin/studio.js?v=20261101-1','/admin/studio.css?v=20261101-1','/admin/preview.css?v=20261101-1'];
+  const paths=['/','/index.html','/sw.js','/sw-upgrade.js','/manifest.webmanifest','/registerSW.js','/content/works.json','/content/site.json','/admin/','/admin/index.html','/admin/config.yml','/admin/studio.js?v=20261101-1','/admin/studio.css?v=20261101-1','/admin/preview.css?v=20261101-1'];
   const {start_url} = JSON.parse(readFileSync('dist/manifest.webmanifest','utf8'));
   if (start_url?.startsWith('/?') && !paths.includes(start_url)) paths.push(start_url);
   for (const lang of ['cn','en']) {

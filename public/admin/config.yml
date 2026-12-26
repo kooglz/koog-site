@@ -36,7 +36,6 @@ collections:
         file: "public/content/site.json"
         description: "图片会在浏览器内先压缩，再保存到本地；同步上线时上传压缩后的文件。Logo 与二维码保留原格式。"
         fields:
-          - {label: "新春装饰与福签", name: "springFestival", widget: "boolean", required: false, default: false, hint: "首页与作品集显示细雪和红包福签。深浅模式均可轻扫工具栏、轮播和作品卡片上的积雪。访客可在主题设置中关闭飘雪。"}
           - {label: "网站 Logo", name: "logo", widget: "image", media_processing: {enabled: true, strip_metadata: true}, media_library: {config: {max_file_size: 12582912}}, hint: "建议：高度 80-120px，保留原格式与透明通道。"}
           - label: "导航栏 (Navigation)"
             name: "nav"
