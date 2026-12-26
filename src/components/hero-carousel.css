@@ -1,8 +1,10 @@
 .site-hero {
   width: 100%; max-width: 1280px; margin-inline: auto; padding: 16px 24px 0;
   font-family: var(--font-base); letter-spacing: normal;
+  background: transparent;
 }
 .hero-carousel {
+  --hero-radius: 20px;
   --paper: #f2eae0;
   --pad: clamp(42px, 5.4vw, 76px);
   position: relative;
@@ -11,8 +13,10 @@
   grid-template-columns: 45% 55%;
   grid-template-rows: 1fr auto;
   min-height: clamp(408px, min(43vw, 53.33svh), 486px);
-  border-radius: 20px;
+  border-radius: var(--hero-radius);
   overflow: hidden;
+  /* Clip the background, animated artwork and outgoing slide to the same edge. */
+  clip-path: inset(0 round var(--hero-radius));
   touch-action: pan-y pinch-zoom;
   background: var(--paper);
 }
@@ -113,6 +117,7 @@
 /* Keep the glow behind the art, leaving room for high-contrast type. */
 .hero-carousel::before, .hero-carousel::after {
   content: ''; position: absolute; inset: 0; z-index: -2; pointer-events: none;
+  border-radius: inherit;
 }
 .hero-carousel::before {
   background: radial-gradient(ellipse 65% 110% at 4% 5%,#fffaf1ba, transparent),
@@ -319,7 +324,7 @@
     --stride: .35;
     grid-template-columns: 1fr;
     grid-template-rows: clamp(211px, min(72vw, 34svh), 322px) 1fr auto;
-    border-radius: 16px; min-height: 0;
+    --hero-radius: 16px; min-height: 0;
   }
   .hero-art { grid-area: 1/1; margin: 10px auto 0; width: min(96%,420px); }
   [data-theme="dark"] .hero-carousel::before {

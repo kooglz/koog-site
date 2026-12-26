@@ -31,6 +31,14 @@ assert.ok(Object.keys(revisions).length, 'No versioned media found');
 assert.ok(!precache.some(entry => /(^|\/)admin\//.test(entry.url)), 'Admin editor must not be precached');
 
 const digest = (algorithm, bytes) => createHash(algorithm).update(bytes).digest('hex');
+// The offline snapshots must follow each release without capturing live CMS URLs.
+for (const name of ['site', 'works']) {
+  const path = 'content/' + name + '.json';
+  const snapshot = precache.find(entry => entry.url === path + '?offline=1');
+  const data = JSON.parse(readFileSync('dist/' + path, 'utf8'));
+  assert.equal(snapshot?.revision, digest('sha256', JSON.stringify(data)).slice(0, 12), 'Missing or stale offline snapshot: ' + path);
+  assert.ok(!precache.some(entry => entry.url === path), 'Live CMS URL must bypass precache: ' + path);
+}
 const normalize = url => {
   url = new URL(url);
   url.hash = '';

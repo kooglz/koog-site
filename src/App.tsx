@@ -4,7 +4,9 @@ import {
 } from 'lucide-react';
 import { flushSync } from 'react-dom';
 import ContactSection, { StudioTitle, type FooterContent } from './components/ContactSection';
+import Snowfall from './components/Snowfall';
 import SiteNav from './components/SiteNav';
+import { WishDialog } from './components/SpringWishes';
 import { isFilter, studioFilter, type Filter } from './components/portfolioFilters';
 import PortfolioGrid from './components/PortfolioGrid';
 import ProjectGallery from './components/ProjectGallery';
@@ -89,6 +91,25 @@ interface LanguageContent {
 
 type LangMode = 'cn' | 'en';
 
+// Keep live CMS reads fresh. Only use the installed release when a live read fails.
+async function readContent(name: 'site' | 'works') {
+  const read = async (query: string) => {
+    const response = await fetch(getAssetUrl(`content/${name}.json?${query}`));
+    if (!response.ok) throw new Error(`${name}.json HTTP ${response.status}`);
+    return response.json();
+  };
+  try {
+    return await read(`v=${Date.now()}`);
+  } catch (error) {
+    if (!navigator.serviceWorker?.controller) throw error;
+    return read('offline=1');
+  }
+}
+
+function snowPreference() {
+  try { return localStorage.getItem('koog-snow') !== 'off'; } catch { return true; }
+}
+
 const localizeWork = (work: WorkItem, language: LangMode): WorkItem => language === 'cn' ? work : ({
   ...work,
   title: work.title_en || work.title,
@@ -155,23 +176,27 @@ const App: React.FC = () => {
   };
 
   const [heroImages, setHeroImages] = useState<HeroSlide[]>([]);
-  const [siteSettings, setSiteSettings] = useState<{ logo?: string; nav?: Record<string, string>; hero?: Record<string, string>; footer?: Record<string, string> } | null>(null);
+  const [siteSettings, setSiteSettings] = useState<{ logo?: string; springFestival?: boolean; nav?: Record<string, string>; hero?: Record<string, string>; footer?: Record<string, string> } | null>(null);
+  const [wishOpen, setWishOpen] = useState(false);
+  const [snow, setSnow] = useState(snowPreference);
+  const [stillSnow, setStillSnow] = useState(() => matchMedia('(prefers-reduced-motion: reduce)').matches);
+  useEffect(() => {
+    const motion = matchMedia('(prefers-reduced-motion: reduce)');
+    const sync = () => setStillSnow(motion.matches);
+    motion.addEventListener('change', sync);
+    return () => motion.removeEventListener('change', sync);
+  }, []);
+  const festival = siteSettings?.springFestival && currentPage !== 'detail';
+  const wishes = festival
+    ? allWorks.find(work => work.id === 'black-ram')?.detail_content?.images : undefined;
 
   // 加载作品数据
   useEffect(() => {
-    // 加载全局设置
-    fetch(getAssetUrl(`content/site.json?v=${new Date().getTime()}`))
-      .then(res => res.json())
-      .then(data => setSiteSettings(data))
+    readContent('site')
+      .then(setSiteSettings)
       .catch(err => console.error('Failed to load site settings:', err));
 
-    // 添加时间戳防止浏览器缓存 works.json
-    fetch(getAssetUrl(`content/works.json?v=${new Date().getTime()}`))
-      .catch(error => {
-        if (!navigator.serviceWorker?.controller) throw error;
-        return fetch(getAssetUrl('content/works.json?offline=1'));
-      })
-      .then(res => res.json())
+    readContent('works')
       .then(data => {
         if (data.works) {
           // 处理作品图片路径，确保兼容 GitHub Pages
@@ -346,6 +371,7 @@ const App: React.FC = () => {
 
     const previous = restore ? history.state : null;
     const update = () => {
+      setWishOpen(false);
       setCurrentPage(page);
       setSelectedProjectId(project?.id ?? null);
       setFilter(isFilter(previous?.filter) ? previous.filter : category);
@@ -432,15 +458,27 @@ const App: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen w-full bg-surface text-ink font-sans selection:bg-[#E61919] selection:text-white antialiased overflow-x-clip">
+    <div data-snow={festival && snow ? 'on' : undefined}
+      className={'min-h-screen w-full bg-surface text-ink font-sans selection:bg-[#E61919] selection:text-white antialiased overflow-x-clip' + (festival ? ' spring-sky' : '')}>
+      {festival && snow && !stillSnow && allWorks.length > 0 && <Snowfall key={currentPage + filter}/>}
       <SiteNav page={currentPage} language={language} labels={{ ...t.nav, back: t.works.back }}
         logo={getAssetUrl(siteSettings?.logo || 'koog-glass.svg')} onNavigate={navigateTo}
+        snow={festival ? { enabled: snow, toggle: () => {
+          setSnow(!snow);
+          try { localStorage.setItem('koog-snow', snow ? 'off' : 'on'); } catch { /* Memory-only preference. */ }
+        }} : undefined}
+        onWish={wishes?.length ? () => setWishOpen(true) : undefined}
         onLanguage={toggleLanguage} onContact={showContact}/>
+      {wishOpen && wishes?.length ? (
+        <WishDialog cards={wishes} cn={language === 'cn'} onDismiss={() => setWishOpen(false)}
+          onProject={() => openProject('black-ram')} />
+      ) : null}
 
       <main className="page-content w-full">
         {currentPage === 'home' && (
           <header className="site-hero">
             <HeroCarousel
+              obscured={wishOpen}
               slides={heroImages.map(slide => {
                 const work = allWorks.find(w => String(w.id) === slide.project_id);
                 return {

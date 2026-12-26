@@ -1,9 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
-import { Check, Monitor, Moon, Sun } from 'lucide-react';
+import { Check, Monitor, Moon, Snowflake, Sun } from 'lucide-react';
 import type { ThemeMode } from '../hooks/useTheme';
 
-interface Props { mode: ThemeMode; theme: 'light' | 'dark'; language: 'cn' | 'en'; onChange: (mode: ThemeMode) => void }
-export default function ThemeToggle({ mode, theme, language, onChange }: Props) {
+export type SnowSetting = { enabled: boolean; toggle: () => void };
+interface Props { snow?: SnowSetting; mode: ThemeMode; theme: 'light' | 'dark'; language: 'cn' | 'en'; onChange: (mode: ThemeMode) => void }
+export default function ThemeToggle({ mode, theme, language, onChange, snow }: Props) {
   const [open, setOpen] = useState(false);
   const container = useRef<HTMLDivElement>(null);
   const trigger = useRef<HTMLButtonElement>(null);
@@ -28,7 +29,7 @@ export default function ThemeToggle({ mode, theme, language, onChange }: Props) 
     if (event.key === 'Escape') {setOpen(false);trigger.current?.focus();}
     if (open && ['ArrowDown','ArrowUp','Home','End'].includes(event.key)) {
       event.preventDefault();
-      const buttons = Array.from(container.current?.querySelectorAll<HTMLButtonElement>('[role="menuitemradio"]') || []);
+      const buttons = Array.from(container.current?.querySelectorAll<HTMLButtonElement>('button') || []).filter(b=>b.offsetWidth>0);
       const current = buttons.indexOf(document.activeElement as HTMLButtonElement);
       const next = event.key === 'Home' ? 0 : event.key === 'End' ? buttons.length-1 : (current + (event.key === 'ArrowDown' ? 1 : -1) + buttons.length) % buttons.length;
       buttons[next]?.focus();
@@ -40,6 +41,8 @@ export default function ThemeToggle({ mode, theme, language, onChange }: Props) 
     </button>
     {open && <div role="menu" aria-label={cn ? '外观模式' : 'Appearance'} className="theme-options">
       {options.map(({value,label,Icon})=><button key={value} type="button" role="menuitemradio" aria-checked={mode===value} onClick={()=>{onChange(value);setOpen(false);trigger.current?.focus();}}><Icon size={16}/><span>{label}</span>{mode===value && <Check size={14}/>}</button>)}
+      {snow && <button className="snow-switch" type="button" role="menuitemcheckbox" aria-checked={snow.enabled}
+        onClick={snow.toggle}><Snowflake size={16}/><span>{cn ? '新春飘雪' : 'Snowfall'}</span>{snow.enabled && <Check size={14}/>}</button>}
     </div>}
   </div>;
 }

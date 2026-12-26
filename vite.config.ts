@@ -5,6 +5,7 @@ import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { VitePWA } from 'vite-plugin-pwa'
 import catalogue from './public/content/works.json'
+import site from './public/content/site.json'
 import sheets from './src/components/illustration-layers.json'
 import revisions from './src/generated/media-revisions.json'
 
@@ -137,10 +138,10 @@ export default defineConfig({
         // precache as the original URLs instead of downloading every image twice.
         ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
         // Keep a separate offline entry. Live CMS requests with ?v= must always go to the network.
-        additionalManifestEntries: [{
-          url: 'content/works.json?offline=1',
-          revision: createHash('sha256').update(JSON.stringify(catalogue)).digest('hex').slice(0, 12),
-        }],
+        additionalManifestEntries: Object.entries({ works: catalogue, site }).map(([name, data]) => ({
+          url: 'content/' + name + '.json?offline=1',
+          revision: createHash('sha256').update(JSON.stringify(data)).digest('hex').slice(0, 12),
+        })),
         globPatterns: [
           '**/*.{js,css,html,ico,png,svg,woff2,mp4,jpg,jpeg,webp,gif}',
         ],
