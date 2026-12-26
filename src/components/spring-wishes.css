@@ -154,12 +154,16 @@ html:has(.wish-dialog[open]) { overflow: hidden; }
   .site-nav[data-festival=spring] .nav-contact:is(:hover,:focus-visible,:active)::after {
     animation: festive-sheen .62s ease-out;
   }
-  .wish-trigger:is(:hover,:focus-visible,:active) .wish-slip { transform: translateY(-6px); }
-  .wish-trigger:is(:hover,:focus-visible,:active) .wish-icon { transform: rotate(9deg); }
+  .wish-trigger:active .wish-slip { transform: translateY(-6px); }
+  .wish-trigger:active .wish-icon { transform: rotate(9deg); }
   .wish-dialog[open] { animation: wish-unfold .36s cubic-bezier(.18,.8,.26,1); }
   .wish-print img.is-ready { animation: wish-lift .36s cubic-bezier(.18,.8,.26,1); }
   .wish-next:is(:hover,:focus-visible) svg { transform: rotate(120deg); }
   .wish-sheet button:active { transform: scale(.96); }
+}
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .wish-trigger:hover .wish-slip { transform: translateY(-6px); }
+  .wish-trigger:hover .wish-icon { transform: rotate(9deg); }
 }
 @media (prefers-reduced-transparency: reduce) {
   .wish-dialog::backdrop { background: #1c1018; backdrop-filter: none; -webkit-backdrop-filter: none; }

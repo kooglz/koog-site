@@ -9,7 +9,12 @@ export function WishButton({ cn, onOpen }: { cn: boolean; onOpen: () => void }) 
   return (
     <button type="button" className="wish-trigger" aria-haspopup="dialog"
       aria-label={label} title={cn ? '拆开新春福签' : 'Open a New Year wish'}
-      onClick={event => { event.currentTarget.focus({preventScroll: true}); onOpen(); }}>
+      onClick={event => {
+        // A dialog restores the focused control on close. Only keyboard and
+        // assistive activations should return focus to the packet.
+        if (event.detail > 0) event.currentTarget.blur();
+        onOpen();
+      }}>
       <span className="wish-icon" aria-hidden="true">
         <svg className="wish-packet" viewBox="0 0 36 44">
           <defs>
