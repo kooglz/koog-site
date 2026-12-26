@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type MouseEventHandler } from 'react';
 import { ArrowUpRight, ChevronLeft, Languages } from 'lucide-react';
 import { getAssetUrl } from '../assetUrl';
 import NavLogoLight from './NavLogoLight';
+import { WishButton } from './SpringWishes';
 import ThemeToggle from './ThemeToggle';
 import { useTheme } from '../hooks/useTheme';
 import './site-nav.css';
@@ -13,10 +14,11 @@ interface Props {
   logo: string;
   onNavigate: (to: 'home' | 'works') => void;
   onLanguage: () => void;
+  onWish?: () => void;
   onContact: MouseEventHandler<HTMLAnchorElement>;
 }
 
-export default function SiteNav({ page, language, labels, logo, onNavigate, onLanguage, onContact }: Props) {
+export default function SiteNav({ page, language, labels, logo, onNavigate, onLanguage, onContact, onWish }: Props) {
   const [menu, setMenu] = useState(false);
   const [failedLogo, setFailedLogo] = useState('');
   const bar = useRef<HTMLElement>(null);
@@ -77,7 +79,7 @@ export default function SiteNav({ page, language, labels, logo, onNavigate, onLa
   </a>;
 
   return (
-    <nav className="site-nav" aria-label={cn ? '主导航' : 'Main navigation'} ref={bar} data-page={page}>
+    <nav className="site-nav" aria-label={cn ? '主导航' : 'Main navigation'} ref={bar} data-page={page} data-festival={onWish ? 'spring' : undefined}>
       <div className={'nav-identity' + (page === 'detail' ? ' has-back' : '')}>
         <button type="button" className="brand-home" aria-label={labels.home + ' · KOOG DESIGN'} onClick={() => go('home')}>
           <span className="brand-icon">
@@ -86,6 +88,7 @@ export default function SiteNav({ page, language, labels, logo, onNavigate, onLa
           </span>
           <span className="brand-name">KOOG<small>DESIGN</small></span>
         </button>
+        {onWish && <WishButton cn={cn} onOpen={() => { setMenu(false); onWish(); }} />}
         {page === 'detail' && (
           <button type="button" className="project-back" onClick={() => go('works')}>
             <ChevronLeft size={18} aria-hidden="true"/>{labels.back}

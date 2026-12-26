@@ -21,6 +21,7 @@ export interface HeroSlide {
 }
 
 interface Props {
+  obscured: boolean;
   slides: HeroSlide[];
   language: 'cn' | 'en';
   onOpen: (id: string) => void;
@@ -49,7 +50,7 @@ function SlideDots({ active, count }: { active: number; count: number }) {
   );
 }
 
-export default function HeroCarousel({ slides, language, onOpen, onBrowse, browseLabel }: Props) {
+export default function HeroCarousel({ slides, language, onOpen, onBrowse, browseLabel, obscured }: Props) {
   const [position, setPosition] = useState(0);
   const [paused, setPaused] = useState(() => matchMedia(motionQuery).matches);
   const [visible, setVisible] = useState(false);
@@ -72,7 +73,7 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
   const cycleMs = current && sheetFor(current.image)?.cycleMs;
   const cn = language === 'cn';
   // A pointer can hold the current slide without silencing the artwork.
-  const playing = ready && visible && !hidden && !paused && !selection;
+  const playing = ready && visible && !hidden && !paused && !selection && !obscured;
   const running = count > 1 && playing && !hovered && !touching && !choosing;
   const move = useCallback((delta: number) => {
     if (selection || count < 2 || !delta) return;

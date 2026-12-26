@@ -5,6 +5,7 @@ import {
 import { flushSync } from 'react-dom';
 import ContactSection, { StudioTitle, type FooterContent } from './components/ContactSection';
 import SiteNav from './components/SiteNav';
+import { WishDialog } from './components/SpringWishes';
 import { isFilter, studioFilter, type Filter } from './components/portfolioFilters';
 import PortfolioGrid from './components/PortfolioGrid';
 import ProjectGallery from './components/ProjectGallery';
@@ -155,6 +156,10 @@ const App: React.FC = () => {
   };
 
   const [heroImages, setHeroImages] = useState<HeroSlide[]>([]);
+  const [wishOpen, setWishOpen] = useState(false);
+  // Use the existing offline catalogue. Only load a poster when the packet opens.
+  const wishSeries = currentPage === 'detail' ? undefined : allWorks.find(work => work.id === 'black-ram');
+  const wishes = wishSeries?.detail_content?.images;
   const [siteSettings, setSiteSettings] = useState<{ logo?: string; nav?: Record<string, string>; hero?: Record<string, string>; footer?: Record<string, string> } | null>(null);
 
   // 加载作品数据
@@ -346,6 +351,7 @@ const App: React.FC = () => {
 
     const previous = restore ? history.state : null;
     const update = () => {
+      setWishOpen(false);
       setCurrentPage(page);
       setSelectedProjectId(project?.id ?? null);
       setFilter(isFilter(previous?.filter) ? previous.filter : category);
@@ -435,12 +441,18 @@ const App: React.FC = () => {
     <div className="min-h-screen w-full bg-surface text-ink font-sans selection:bg-[#E61919] selection:text-white antialiased overflow-x-clip">
       <SiteNav page={currentPage} language={language} labels={{ ...t.nav, back: t.works.back }}
         logo={getAssetUrl(siteSettings?.logo || 'koog-glass.svg')} onNavigate={navigateTo}
+        onWish={wishes?.length ? () => setWishOpen(true) : undefined}
         onLanguage={toggleLanguage} onContact={showContact}/>
+      {wishOpen && wishSeries && wishes?.length ? (
+        <WishDialog cards={wishes} cn={language === 'cn'} onDismiss={() => setWishOpen(false)}
+          onProject={() => openProject(wishSeries.id)} />
+      ) : null}
 
       <main className="page-content w-full">
         {currentPage === 'home' && (
           <header className="site-hero">
             <HeroCarousel
+              obscured={wishOpen}
               slides={heroImages.map(slide => {
                 const work = allWorks.find(w => String(w.id) === slide.project_id);
                 return {
