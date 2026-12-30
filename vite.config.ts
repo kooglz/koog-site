@@ -4,6 +4,7 @@ import { resolve } from 'path'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { VitePWA } from 'vite-plugin-pwa'
+import { launchScreens } from './scripts/launch-screens'
 import catalogue from './public/content/works.json'
 import sheets from './src/components/illustration-layers.json'
 import revisions from './src/generated/media-revisions.json'
@@ -84,6 +85,7 @@ export default defineConfig({
     adminEntry(),
     inlineOpening(),
     preloadHero(),
+    launchScreens(base),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: [

@@ -2,6 +2,8 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
+    <meta name="theme-color" content="#000000" />
+    <style id="launch-canvas">:root { background-color: #000; }</style>
     <script>
       // Apply saved preferences before first paint, including installed PWA launches.
       (() => {
@@ -22,7 +24,6 @@
     <link rel="apple-touch-icon-precomposed" href="/apple-touch-icon-precomposed.png" />
     <link rel="mask-icon" href="/icons/maskable-icon-512x512.png" color="#000000" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
     <meta name="description" content="KOOG DESIGN - 创意设计工作室" />
     
     <!-- Open Graph Meta Tags for Social Sharing -->
@@ -95,7 +96,9 @@
         // The carousel starts on .hidden and the nav highlight starts on removal.
         // Keep a bounded exit even if the browser suppresses CSS animations.
         setTimeout(() => {
+          document.getElementById('launch-canvas')?.remove();
           splash.classList.add('hidden');
+          splash.dispatchEvent(new Event('koog:reveal'));
           setTimeout(() => splash.remove(), reduced ? 0 : 500);
         }, reduced ? 350 : 1667);
 

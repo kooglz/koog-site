@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 const savedTheme = (): ThemeMode => {
@@ -16,12 +16,21 @@ export function useTheme() {
     const media = matchMedia('(prefers-color-scheme: dark)');
     const update = () => setSystem(media.matches ? 'dark' : 'light');
     media.addEventListener('change', update);
+    update();
     return () => media.removeEventListener('change', update);
   }, []);
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
     document.documentElement.style.colorScheme = theme;
-    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', theme === 'dark' ? '#111214' : '#ffffff');
+    const tint = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
+    if (!tint) return;
+    const pageTint = () => { tint.content = theme === 'dark' ? '#111214' : '#ffffff'; };
+    const splash = document.querySelector('#splash-screen:not(.hidden)');
+    if (!splash) return pageTint();
+    // Keep the browser chrome in sync with the native background until the fade.
+    tint.content = '#000000';
+    splash.addEventListener('koog:reveal', pageTint, { once: true });
+    return () => splash.removeEventListener('koog:reveal', pageTint);
   }, [theme]);
   const setThemeMode = (next: ThemeMode) => {
     setMode(next);
