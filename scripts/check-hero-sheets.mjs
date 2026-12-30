@@ -72,16 +72,30 @@ export function checkHeroMotion({src, bounds}, cycleMs, bytes) {
     `${src}: no repeating animation matching cycleMs`);
 }
 
+export async function checkCarouselMotion({src, bounds}, cycleMs, bytes) {
+  assert(Array.isArray(bounds) && bounds.length === 4 && bounds.every(Number.isFinite)
+    && bounds[2] > 0 && bounds[3] > 0, `${src}: invalid animation bounds`);
+  const meta = await sharp(bytes, { animated: true }).metadata();
+  assert(meta.format === 'webp' && meta.hasAlpha && meta.pages > 1 && meta.loop === 0,
+    `${src}: expected a transparent, looping WebP animation`);
+  assert(meta.delay?.every(ms => ms > 0) && meta.delay.reduce((a, b) => a + b, 0) === cycleMs,
+    `${src}: animation duration does not match cycleMs`);
+}
+
 export async function checkHeroSheets() {
   const sheets = JSON.parse(await readFile('src/components/illustration-layers.json', 'utf8'));
-  let vectors = 0;
+  let vectors = 0, animations = 0;
   for (const sheet of Object.values(sheets)) {
     await checkHeroSheet(sheet, await readFile('public' + sheet.src));
-    for (const {svgMotion} of sheet.layers) {
+    for (const {svgMotion, carouselMotion} of sheet.layers) {
+      if (carouselMotion) {
+        await checkCarouselMotion(carouselMotion, sheet.cycleMs, await readFile('public' + carouselMotion.src));
+        animations++;
+      }
       if (!svgMotion) continue;
       checkHeroMotion(svgMotion, sheet.cycleMs, await readFile('public' + svgMotion.src));
       vectors++;
     }
   }
-  console.log(`Checked ${Object.keys(sheets).length} hero sheets and ${vectors} SVG loops, versioned paths and bounds.`);
+  console.log(`Checked ${Object.keys(sheets).length} hero sheets, ${vectors} SVG loops and ${animations} WebP loops.`);
 }

@@ -9,6 +9,7 @@ import ArtworkFocus from './ArtworkFocus';
 import { selectArtwork, type Selection } from './focusGeometry';
 import './hero-carousel.css';
 import './koi.css';
+import './meadow.css';
 
 export interface HeroSlide {
   image: string;
@@ -60,6 +61,7 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
   const [choosing, setChoosing] = useState(false);
   const [directOpen, setDirectOpen] = useState(() => matchMedia(phoneQuery).matches);
   const [ready, setReady] = useState(!document.querySelector('#splash-screen:not(.hidden)'));
+  const [loadedSheet, setLoadedSheet] = useState('');
   const [selection, setSelection] = useState<Selection | null>(null);
   const [departing, setDeparting] = useState<number | null>(null);
   const [backward, setBackward] = useState(false);
@@ -70,7 +72,14 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
   const count = slides.length;
   const active = position % (count || 1);
   const current = slides[active];
-  const cycleMs = current && sheetFor(current.image)?.cycleMs;
+  const sheet = current && sheetFor(current.image);
+  const cycleMs = sheet?.cycleMs;
+  // On a slow first visit the opening may finish before the static sheet.
+  // Keep full-resolution WebP loops off the network until that sheet is ready.
+  const hasLoops = sheet?.layers.some(layer => layer.carouselMotion);
+  const motionReady = !hasLoops || loadedSheet === current.image;
+  // Let the cast return to its starting pose before fading to the next slide.
+  const dwellMs = cycleMs && (hasLoops ? cycleMs * 2 : cycleMs + 600);
   const cn = language === 'cn';
   // A pointer can hold the current slide without silencing the artwork.
   const playing = ready && visible && !hidden && !paused && !selection && !obscured;
@@ -131,31 +140,33 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
       await nextImage.current?.decode?.().catch(() => {});
       if (!cancelled) move(1);
     };
-    // Allow one complete SVG cycle after loading. Slow or failed downloads
+    // Allow one complete cycle after loading. Slow or failed downloads
     // must never stall the carousel or delay a manual swipe.
     let timer: number;
-    if (cycleMs) {
-      const vectors = region.current?.querySelectorAll<HTMLImageElement>('.is-active .figure-loop') ?? [];
-      const loaded = Promise.allSettled(Array.from(vectors, img => img.decode?.()));
+    if (dwellMs && motionReady) {
+      const animations = region.current?.querySelectorAll<HTMLImageElement>('.is-active .figure-loop') ?? [];
+      const loaded = Promise.allSettled(Array.from(animations, img => img.decode?.()));
       const timeout = new Promise(resolve => { timer = window.setTimeout(resolve, 2500); });
       Promise.race([loaded, timeout]).then(() => {
         if (cancelled) return;
         clearTimeout(timer);
-        timer = window.setTimeout(advance, cycleMs + 600);
+        timer = window.setTimeout(advance, dwellMs);
       });
     } else {
-      timer = window.setTimeout(advance, slideIntervalMs);
+      // A failed sheet still gets a bounded dwell on its fallback poster.
+      timer = window.setTimeout(advance, dwellMs || slideIntervalMs);
     }
     return () => {
       cancelled = true;
       clearTimeout(timer);
     };
-  }, [running, move, cycleMs]);
+  }, [running, move, dwellMs, motionReady]);
 
   const title = current?.alt || 'KOOG DESIGN';
   const compact = title.length > (cn ? 5 : 16);
   const name = current?.project_id;
-  const snowTitle = cn && name === 'warm-snow' && title === '暖雪镇';
+  const toyTitle = cn && (name === 'warm-snow' && title === '暖雪镇' ? '/works/editions-26/warm-snow-type.webp'
+    : name === 'yunmiemie' && title === '云咩咩' ? '/works/yun-26/yunmiemie-type.webp' : null);
   const lettering = cn && Object.hasOwn(titleArt, title) ? titleArt[title] : null;
   const graphic = current && (isLayered(current.image) || current.image.includes('/hero-'));
   const scene = sceneFor(name, current?.image);
@@ -163,7 +174,8 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
   const zoom = cn ? '放大查看' : 'Enlarge artwork';
   const view = cn ? '查看项目' : 'View project';
   const choose = cn ? '选择轮播项目' : 'Choose a project';
-  const artwork = current && <HeroArtwork image={current.image} alt={title} playVectors={playing} />;
+  const artwork = current && <HeroArtwork image={current.image} alt={title} playMotion={playing && motionReady}
+    onSheetReady={hasLoops ? setLoadedSheet : undefined} />;
   return (
     <section ref={region} className="hero-carousel" data-work={name} data-scene={scene} style={sceneStyle(scene)} data-backward={backward} data-cutout={graphic} data-ready={ready} data-playing={playing}
       aria-roledescription={cn ? '轮播' : 'carousel'} aria-label={cn ? '精选作品轮播' : 'Selected projects'}
@@ -199,7 +211,7 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
         <div className="hero-copy" aria-live={running ? 'off' : 'polite'}>
           <div className="hero-text" key={active}>
             {current.category && <p className="hero-category">{current.category}</p>}
-            <h1 className={snowTitle ? 'snow-title' : compact ? 'is-long' : ''}>
+            <h1 className={toyTitle ? 'snow-title' : compact ? 'is-long' : ''}>
               {title}
               {lettering && (
                 <span aria-hidden="true" className="hero-lettering">
@@ -207,8 +219,8 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
                     onLoad={event => event.currentTarget.classList.add('is-ready')} />
                 </span>
               )}
-              {snowTitle && (
-                <img alt="" fetchPriority="high" src={getAssetUrl('/works/editions-26/warm-snow-type.webp')}
+              {toyTitle && (
+                <img alt="" fetchPriority="high" src={getAssetUrl(toyTitle)}
                   onLoad={event => event.currentTarget.classList.add('is-ready')} />
               )}
             </h1>
@@ -241,7 +253,7 @@ export default function HeroCarousel({ slides, language, onOpen, onBrowse, brows
               <span className="hero-magnify" aria-hidden="true"><ZoomIn size={18}/><span>{zoom}</span></span>
             </button>
           )}
-          {ready && visible && !hidden && slides.map((slide, i) => i !== active &&
+          {ready && motionReady && visible && !hidden && slides.map((slide, i) => i !== active &&
             (i === (active + 1) % count || i === (active + count - 1) % count) &&
             <img key={slide.image} ref={i === (active + 1) % count ? nextImage : null}
               hidden alt="" fetchPriority={playing && i === (active + 1) % count ? 'high' : 'low'} src={artworkSource(slide.image)} />

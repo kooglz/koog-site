@@ -1,6 +1,7 @@
 const COS = require('cos-nodejs-sdk-v5');
 const fs = require('fs');
 const path = require('path');
+const { createHash } = require('node:crypto');
 
 // 检查环境变量
 const { SECRET_ID, SECRET_KEY, BUCKET, REGION } = process.env;
@@ -62,6 +63,29 @@ function getMimeType(filePath) {
   return mimeTypes[ext] || 'application/octet-stream';
 }
 
+// The website uses single-part PUTs. Keep the existing COS object (including
+// Last-Modified and its CDN lifetime) when both size and content match.
+async function listMedia() {
+  const media = new Map();
+  let marker;
+  do {
+    const page = await cos.getBucket({ Bucket: BUCKET, Region: REGION, Marker: marker, MaxKeys: 1000 });
+    for (const object of page.Contents) {
+      if (getMimeType(object.Key).startsWith('image/')) media.set(object.Key, object);
+    }
+    if (String(page.IsTruncated) !== 'true') break;
+    if (!page.NextMarker || page.NextMarker === marker) throw Error('Missing COS continuation marker');
+    marker = page.NextMarker;
+  } while (marker);
+  return media;
+}
+
+function unchangedMedia(file, object) {
+  if (!object || Number(object.Size) !== fs.statSync(file).size) return false;
+  const etag = String(object.ETag).replaceAll('"', '').toLowerCase();
+  return /^[a-f0-9]{32}$/.test(etag) && createHash('md5').update(fs.readFileSync(file)).digest('hex') === etag;
+}
+
 // 上传文件
 async function uploadFiles() {
   const distPath = path.resolve(__dirname, '../dist');
@@ -82,8 +106,10 @@ async function uploadFiles() {
   };
   const files = getAllFiles(distPath).sort((a,b) => rank(a)-rank(b));
   console.log(`Found ${files.length} files to upload...`);
+  const media = await listMedia();
 
   let successCount = 0;
+  let retainedCount = 0;
   let failCount = 0;
 
   for (const filePath of files) {
@@ -92,6 +118,10 @@ async function uploadFiles() {
     const mimeType = getMimeType(filePath);
     
     try {
+      if (unchangedMedia(filePath, media.get(key))) {
+        retainedCount++;
+        continue;
+      }
       const putObjectParams = {
         Bucket: BUCKET,
         Region: REGION,
@@ -131,9 +161,12 @@ async function uploadFiles() {
   }
 
   console.log('-----------------------------------');
-  console.log(`Upload finished. Success: ${successCount}, Failed: ${failCount}`);
+  console.log(`Upload finished. Success: ${successCount}, Failed: ${failCount}, Unchanged images retained: ${retainedCount}`);
   
   if (failCount > 0) process.exit(1);
 }
 
-uploadFiles();
+uploadFiles().catch(error => {
+  console.error('COS preflight failed before upload:', error.code || error.message);
+  process.exitCode = 1;
+});

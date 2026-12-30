@@ -1,0 +1,60 @@
+/* 云咩咩 · The sky stays clear beyond the two fine rims. */
+.hero-carousel[data-scene="meadow"]::before {
+  background: radial-gradient(ellipse at 8% 12%, #fff8e7, transparent 60%),
+    linear-gradient(128deg, #fff0dd, #d1f4eb 58%, #9cdcec);
+}
+[data-theme="dark"] .hero-carousel[data-scene="meadow"]::before {
+  background: radial-gradient(ellipse at 85% 20%, #237f82, transparent 65%),
+    linear-gradient(132deg, #17213b, #143b52);
+}
+.hero-carousel[data-scene="meadow"] .hero-art::before {
+  background: radial-gradient(ellipse at 19% 22%, #fffad9cc, transparent 57%),
+    radial-gradient(circle closest-side, #fffdeb, #ffe5a1 62%, #ffb575);
+  border-color: #fffbe7;
+  animation-duration: 58s;
+}
+[data-theme="dark"] .hero-carousel[data-scene="meadow"] .hero-art::before {
+  background: radial-gradient(ellipse at 18% 24%, #ffbd757d, transparent 62%),
+    radial-gradient(circle closest-side, #f7ad74, #d97b65 60%, #a85362);
+  border-color: #ffe3ba94;
+}
+.meadow-charms {
+  position: absolute;
+  left: 50%; top: 50%; translate: -50% -50%;
+  width: min(100cqw, 120cqh);
+  aspect-ratio: 6 / 5;
+}
+.meadow-charms > span {
+  position: absolute;
+  translate: -50% -50%;
+  aspect-ratio: 1;
+  filter: drop-shadow(0 .7cqh .7cqh #5c462921);
+}
+.meadow-cloud { background: var(--cloud) center / contain no-repeat; width: 12%; left: 29%; top: 11%; rotate: -13deg; }
+.meadow-cloud + .meadow-cloud { width: 11%; left: 88%; top: 51%; rotate: 12deg; }
+.meadow-orange { background: var(--orange) center / contain no-repeat; width: 8.4%; left: 70%; top: 11%; rotate: 18deg; }
+.meadow-flower { background: var(--daisy) center / contain no-repeat; width: 7.4%; left: 13%; top: 51%; }
+.meadow-flower + .meadow-flower { width: 7.3%; left: 69%; top: 91%; }
+@media (max-width: 767px) {
+  .meadow-charms { width: min(100cqw - 26px, 120cqh); }
+}
+@keyframes meadow-drift {
+  from { transform: translate(-7%, -6%) rotate(-8deg); }
+  to { transform: translate(7%, 7%) rotate(8deg); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  /* Each toy has its own full-body render. Keep its fallback still as it loads. */
+  .hero-carousel[data-scene="meadow"] .paper-figure .figure-media { animation: none; }
+  .meadow-charms > span { animation: meadow-drift 3.2s ease-in-out infinite alternate; }
+  .meadow-charms > :nth-child(even) { animation-delay: -2s; }
+  .meadow-charms > .meadow-flower { animation: medallion-turn 14s linear infinite; }
+  .hero-carousel[data-scene="meadow"][data-playing="false"] .hero-carousel-card .paper-figure :is(.figure-media,.figure-window),
+  .hero-carousel[data-scene="meadow"][data-playing="false"] .meadow-charms > span {
+    animation-play-state: paused;
+  }
+}
+[data-scene="meadow"] .hero-glints .ornament:nth-child(2) { margin-left: -8%; }
+[data-scene="meadow"] .hero-glints .ornament:nth-child(3) { margin-top: 9cqh; }
+@media (min-width: 768px) and (max-width: 1040px) {
+  [data-scene="meadow"] .hero-carousel-card:hover .hero-magnify span { width: 0; opacity: 0; }
+}

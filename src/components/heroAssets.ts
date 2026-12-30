@@ -15,6 +15,7 @@ interface FigureSheet {
     // A second strip shares the figure's bounds and pivots behind it.
     sway?: { left: number; origin: number[] };
     svgMotion?: MotionAsset;
+    carouselMotion?: MotionAsset;
     loop?: MotionAsset & { position?: { x: number; y: number; r: number } };
   }[];
 }

@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import test from 'node:test';
 import sharp from 'sharp';
-import { checkHeroMotion, checkHeroSheet } from './check-hero-sheets.mjs';
+import { checkCarouselMotion, checkHeroMotion, checkHeroSheet } from './check-hero-sheets.mjs';
 
 // Two figures, one transparent gutter, and a barely visible pixel on the last row.
 const alpha = [
@@ -17,6 +17,17 @@ const pathFor = data => '/works/motion-test-' + createHash('sha256').update(data
 const left = { left: 0, width: 2, height: 3 };
 const right = { left: 3, width: 2, height: 2 };
 const sheet = { src: pathFor(bytes), width: 5, height: 3, layers: [right, left] };
+
+test('carousel WebP loops keep transparency and match the scene timing', async () => {
+  const motion = {src: '/works/toy.webp', bounds: [-5, -8, 110, 116]};
+  const frames = await sharp(Buffer.from([240, 80, 90, 245, 110, 180, 220, 120]), {
+    raw: { width: 1, height: 2, pageHeight: 1, channels: 4 },
+  }).webp({ lossless: true, delay: [50, 50], loop: 0 }).toBuffer();
+  await checkCarouselMotion(motion, 100, frames);
+  await assert.rejects(checkCarouselMotion(motion, 100, bytes), /looping WebP/);
+  await assert.rejects(checkCarouselMotion(motion, 120, frames), /cycleMs/);
+  await assert.rejects(checkCarouselMotion({...motion, bounds: [0, 0, 1, 0]}, 100, frames), /bounds/);
+});
 
 test('valid strips may be listed in drawing order without changing that order', async () => {
   await checkHeroSheet(sheet, bytes);

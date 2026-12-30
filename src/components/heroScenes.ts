@@ -3,6 +3,7 @@ import { getAssetUrl } from '../assetUrl';
 
 // The artwork, its reflection of light and the dark background share a palette.
 const palettes = {
+  meadow:   ['#dbf4ea', '#153046', '#27797d', '#ffbb59'],
   koi:      ['#fff1dc', '#242041', '#73528c', '#ffc982'],
   snow:     ['#cfe6ff', '#242354', '#507fef', '#ffa8c4'],
   rams:     ['#ffdfdf', '#591333', '#d12657', '#ffcd64'],
@@ -27,6 +28,7 @@ const palettes = {
 };
 export type Scene = keyof typeof palettes;
 const projects: Record<string, Scene> = {
+  'yunmiemie': 'meadow',
   'spring-koi': 'koi',
   'six-rams': 'rams', 'black-ram': 'fortune',
   'warm-snow': 'snow', 'rooftops': 'dragon', 'spring-box': 'spring',
@@ -47,6 +49,10 @@ export function sceneFor(project = '', image = ''): Scene {
 export function sceneStyle(scene: Scene) {
   const [paper, night, glow, glint] = palettes[scene];
   const colors = { '--paper': paper, '--night': night, '--glow': glow, '--glint': glint };
+  if (scene === 'meadow') {
+    const charm = (name: string) => `url("${getAssetUrl('/works/yun-26/' + name + '.webp')}")`;
+    return { ...colors, '--cloud': charm('cloud'), '--orange': charm('orange'), '--daisy': charm('flower') } as CSSProperties;
+  }
   if (scene !== 'koi') return colors as CSSProperties;
   const motif = (name: string) => `url("${getAssetUrl('/works/koi-26/' + name + '.svg')}")`;
   return {

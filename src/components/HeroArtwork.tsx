@@ -5,7 +5,8 @@ import { getAssetUrl } from '../assetUrl';
 interface ArtworkProps {
   image: string;
   alt: string;
-  playVectors?: boolean;
+  playMotion?: boolean;
+  onSheetReady?: (image: string) => void;
   showcase?: 'playing' | 'paused';
 }
 
@@ -20,7 +21,7 @@ function CharacterLoop({src, bounds}: MotionAsset) {
     onError={e=>e.currentTarget.classList.remove('is-ready')}/>;
 }
 
-export default function HeroArtwork({ image, alt, showcase, playVectors }: ArtworkProps) {
+export default function HeroArtwork({ image, alt, showcase, playMotion, onSheetReady }: ArtworkProps) {
   const [error, setError] = useState(false);
   const sheet = sheetFor(image);
   if (!sheet || error) return (
@@ -30,14 +31,15 @@ export default function HeroArtwork({ image, alt, showcase, playVectors }: Artwo
   );
 
   const src = getAssetUrl(sheet.src);
-  // GIF loops and their custom layout belong only to the project player.
+  // Project loops have a separate layout from homepage animation.
   const layers = showcase ? sheet.layers.filter(layer => layer.loop) : sheet.layers;
   return (
     <span className="paper-scene" role="img" aria-label={alt}>
       {layers.map((layer, i) => {
         const {left,width,height,sway} = layer;
         const {x,y,r} = (showcase && layer.loop?.position) || layer;
-        const motion = showcase === 'playing' ? layer.loop : playVectors ? layer.svgMotion : undefined;
+        const motion = showcase === 'playing' ? layer.loop
+          : playMotion ? layer.carouselMotion ?? layer.svgMotion : undefined;
         const lead = i === layers.length - 1;
         return (
           <span key={i} className="paper-figure" style={{
@@ -62,6 +64,7 @@ export default function HeroArtwork({ image, alt, showcase, playVectors }: Artwo
                         return;
                       }
                       img.classList.add('is-ready');
+                      if (lead) onSheetReady?.(image);
                     }}
                     onError={() => setError(true)} style={{
                       width: 100 * sheet.width / width + '%', height: 100 * sheet.height / height + '%',

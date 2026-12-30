@@ -1723,5 +1723,124 @@
       }
     ],
     "revision": "d846f95dad11"
+  },
+  "yunmiemie-cover.webp": {
+    "src": "/works/yun-26/motion-yunmiemie-f0900d52726a.webp",
+    "width": 1928,
+    "height": 799,
+    "layers": [
+      {
+        "x": 133,
+        "y": 316,
+        "r": -12,
+        "left": 6,
+        "width": 297,
+        "height": 340,
+        "focus": "/works/yun-26/focus-sea-salt.webp",
+        "name": [
+          "海盐泡泡",
+          "Sea Salt Bubbles"
+        ],
+        "carouselMotion": {
+          "src": "/works/yun-26/sea-salt-wave.webp",
+          "bounds": [
+            -19.3154,
+            -8.742,
+            134.47433,
+            117.27079
+          ]
+        }
+      },
+      {
+        "x": 1057,
+        "y": 297,
+        "r": 12,
+        "left": 311,
+        "width": 301,
+        "height": 356,
+        "focus": "/works/yun-26/focus-berry.webp",
+        "name": [
+          "黑莓糖",
+          "Blackberry Candy"
+        ],
+        "carouselMotion": {
+          "src": "/works/yun-26/berry-wave.webp",
+          "bounds": [
+            -18.9404,
+            -8.2774,
+            139.07285,
+            117.44966
+          ]
+        }
+      },
+      {
+        "x": 165,
+        "y": 744,
+        "r": -11,
+        "left": 620,
+        "width": 320,
+        "height": 354,
+        "focus": "/works/yun-26/focus-peach.webp",
+        "name": [
+          "星桃汽水",
+          "Star Peach Soda"
+        ],
+        "carouselMotion": {
+          "src": "/works/yun-26/peach-wave.webp",
+          "bounds": [
+            -13.6108,
+            -8.02846,
+            123.73453,
+            111.78862
+          ]
+        }
+      },
+      {
+        "x": 1022,
+        "y": 742,
+        "r": 12,
+        "left": 948,
+        "width": 302,
+        "height": 359,
+        "focus": "/works/yun-26/focus-rain.webp",
+        "name": [
+          "小雨点",
+          "Raindrop"
+        ],
+        "carouselMotion": {
+          "src": "/works/yun-26/rain-wave.webp",
+          "bounds": [
+            -14.84561,
+            -6.3,
+            130.64133,
+            110
+          ]
+        }
+      },
+      {
+        "x": 596,
+        "y": 499,
+        "r": 0,
+        "left": 1258,
+        "width": 662,
+        "height": 799,
+        "focus": "/works/yun-26/focus-sunny.webp",
+        "name": [
+          "晴天橘",
+          "Sunny Tangerine"
+        ],
+        "carouselMotion": {
+          "src": "/works/yun-26/sunny-wave.webp",
+          "bounds": [
+            -20.24673,
+            -5.59567,
+            135.84906,
+            112.63538
+          ]
+        }
+      }
+    ],
+    "cycleMs": 3600,
+    "revision": "8b2b39ab5cd2"
   }
 }
