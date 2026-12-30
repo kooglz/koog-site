@@ -28,15 +28,38 @@
     <link rel="apple-touch-icon" sizes="180x180" href="https://kooglz.github.io/koog-site/share-images/bili-2233.png?v=1a8616f12333">
     <link rel="apple-touch-icon-precomposed" href="https://kooglz.github.io/koog-site/share-images/bili-2233.png?v=1a8616f12333">
     <link rel="icon" type="image/png" sizes="180x180" href="https://kooglz.github.io/koog-site/share-images/bili-2233.png?v=1a8616f12333">
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#fafbfd" />
+    <!-- Match the native launch surface before the SVG, fonts or React arrive. -->
+    <style id="launch-canvas">
+      :root { --launch-bg: #fafbfd; background-color: var(--launch-bg); }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme]) { --launch-bg: #000000; }
+      }
+      :root[data-theme="dark"] { --launch-bg: #000000; }
+    </style>
     <script>
       // Apply saved preferences before first paint, including installed PWA launches.
       (() => {
         let theme, language;
         try { theme = localStorage.getItem('koog-theme'); language = localStorage.getItem('koog-language'); } catch {}
-        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         const root = document.documentElement;
-        root.dataset.theme = theme;
-        root.style.colorScheme = theme;
+        const tint = document.querySelector('meta[name="theme-color"]');
+        const apply = mode => {
+          root.dataset.theme = mode;
+          root.style.colorScheme = mode;
+          tint.content = mode === 'dark' ? '#000000' : '#fafbfd';
+        };
+        if (theme === 'light' || theme === 'dark') apply(theme);
+        else {
+          const system = matchMedia('(prefers-color-scheme: dark)');
+          const sync = () => apply(system.matches ? 'dark' : 'light');
+          sync();
+          // A new browsing context may receive its appearance after parsing the head.
+          requestAnimationFrame(() => {
+            if (document.getElementById('launch-canvas') && !document.querySelector('#splash-screen.hidden')) sync();
+          });
+        }
         root.dataset.lang = language === 'en' ? 'en' : 'cn';
         root.lang = language === 'en' ? 'en' : 'zh-CN';
       })();
@@ -48,7 +71,6 @@
     
     
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="theme-color" content="#000000" />
     
     
     <!-- Open Graph Meta Tags for Social Sharing -->
@@ -88,7 +110,7 @@
         width: 100vw;
         height: 100vh;
         height: 100dvh;
-        background: #000;
+        background-color: var(--launch-bg);
         display: flex;
         align-items: center;
         justify-content: center;
@@ -99,8 +121,10 @@
         opacity: 0;
         pointer-events: none;
       }
-      /* Match the centred 800 × 640 detail in the original 2160 × 3840 frame. */
-      #koog-opening {
+      :root[data-theme="light"] #koog-opening,
+      :root:not([data-theme="light"]) #koog-dawn { display: none; }
+      /* Both marks use the centred 800 × 640 detail in the original 2160 × 3840 frame. */
+      #splash-screen > svg {
         width: 29.63vw;
         max-width: 16.667vh;
         height: auto;
@@ -117,8 +141,100 @@
             art.href = "/koog-site/works/yun-26/motion-yunmiemie-f0900d52726a.webp?v=f0900d52726a";
             document.head.append(art);
           }</script>
-    <script type="module" crossorigin src="/koog-site/assets/main-CFiLxJWh.js"></script>
+    <script type="module" crossorigin src="/koog-site/assets/main-C8MU-SOC.js"></script>
     <link rel="stylesheet" crossorigin href="/koog-site/assets/main-BxUO2SiH.css">
+    <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/640x1136-light.png?v=f4beb8fd4a30">
+    <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/640x1136-dark.png?v=6446d51415d1">
+    <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/1136x640-light.png?v=b2e81d1b5565">
+    <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/1136x640-dark.png?v=2e18b5069d84">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/750x1334-light.png?v=75e4701273bf">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/750x1334-dark.png?v=5558ce7bdfa4">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/1334x750-light.png?v=7ec5e0a30070">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/1334x750-dark.png?v=f78c066af157">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1242x2208-light.png?v=e80f1b516c71">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1242x2208-dark.png?v=9f81aa1992ea">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2208x1242-light.png?v=fd898a5a2063">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2208x1242-dark.png?v=2e9e0f1bf3fe">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1125x2436-light.png?v=67a991d3d743">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1125x2436-dark.png?v=cfd323b63e98">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2436x1125-light.png?v=dba14294d94c">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2436x1125-dark.png?v=faaa6adc1493">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/828x1792-light.png?v=996b844bd480">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/828x1792-dark.png?v=6cdbc7582c50">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/1792x828-light.png?v=1a097edd58bb">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/1792x828-dark.png?v=dcae3dcf1dc3">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1242x2688-light.png?v=0f4cf4d00639">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1242x2688-dark.png?v=84a30c565953">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2688x1242-light.png?v=261ce2708e8d">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2688x1242-dark.png?v=3250e8c3c66d">
+    <link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1080x2340-light.png?v=f1a7362203f9">
+    <link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1080x2340-dark.png?v=78993caeaa20">
+    <link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2340x1080-light.png?v=e975b55cd727">
+    <link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2340x1080-dark.png?v=2a310fcf1014">
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1170x2532-light.png?v=17c439446b9b">
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1170x2532-dark.png?v=cdcd441d5e1c">
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2532x1170-light.png?v=676a9bd0e36f">
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2532x1170-dark.png?v=d7a1b4d4d781">
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1284x2778-light.png?v=7e3e0df08c6e">
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1284x2778-dark.png?v=291698be5b19">
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2778x1284-light.png?v=0ce1c4dcf35c">
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2778x1284-dark.png?v=a57affce0138">
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1179x2556-light.png?v=c01a5a4ad667">
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1179x2556-dark.png?v=f06ff4251821">
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2556x1179-light.png?v=80340e9f1d26">
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2556x1179-dark.png?v=1b85fb1401b0">
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1290x2796-light.png?v=693ff3dada90">
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1290x2796-dark.png?v=6ea15ea6a4a6">
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2796x1290-light.png?v=9a85293b5c47">
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2796x1290-dark.png?v=dc0c51b2745c">
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1206x2622-light.png?v=2eb58f5c0051">
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1206x2622-dark.png?v=17a7627ab00d">
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2622x1206-light.png?v=1e4402274960">
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2622x1206-dark.png?v=9f850742dfed">
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1320x2868-light.png?v=66c232f72b6d">
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1320x2868-dark.png?v=f3b7ddad80bb">
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2868x1320-light.png?v=88504ca2372d">
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2868x1320-dark.png?v=97e6db509276">
+    <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1260x2736-light.png?v=6b83360e8117">
+    <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1260x2736-dark.png?v=87ff55b616b4">
+    <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2736x1260-light.png?v=201e5815382a">
+    <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2736x1260-dark.png?v=7dc0878d0a51">
+    <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1488x2266-light.png?v=a59bb2e6ee00">
+    <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1488x2266-dark.png?v=2ad70d853dbc">
+    <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2266x1488-light.png?v=d707e55a5e05">
+    <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2266x1488-dark.png?v=dbf53113cfbc">
+    <link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1536x2048-light.png?v=d12987c30fb9">
+    <link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1536x2048-dark.png?v=af8d7066bbf7">
+    <link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2048x1536-light.png?v=d57dc10e06c6">
+    <link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2048x1536-dark.png?v=9b100f835f14">
+    <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1620x2160-light.png?v=967003f6d5d0">
+    <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1620x2160-dark.png?v=b4ca6a585644">
+    <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2160x1620-light.png?v=0a5592fab632">
+    <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2160x1620-dark.png?v=574f2624bbdb">
+    <link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1640x2360-light.png?v=9829a3602665">
+    <link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1640x2360-dark.png?v=0aa41217b193">
+    <link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2360x1640-light.png?v=cd2a86e467cb">
+    <link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2360x1640-dark.png?v=4be4ff27bde6">
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1668x2224-light.png?v=7a1728c8d8d7">
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1668x2224-dark.png?v=5d1c5d1634aa">
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2224x1668-light.png?v=96530074a198">
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2224x1668-dark.png?v=b9fbcddcfb95">
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1668x2388-light.png?v=e50e12fe690f">
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1668x2388-dark.png?v=1d697745c4e0">
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2388x1668-light.png?v=6bb17da75fa0">
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2388x1668-dark.png?v=a789a2f85766">
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/1668x2420-light.png?v=a7016da62b01">
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/1668x2420-dark.png?v=2b11ab2809b4">
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2420x1668-light.png?v=bdecb84f2e8e">
+    <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2420x1668-dark.png?v=149f035732c1">
+    <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/2048x2732-light.png?v=79b7d6d68a4a">
+    <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/2048x2732-dark.png?v=c52080835ae2">
+    <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2732x2048-light.png?v=5fdd100840af">
+    <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2732x2048-dark.png?v=cd2084e304e7">
+    <link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: light)" href="/koog-site/startup/2064x2752-light.png?v=c57b1b472a5f">
+    <link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait) and (prefers-color-scheme: dark)" href="/koog-site/startup/2064x2752-dark.png?v=6a94e66b56ed">
+    <link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: light)" href="/koog-site/startup/2752x2064-light.png?v=e6505905fdd4">
+    <link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape) and (prefers-color-scheme: dark)" href="/koog-site/startup/2752x2064-dark.png?v=5b5acee49ce3">
   <link rel="manifest" href="/koog-site/manifest.webmanifest"></head>
   <body>
     <img data-share-cover hidden loading="lazy" alt="" width="512" height="512" src="https://kooglz.github.io/koog-site/share-images/bili-2233.jpg?v=d7b93dbb9f6a">
@@ -368,6 +484,228 @@
   <use xlink:href="#koog-flare" class="flash-left" x="145" y="421"/>
   <use xlink:href="#koog-flare" class="flash-right" x="652" y="219"/>
 </svg>
+
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" id="koog-dawn" viewBox="0 0 800 640" role="img" aria-label="KOOG · 月光玻璃">
+<style>
+:root#koog-dawn{background:#fafbfd}
+#koog-dawn .dg-halo,#koog-dawn .dg-rim,#koog-dawn .dg-sweep,#koog-dawn .dg-trail{opacity:0}
+@keyframes dg-star{0%,3%{opacity:0}11%{opacity:.85}20%,100%{opacity:1}}
+@keyframes dg-halo{0%{opacity:0}12%{opacity:.78}30%,100%{opacity:0}}
+@keyframes dg-rim{0%,11%{opacity:0}24%,35%{opacity:.90}56%{opacity:.27}70%,100%{opacity:0}}
+@keyframes dg-east{0%,12%{stroke-dasharray:0 1194 0 1400}20%{stroke-dasharray:367 628 210 1400}29%,100%{stroke-dasharray:1210 0 0 1400}}
+@keyframes dg-west{0%,13%{stroke-dasharray:0 1071 0 1400}23%{stroke-dasharray:264 701 115 1400}32%,100%{stroke-dasharray:1100 0 0 1400}}
+@keyframes dg-tide{0%,15%{transform:scale(.035);opacity:0}22%{transform:scale(.17);opacity:.52}42%{transform:scale(.404);opacity:.79}59%{transform:scale(.63);opacity:1}74%,100%{transform:scale(1);opacity:1}}
+@keyframes dg-thread{0%,7%{stroke-dashoffset:1050}18%{stroke-dashoffset:698}33%{stroke-dashoffset:320}46%,100%{stroke-dashoffset:0}}
+@keyframes dg-head{0%,31%{stroke-dashoffset:0}46%{stroke-dashoffset:-81}55%{stroke-dashoffset:-184}67%{stroke-dashoffset:-548}81%,100%{stroke-dashoffset:-950}}
+@keyframes dg-trail{0%,32%{opacity:0}48%{opacity:.31}57%,68%{opacity:.82}80%,100%{opacity:0}}
+@keyframes dg-current{0%,12%{transform:translate(-38px,29px)}53%{transform:translate(19px,-16px)}82%{transform:translate(-4px,4px)}100%{transform:none}}
+@keyframes dg-ripple{0%,11%{opacity:0;transform:translate(-46px,38px)}46%{opacity:.36}67%{opacity:.48;transform:translate(26px,-25px)}100%{opacity:.14;transform:translate(35px,-30px)}}
+@keyframes dg-drift{0%{transform:translate(16px,25px)}38%{transform:translate(-8px,-9px)}72%{transform:translate(13px,-14px)}100%{transform:none}}
+@keyframes dg-sweep{0%,28%{opacity:0;transform:translateX(-183px)}
+ 43%{opacity:.55;transform:translateX(52px)}59%{opacity:.86;transform:translateX(359px)}
+ 73%{opacity:.8;transform:translateX(605px)}89%{opacity:.18;transform:translateX(869px)}
+ 98%,100%{opacity:0;transform:translateX(957px)}}
+@keyframes dg-undertow{0%,29%{opacity:0;transform:translate(58px,-12px)}49%{opacity:.96;transform:translate(6px,11px)}72%{opacity:.89;transform:translate(-96px,-35px)}95%,100%{opacity:0;transform:translate(-153px,15px)}}
+#koog-dawn .dg-tide{transform-origin:380px 305px}
+#koog-dawn .dg-thread{stroke-dasharray:1050 1570}
+@media (prefers-reduced-motion:no-preference){
+#koog-dawn .dg-star{animation:dg-star 1667ms linear both}
+#koog-dawn .dg-halo{animation:dg-halo 1667ms linear both}
+#koog-dawn .dg-rim{animation:dg-rim 1667ms linear both}
+#koog-dawn .dg-east{animation:dg-east 1667ms linear both}
+#koog-dawn .dg-west{animation:dg-west 1667ms linear both}
+#koog-dawn .dg-tide{animation:dg-tide 1667ms linear both}
+#koog-dawn .dg-thread{animation:dg-thread 1667ms linear both}
+#koog-dawn .dg-head{animation:dg-head 1667ms linear both}
+#koog-dawn .dg-trail{animation:dg-trail 1667ms linear both}
+#koog-dawn .dg-current{animation:dg-current 1667ms linear both}
+#koog-dawn .dg-ripple{animation:dg-ripple 1667ms linear both}
+#koog-dawn .dg-drift{animation:dg-drift 1667ms linear both}
+#koog-dawn .dg-undertow{animation:dg-undertow 1667ms ease-in-out both}
+#koog-dawn .dg-sweep{animation:dg-sweep 1667ms linear both}
+}
+
+</style>
+<defs>
+<path id="dg-a" d="M237 338 C442 211 410 85 274 90 L237 338Z"/>
+<path id="dg-b" d="M237 338 Q263 322 284 305 C308 308 345 319 350 330 C357 343 359 375 358 400 C358 494 285 533 207 536Z"/>
+<path id="dg-c" d="M480 305 Q478 274 501 244 L620 90 C446 80 393 151 395 230 Q394 274 405 283 C417 293 451 301 480 305Z"/>
+<path id="dg-d" d="M480 305 Q479 333 497 359 L601 536 C512 536 457 531 423 484 C392 437 396 350 461 305Z"/>
+<path id="dg-star" d="M284 305 C345 295 377 288 398 197 C395 234 393 272 405 283 Q418 294 480 305 C398 315 380 327 356 418 C358 382 359 348 350 330 Q343 317 284 305Z"/>
+<path id="dg-orbit" d="M245 289 C99 380 93 455 260 423 C363 406 495 343 560 298 C685 213 674 157 556 174 C708 150 692 220 560 301 C478 355 363 406 260 428 C59 467 92 385 245 289Z"/>
+<g id="dg-panes"><use xlink:href="#dg-a" /><use xlink:href="#dg-b" /><use xlink:href="#dg-c" /><use xlink:href="#dg-d" /></g>
+<clipPath id="dg-silhouette"><use xlink:href="#dg-a" /><use xlink:href="#dg-b" /><use xlink:href="#dg-c" /><use xlink:href="#dg-d" /></clipPath>
+<clipPath id="dg-core"><use xlink:href="#dg-star" /></clipPath>
+<clipPath id="dg-ring"><use xlink:href="#dg-orbit" /></clipPath>
+<linearGradient id="dg-north" gradientUnits="userSpaceOnUse" x1="240" y1="96" x2="354" y2="294"><stop offset="0%" stop-color="#839aca"/><stop offset="13%" stop-color="#a9c5e3"/><stop offset="27%" stop-color="#cbdff3"/><stop offset="48%" stop-color="#b8d6ed"/><stop offset="76%" stop-color="#8ebbe0"/><stop offset="100%" stop-color="#829acc"/></linearGradient>
+<linearGradient id="dg-south" gradientUnits="userSpaceOnUse" x1="295" y1="307" x2="233" y2="540"><stop offset="0%" stop-color="#859fd4"/><stop offset="30%" stop-color="#b6c9e5"/><stop offset="60%" stop-color="#c0cced"/><stop offset="81%" stop-color="#a1bddd"/><stop offset="100%" stop-color="#9bcce6"/></linearGradient>
+<linearGradient id="dg-wing" gradientUnits="userSpaceOnUse" x1="413" y1="300" x2="566" y2="74"><stop offset="0%" stop-color="#93b5e1"/><stop offset="29%" stop-color="#b3c8eb"/><stop offset="54%" stop-color="#b8ccee"/><stop offset="77%" stop-color="#8fbee3"/><stop offset="96%" stop-color="#7fa9d6"/><stop offset="100%" stop-color="#9acbee"/></linearGradient>
+<linearGradient id="dg-foot" gradientUnits="userSpaceOnUse" x1="462" y1="313" x2="502" y2="546"><stop offset="0%" stop-color="#baceea"/><stop offset="40%" stop-color="#bdcfe5"/><stop offset="75%" stop-color="#a1b5de"/><stop offset="90%" stop-color="#9ea9da"/><stop offset="100%" stop-color="#889bc9"/></linearGradient>
+<linearGradient id="dg-crystal" gradientUnits="userSpaceOnUse" x1="320" y1="256" x2="435" y2="362"><stop offset="0%" stop-color="#a4c4e4"/><stop offset="22%" stop-color="#afd4ed"/><stop offset="48%" stop-color="#bec5e9"/><stop offset="70%" stop-color="#b3c7e9"/><stop offset="100%" stop-color="#a8cae2"/></linearGradient>
+<linearGradient id="dg-rim" gradientUnits="userSpaceOnUse" x1="247" y1="100" x2="513" y2="540"><stop offset="0%" stop-color="#7996ce"/><stop offset="13%" stop-color="#a0d7ed"/><stop offset="31%" stop-color="#6d94bf"/><stop offset="50%" stop-color="#c0c3ee"/><stop offset="80%" stop-color="#8da0d1"/><stop offset="96%" stop-color="#94b2de"/><stop offset="100%" stop-color="#809ac2"/></linearGradient>
+<linearGradient id="dg-air" gradientUnits="userSpaceOnUse" x1="140" y1="418" x2="666" y2="202"><stop offset="0%" stop-color="#a0b8e0"/><stop offset="12%" stop-color="#b5b9e4"/><stop offset="29%" stop-color="#9fbde3"/><stop offset="43%" stop-color="#b4d1e7"/><stop offset="63%" stop-color="#a8bee0"/><stop offset="78%" stop-color="#bbbde6"/><stop offset="100%" stop-color="#8dbfe3"/></linearGradient>
+<linearGradient id="dg-ink" gradientUnits="userSpaceOnUse" x1="174" y1="475" x2="575" y2="102"><stop offset="0%" stop-color="#85b4d7"/><stop offset="18%" stop-color="#97a5d6"/><stop offset="38%" stop-color="#7eafd7"/><stop offset="65%" stop-color="#a090d2"/><stop offset="84%" stop-color="#92b7ec"/><stop offset="100%" stop-color="#69b6d3"/></linearGradient>
+<radialGradient id="dg-r-lilac"><stop offset="0%" stop-color="#bba4fc" stop-opacity=".98"/><stop offset="14%" stop-color="#bba4fc" stop-opacity=".965"/><stop offset="32%" stop-color="#bba4fc" stop-opacity=".85"/><stop offset="53%" stop-color="#bba4fc" stop-opacity=".71"/><stop offset="74%" stop-color="#bba4fc" stop-opacity=".31"/><stop offset="91%" stop-color="#bba4fc" stop-opacity=".037"/><stop offset="100%" stop-color="#bba4fc" stop-opacity="0"/></radialGradient>
+<radialGradient id="dg-r-peony"><stop offset="0%" stop-color="#f6accf" stop-opacity=".98"/><stop offset="14%" stop-color="#f6accf" stop-opacity=".965"/><stop offset="32%" stop-color="#f6accf" stop-opacity=".85"/><stop offset="53%" stop-color="#f6accf" stop-opacity=".71"/><stop offset="74%" stop-color="#f6accf" stop-opacity=".31"/><stop offset="91%" stop-color="#f6accf" stop-opacity=".037"/><stop offset="100%" stop-color="#f6accf" stop-opacity="0"/></radialGradient>
+<radialGradient id="dg-r-apricot"><stop offset="0%" stop-color="#ffc2a4" stop-opacity=".98"/><stop offset="14%" stop-color="#ffc2a4" stop-opacity=".965"/><stop offset="32%" stop-color="#ffc2a4" stop-opacity=".85"/><stop offset="53%" stop-color="#ffc2a4" stop-opacity=".71"/><stop offset="74%" stop-color="#ffc2a4" stop-opacity=".31"/><stop offset="91%" stop-color="#ffc2a4" stop-opacity=".037"/><stop offset="100%" stop-color="#ffc2a4" stop-opacity="0"/></radialGradient>
+<radialGradient id="dg-r-sun"><stop offset="0%" stop-color="#ffe6b1" stop-opacity=".98"/><stop offset="14%" stop-color="#ffe6b1" stop-opacity=".965"/><stop offset="32%" stop-color="#ffe6b1" stop-opacity=".85"/><stop offset="53%" stop-color="#ffe6b1" stop-opacity=".71"/><stop offset="74%" stop-color="#ffe6b1" stop-opacity=".31"/><stop offset="91%" stop-color="#ffe6b1" stop-opacity=".037"/><stop offset="100%" stop-color="#ffe6b1" stop-opacity="0"/></radialGradient>
+<radialGradient id="dg-r-foam"><stop offset="0%" stop-color="#81ead9" stop-opacity=".98"/><stop offset="14%" stop-color="#81ead9" stop-opacity=".965"/><stop offset="32%" stop-color="#81ead9" stop-opacity=".85"/><stop offset="53%" stop-color="#81ead9" stop-opacity=".71"/><stop offset="74%" stop-color="#81ead9" stop-opacity=".31"/><stop offset="91%" stop-color="#81ead9" stop-opacity=".037"/><stop offset="100%" stop-color="#81ead9" stop-opacity="0"/></radialGradient>
+<radialGradient id="dg-r-blue"><stop offset="0%" stop-color="#82cfff" stop-opacity=".98"/><stop offset="14%" stop-color="#82cfff" stop-opacity=".965"/><stop offset="32%" stop-color="#82cfff" stop-opacity=".85"/><stop offset="53%" stop-color="#82cfff" stop-opacity=".71"/><stop offset="74%" stop-color="#82cfff" stop-opacity=".31"/><stop offset="91%" stop-color="#82cfff" stop-opacity=".037"/><stop offset="100%" stop-color="#82cfff" stop-opacity="0"/></radialGradient>
+<radialGradient id="dg-r-iris"><stop offset="0%" stop-color="#b5a2fb" stop-opacity=".98"/><stop offset="14%" stop-color="#b5a2fb" stop-opacity=".965"/><stop offset="32%" stop-color="#b5a2fb" stop-opacity=".85"/><stop offset="53%" stop-color="#b5a2fb" stop-opacity=".71"/><stop offset="74%" stop-color="#b5a2fb" stop-opacity=".31"/><stop offset="91%" stop-color="#b5a2fb" stop-opacity=".037"/><stop offset="100%" stop-color="#b5a2fb" stop-opacity="0"/></radialGradient>
+<!-- Keep the silhouette readable at splash size without sharpening the transmission. -->
+<radialGradient id="dg-taper" gradientUnits="userSpaceOnUse" cx="380" cy="305" r="225"><stop offset=".15" stop-color="white" stop-opacity=".04"/><stop offset=".46" stop-color="white" stop-opacity=".52"/><stop offset=".86" stop-color="white"/></radialGradient>
+<mask id="dg-lip-fade" maskUnits="userSpaceOnUse" x="165" y="55" width="500" height="520"><rect x="165" y="55" width="500" height="520" fill="url(#dg-taper)"/></mask>
+<filter id="dg-profile" x="-11%" y="-12%" width="122%" height="124%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceGraphic" stdDeviation="3.85" result="matte"/>
+ <feComposite in="SourceGraphic" in2="matte" operator="arithmetic" k2="0.5" k3="0.50"/>
+</filter>
+<linearGradient id="dg-lip" gradientUnits="userSpaceOnUse" x1="181" y1="104" x2="511" y2="557">
+ <stop stop-color="#6588bc"/><stop offset=".25" stop-color="#6097bd"/>
+ <stop offset=".48" stop-color="#7187b7"/><stop offset=".73" stop-color="#779cc9"/>
+ <stop offset="1" stop-color="#827eb6"/>
+</linearGradient>
+<filter id="dg-soft" x="-11%" y="-12%" width="122%" height="124%" color-interpolation-filters="sRGB">
+ <feGaussianBlur in="SourceGraphic" stdDeviation=".82" result="skin"/>
+ <feGaussianBlur in="SourceGraphic" stdDeviation="4.4" result="fog"/>
+ <feComposite in="skin" in2="fog" operator="arithmetic" k2=".51" k3=".49"/>
+</filter>
+<g id="dg-river">
+<ellipse transform="translate(-226 302) rotate(27)" rx="159" ry="650" fill="url(#dg-r-lilac)" opacity="0.71"/>
+<ellipse transform="translate(-157 308) rotate(29)" rx="158" ry="660" fill="url(#dg-r-peony)" opacity="0.95"/>
+<ellipse transform="translate(-96 336) rotate(20)" rx="133" ry="541" fill="url(#dg-r-apricot)" opacity="0.93"/>
+<ellipse transform="translate(-30 314) rotate(23)" rx="120" ry="649" fill="url(#dg-r-sun)" opacity="0.84"/>
+<ellipse transform="translate(40 313) rotate(19)" rx="134" ry="592" fill="url(#dg-r-foam)" opacity="0.89"/>
+<ellipse transform="translate(124 307) rotate(31)" rx="154" ry="600" fill="url(#dg-r-blue)" opacity="0.86"/>
+<ellipse transform="translate(218 342) rotate(35)" rx="180" ry="655" fill="url(#dg-r-iris)" opacity="0.83"/>
+</g>
+<g id="dg-lake">
+<ellipse transform="translate(-76 115) rotate(-34)" rx="156" ry="79" fill="url(#dg-r-peony)" opacity="0.68"/>
+<ellipse transform="translate(-15 491) rotate(-53)" rx="132" ry="77" fill="url(#dg-r-foam)" opacity="0.72"/>
+<ellipse transform="translate(-117 398) rotate(-33)" rx="138" ry="84" fill="url(#dg-r-sun)" opacity="0.71"/>
+<ellipse transform="translate(77 238) rotate(-57)" rx="188" ry="84" fill="url(#dg-r-blue)" opacity="0.61"/>
+<ellipse transform="translate(32 524) rotate(-25)" rx="162" ry="82" fill="url(#dg-r-iris)" opacity="0.7"/>
+</g>
+<radialGradient id="dg-aqua"><stop stop-color="#88efe9"/><stop offset=".39" stop-color="#88efe9" stop-opacity=".75"/><stop offset="1" stop-color="#88efe9" stop-opacity="0"/></radialGradient>
+<radialGradient id="dg-petal"><stop stop-color="#edbbeb"/><stop offset=".39" stop-color="#edbbeb" stop-opacity=".75"/><stop offset="1" stop-color="#edbbeb" stop-opacity="0"/></radialGradient>
+<radialGradient id="dg-ice"><stop stop-color="#eefcfe"/><stop offset=".39" stop-color="#eefcfe" stop-opacity=".75"/><stop offset="1" stop-color="#eefcfe" stop-opacity="0"/></radialGradient>
+<radialGradient id="dg-lilac"><stop stop-color="#afa3ec"/><stop offset=".39" stop-color="#afa3ec" stop-opacity=".75"/><stop offset="1" stop-color="#afa3ec" stop-opacity="0"/></radialGradient>
+<radialGradient id="dg-water"><stop stop-color="#8ac5f2"/><stop offset=".39" stop-color="#8ac5f2" stop-opacity=".75"/><stop offset="1" stop-color="#8ac5f2" stop-opacity="0"/></radialGradient>
+<radialGradient id="dg-deep"><stop stop-color="#729aca"/><stop offset=".39" stop-color="#729aca" stop-opacity=".75"/><stop offset="1" stop-color="#729aca" stop-opacity="0"/></radialGradient>
+<radialGradient id="dg-plum"><stop stop-color="#8894d6"/><stop offset=".39" stop-color="#8894d6" stop-opacity=".75"/><stop offset="1" stop-color="#8894d6" stop-opacity="0"/></radialGradient>
+<radialGradient id="dg-depth" gradientUnits="userSpaceOnUse" cx="380" cy="305" r="237"><stop offset=".22" stop-color="white" stop-opacity=".038"/><stop offset=".51" stop-color="white" stop-opacity=".21"/><stop offset=".84" stop-color="white" stop-opacity=".85"/><stop offset="1" stop-color="white"/></radialGradient>
+<mask id="dg-fade" maskUnits="userSpaceOnUse" x="80" y="0" width="670" height="620"><rect width="800" height="640" fill="url(#dg-depth)"/></mask>
+<radialGradient id="dg-island"><stop offset=".57" stop-color="white"/><stop offset=".84" stop-color="white" stop-opacity=".64"/><stop offset="1" stop-color="white" stop-opacity="0"/></radialGradient>
+<mask id="dg-fill" maskUnits="userSpaceOnUse" x="0" y="0" width="800" height="640"><circle class="dg-tide" cx="380" cy="305" r="610" fill="url(#dg-island)"/></mask>
+<filter id="dg-b0" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="1.76"/></filter>
+<filter id="dg-b1" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="3.6"/></filter>
+<filter id="dg-b2" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="8"/></filter>
+<filter id="dg-b3" x="-40%" y="-40%" width="180%" height="180%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="15"/></filter>
+<filter id="dg-etch" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".81" numOctaves="2" seed="17"/><feColorMatrix values="2.2 0 0 0 -.56 2.2 0 0 0 -.56 2.2 0 0 0 -.56 0 0 0 0 1"/></filter>
+<rect id="dg-grain" x="88" y="76" width="608" height="482" filter="url(#dg-etch)"/>
+<mask id="dg-route" maskUnits="userSpaceOnUse" x="40" y="60" width="720" height="500">
+ <path d="M245 289 C95 382 75 461 260 426 C363 406 487 349 560 300 C689 216 691 154 556 174" class="dg-thread" filter="url(#dg-b2)" stroke="#fff" stroke-linecap="round" stroke-width="64" fill="none"/>
+</mask>
+
+</defs>
+<!-- The four faces condense behind the star, on the same paths as the dark mark. -->
+<g class="dg-halo"><circle r="1" transform="translate(380 305) rotate(-16) scale(142 122)" fill="url(#dg-water)" opacity="0.36"/><circle r="1" transform="translate(403 319) rotate(-35) scale(94 110)" fill="url(#dg-lilac)" opacity="0.3"/></g>
+<g class="dg-rim" filter="url(#dg-profile)" fill="none" stroke="url(#dg-ink)" stroke-width="5.8" stroke-linejoin="round" stroke-linecap="round">
+ <path class="dg-east" d="M394 230 C404 141 465 85 615 93 L499 243 C471 278 471 322 495 359 L597 533 C512 533 457 529 425 483 C395 435 397 349 449 308"/>
+ <path class="dg-west" d="M358 372 C357 488 285 533 210 533 L276 93 C408 88 439 211 240 336"/>
+</g>
+<g mask="url(#dg-fill)">
+ <g mask="url(#dg-fade)">
+  <g filter="url(#dg-profile)">
+  <use xlink:href="#dg-panes" fill="#5279a8" transform="translate(5 19)" opacity=".25" filter="url(#dg-b3)"/>
+  <use xlink:href="#dg-panes" fill="#5b799c" transform="translate(2 7)" opacity=".23" filter="url(#dg-b2)"/>
+  <use xlink:href="#dg-a" fill="url(#dg-north)"/>
+  <use xlink:href="#dg-b" fill="url(#dg-south)"/>
+  <use xlink:href="#dg-c" fill="url(#dg-wing)"/>
+  <use xlink:href="#dg-d" fill="url(#dg-foot)"/>
+  <g clip-path="url(#dg-silhouette)">
+   <circle r="1" transform="translate(288 137) rotate(12) scale(92 89)" fill="url(#dg-plum)" opacity="0.46"/>
+<circle r="1" transform="translate(303 175) rotate(-54) scale(134 49)" fill="url(#dg-ice)" opacity="0.6"/>
+<circle r="1" transform="translate(267 192) rotate(-68) scale(95 51)" fill="url(#dg-aqua)" opacity="0.36"/>
+<circle r="1" transform="translate(338 227) rotate(-56) scale(80 86)" fill="url(#dg-lilac)" opacity="0.58"/>
+<circle r="1" transform="translate(280 464) rotate(-47) scale(164 49)" fill="url(#dg-water)" opacity="0.7"/>
+<circle r="1" transform="translate(205 462) rotate(-26) scale(137 61)" fill="url(#dg-petal)" opacity="0.52"/>
+<circle r="1" transform="translate(310 501) rotate(-47) scale(123 39)" fill="url(#dg-ice)" opacity="0.61"/>
+<circle r="1" transform="translate(442 110) rotate(-32) scale(151 62)" fill="url(#dg-ice)" opacity="0.69"/>
+<circle r="1" transform="translate(498 138) rotate(-46) scale(137 46)" fill="url(#dg-aqua)" opacity="0.32"/>
+<circle r="1" transform="translate(547 177) rotate(-41) scale(131 35)" fill="url(#dg-plum)" opacity="0.56"/>
+<circle r="1" transform="translate(490 479) rotate(29) scale(112 66)" fill="url(#dg-lilac)" opacity="0.42"/>
+<circle r="1" transform="translate(552 460) rotate(63) scale(122 48)" fill="url(#dg-water)" opacity="0.78"/>
+<circle r="1" transform="translate(506 520) rotate(-22) scale(72 46)" fill="url(#dg-petal)" opacity="0.63"/>
+   <g class="dg-current">
+    <circle r="1" transform="translate(306 146) rotate(-54) scale(90 23)" fill="url(#dg-ice)" opacity="0.58"/>
+<circle r="1" transform="translate(293 214) rotate(-57) scale(125 26)" fill="url(#dg-ice)" opacity="0.56"/>
+<circle r="1" transform="translate(322 222) rotate(-57) scale(128 21)" fill="url(#dg-deep)" opacity="0.5"/>
+<circle r="1" transform="translate(257 414) rotate(-44) scale(131 28)" fill="url(#dg-ice)" opacity="0.61"/>
+<circle r="1" transform="translate(273 467) rotate(-52) scale(82 22)" fill="url(#dg-ice)" opacity="0.55"/>
+<circle r="1" transform="translate(464 152) rotate(-31) scale(128 49)" fill="url(#dg-water)" opacity="0.71"/>
+<circle r="1" transform="translate(550 110) rotate(-30) scale(118 24)" fill="url(#dg-ice)" opacity="0.69"/>
+<circle r="1" transform="translate(511 443) rotate(37) scale(145 24)" fill="url(#dg-ice)" opacity="0.52"/>
+<circle r="1" transform="translate(486 481) rotate(55) scale(117 22)" fill="url(#dg-deep)" opacity="0.31"/>
+<circle r="1" transform="translate(537 506) rotate(-45) scale(83 26)" fill="url(#dg-ice)" opacity="0.67"/>
+   </g>
+   <g class="dg-ripple" stroke="#edffff" fill="none" filter="url(#dg-b1)" stroke-width="7" opacity=".43">
+    <path d="M240 233 Q328 172 297 55M173 463 Q325 548 363 385M395 185 Q505 132 611 110M422 461 Q512 434 533 552"/>
+   </g>
+   <use xlink:href="#dg-panes" fill="none" stroke="#7b9ecf" stroke-width="22" filter="url(#dg-b2)" opacity=".29"/>
+   <use xlink:href="#dg-panes" fill="none" stroke="#ddfaff" stroke-width="8" opacity=".43"/>
+   <g opacity=".846"><g class="dg-sweep"><use xlink:href="#dg-river"/><g class="dg-undertow"><use xlink:href="#dg-lake"/></g></g></g>
+
+  </g>
+  <use xlink:href="#dg-panes" stroke="url(#dg-rim)" stroke-width="2.7" fill="none" opacity=".31" stroke-linejoin="round"/>
+  </g>
+  <g clip-path="url(#dg-silhouette)">
+    <g opacity=".63" class="dg-current" fill="url(#dg-ice)">
+      <ellipse rx="64" ry="11" transform="translate(313 130) rotate(-43)"/>
+      <ellipse rx="46" ry="7" transform="translate(267 512) rotate(-29)"/>
+      <ellipse rx="80" ry="10" transform="translate(521 115) rotate(-20)"/>
+      <ellipse rx="58" ry="11" transform="translate(532 488) rotate(53)"/>
+    </g>
+    <use xlink:href="#dg-grain" opacity=".098"/></g>
+ </g>
+  <path mask="url(#dg-lip-fade)" d="M237 338 C442 211 410 85 274 90 L237 338Z M237 338 Q263 322 284 305 C308 308 345 319 350 330 C357 343 359 375 358 400 C358 494 285 533 207 536Z M480 305 Q478 274 501 244 L620 90 C446 80 393 151 395 230 Q394 274 405 283 C417 293 451 301 480 305Z M480 305 Q479 333 497 359 L601 536 C512 536 457 531 423 484 C392 437 396 350 461 305Z" stroke="url(#dg-lip)" stroke-width="0.74" fill="none" opacity="0.435" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+</g>
+<!-- The star only changes transmission, never position or scale. -->
+<g class="dg-star">
+ <use xlink:href="#dg-star" fill="#f9fcff" stroke="#f9fcff" stroke-width="14" opacity=".61" filter="url(#dg-b2)"/>
+ <use xlink:href="#dg-star" fill="#6e8ab9" opacity=".30" filter="url(#dg-b2)" transform="translate(5 10)"/>
+ <use xlink:href="#dg-star" fill="url(#dg-crystal)" filter="url(#dg-b2)" opacity=".48"/>
+ <g filter="url(#dg-soft)">
+  <g clip-path="url(#dg-core)">
+   <use xlink:href="#dg-star" fill="url(#dg-crystal)"/>
+   <circle r="1" transform="translate(360 331) rotate(0) scale(58 45)" fill="url(#dg-lilac)" opacity="0.61"/>
+<circle r="1" transform="translate(384 276) rotate(-39) scale(60 26)" fill="url(#dg-aqua)" opacity="0.5"/>
+   <g class="dg-drift"><circle r="1" transform="translate(362 289) rotate(-35) scale(68 26)" fill="url(#dg-water)" opacity="0.52"/>
+<circle r="1" transform="translate(399 312) rotate(-27) scale(67 16)" fill="url(#dg-petal)" opacity="0.55"/>
+<circle r="1" transform="translate(402 335) rotate(-41) scale(61 25)" fill="url(#dg-aqua)" opacity="0.55"/></g>
+   <g opacity=".61"><g class="dg-sweep"><use xlink:href="#dg-river"/><g class="dg-undertow"><use xlink:href="#dg-lake"/></g></g></g>
+   <use xlink:href="#dg-star" fill="none" stroke="#e6fafa" stroke-width="8" opacity=".48"/>
+  </g>
+ </g>
+ <g clip-path="url(#dg-core)">
+   <g class="dg-drift"><ellipse rx="54" ry="9" transform="translate(389 315) rotate(-25)" fill="url(#dg-ice)" opacity=".31"/></g>
+   <use xlink:href="#dg-grain" opacity=".10"/></g>
+</g>
+<g mask="url(#dg-route)">
+ <use xlink:href="#dg-orbit" transform="translate(1 5)" stroke="#8d9cc1" stroke-width="3" fill="#5c75a4" opacity=".23" filter="url(#dg-b1)"/>
+ <use xlink:href="#dg-orbit" stroke="url(#dg-air)" fill="url(#dg-air)" stroke-width="2.9" opacity=".87" filter="url(#dg-b0)"/>
+ <g clip-path="url(#dg-ring)">
+   <g class="dg-current"><circle r="1" transform="translate(156 420) rotate(9) scale(46 24)" fill="url(#dg-ice)" opacity="0.45"/>
+<circle r="1" transform="translate(202 433) rotate(-23) scale(78 27)" fill="url(#dg-lilac)" opacity="0.54"/>
+<circle r="1" transform="translate(643 236) rotate(-31) scale(71 25)" fill="url(#dg-water)" opacity="0.69"/></g>
+   <g opacity=".71"><g class="dg-sweep"><use xlink:href="#dg-river"/><g class="dg-undertow"><use xlink:href="#dg-lake"/></g></g></g><use xlink:href="#dg-grain" opacity=".086"/>
+ </g>
+ <use xlink:href="#dg-orbit" stroke="#eaf6ff" stroke-width="2" fill="none" opacity=".25" filter="url(#dg-b0)"/>
+</g>
+<g class="dg-trail" fill="none" clip-path="url(#dg-ring)" stroke-linecap="round">
+ <path class="dg-head" d="M245 289 C95 382 75 461 260 426 C363 406 487 349 560 300 C689 216 691 154 556 174" stroke="url(#dg-ink)" stroke-width="7" stroke-dasharray="140 1650" filter="url(#dg-b1)"/>
+ <path class="dg-head" d="M245 289 C95 382 75 461 260 426 C363 406 487 349 560 300 C689 216 691 154 556 174" stroke="#e8ffff" stroke-width="2.7" stroke-dasharray="91 1740"/>
+</g>
+</svg>
 </div>
     <div id="root"></div>
     <script>
@@ -378,7 +716,11 @@
         // Keep a bounded exit even if the browser suppresses CSS animations.
         setTimeout(() => {
           splash.classList.add('hidden');
-          setTimeout(() => splash.remove(), reduced ? 0 : 500);
+          splash.dispatchEvent(new Event('koog:reveal'));
+          setTimeout(() => {
+            splash.remove();
+            document.getElementById('launch-canvas')?.remove();
+          }, reduced ? 0 : 500);
         }, reduced ? 350 : 1667);
 
         // Only identity callbacks need the editor's third-party widget on the public site.
