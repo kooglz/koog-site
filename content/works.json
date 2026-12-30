@@ -1,6 +1,14 @@
 {
   "hero_images": [
     {
+      "image": "/works/yun-26/yunmiemie-cover.webp",
+      "alt": "云咩咩",
+      "alt_en": "Yunmiemie",
+      "project_id": "yunmiemie",
+      "description": "一对卷角，十二款心情造型。为其中五只设计了不同的眼神和手势，做成三维动画。",
+      "description_en": "One pair of curled horns inspired twelve art toys. Five come to life in 3D animation."
+    },
+    {
       "image": "/works/koi-26/spring-koi-cover.webp",
       "alt": "锦鳞迎春",
       "alt_en": "Spring Koi Lanterns",
@@ -142,20 +150,111 @@
       "year": "2026",
       "client": "KOOG DESIGN · 自主创作",
       "client_en": "KOOG DESIGN · Independent project",
+      "id": "yunmiemie",
+      "title": "云咩咩",
+      "title_en": "Yunmiemie",
+      "category": "角色 IP / 3D 潮玩",
+      "category_en": "Character Design / Art Toys",
+      "description": "云咩咩是 KOOG 原创的潮玩 IP。我们在 Blender 里搭建三维模型，以十二款心情造型为基础，完成系列海报、盲盒包装提案和五只角色的动画。",
+      "description_en": "Yunmiemie is an original KOOG art toy. We modelled the character in Blender, developed twelve variations and created a poster series, blind-box packaging concepts and animations for five characters.",
+      "detail_content": {
+        "show_cover": false,
+        "full_desc": "### 从三套造型里定下卷角\n\n长角和短角都试过一轮。把腿收短之后，我们将奶云垂耳、麦芽回角和芝麻折耳三套方案放到同一款盲盒上比较。缩到包装正面的尺寸，麦芽回角最好认。向内卷的两只角，和额前那撮卷毛正好组成三个圈。后来设计橘子帽和长耳头套时，帽檐都绕开了这三个圈。\n\n### 白模修形与材质测试\n\n第一版模型转到侧面，眼睛下方多了一道阴影。我们先关掉材质，用侧光检查白模，把眼窝到脸颊的曲面修顺，再从正面和左右两侧检查视线。\n\n小雨点用同一个造型做了毛绒和搪胶两版。毛绒版用长短不一的卷毛勾出轮廓。换成搪胶后，脸颊上的反光更明显，我们把泪珠的高光收窄，让人一眼看出泪珠贴在脸上。\n\n### 系列海报与盲盒包装\n\n晴天橘和小雨点的双人海报用橙黄、浅蓝分出冷暖，圆体大字藏在帽子和羊角后面。十二款心情造型分成两张海报，每张六只。并排时统一比例，把眼神、手势和服装的区别留给人细看。盲盒提案则让单只角色占满正面，侧边排系列名和小图形。\n\n### 五只角色的动作设计\n\n晴天橘的招手分成三拍。眼睛先看向一侧，头跟着转，最后才抬起手。海盐泡泡两手交替划动，黑莓糖收起小蹄掩嘴笑，星桃汽水抬手捧脸，小雨点低头擦泪。每只角色都在三维模型上单独调整视线和关节动作，逐帧渲染后合成首页轮播。",
+        "full_desc_en": "### Choosing the curled horns\n\nWe tried long and short horns, shortened the legs and compared three designs on the same blind box. At packaging scale, Malt Curls stood out from Droopy Ears and Folded Ear. Its two inward curls and forelock form three small spirals. We shaped the tangerine beret and long-eared hood around them.\n\n### Sculpting and material tests\n\nThe first model cast a shadow under the eyes in profile. We used side lighting on an unpainted model to smooth the transition from the eye sockets to the cheeks, then checked the gaze from the front and both sides.\n\nWe rendered Raindrop in plush and vinyl using the same model. Curls of different lengths define the plush silhouette. On the more reflective vinyl cheeks, a narrower highlight gives each tear a distinct edge.\n\n### Posters and blind-box packaging\n\nThe duo poster pairs warm orange with pale blue and tucks the rounded lettering behind the hat and horns. Two posters show six characters each at a consistent scale, making the expressions, gestures and outfits easy to compare. Each box concept features a large portrait on the front with the series name and smaller graphics on the side.\n\n### Animating five characters\n\nSunny Tangerine waves in three beats. The eyes shift first, then the head turns and a hoof rises. Sea Salt Bubbles paddles, Blackberry Candy covers a grin, Star Peach Soda cups both cheeks and Raindrop looks down to wipe a tear. We animated each character’s gaze and joints on its 3D model, then rendered the frames for the homepage carousel.",
+        "images": [
+          {
+            "url": "/works/yun-26/sun-and-rain.webp",
+            "alt": "戴橘子贝雷帽的晴天橘和穿黄色雨披的小雨点，一晴一雨",
+            "alt_en": "Sunny Tangerine in a citrus beret and Raindrop in a yellow rain cape",
+            "width": 1680,
+            "height": 1440
+          },
+          {
+            "url": "/works/yun-26/looks-a.webp",
+            "alt": "甜牛奶、晴天橘、薰衣草、小雨点、黑莓糖和抹茶奶盖",
+            "alt_en": "Sweet Milk, Sunny Tangerine, Lavender, Raindrop, Blackberry Candy and Matcha Cream",
+            "width": 1500,
+            "height": 2000
+          },
+          {
+            "url": "/works/yun-26/looks-b.webp",
+            "alt": "星桃汽水、海盐泡泡、樱花牛乳、辣椒糖、葡萄软糖和焦糖拿铁",
+            "alt_en": "Star Peach Soda, Sea Salt Bubbles, Sakura Milk, Chilli Candy, Grape Jelly and Caramel Latte",
+            "width": 1500,
+            "height": 2000
+          },
+          {
+            "url": "/works/yun-26/guest-looks.webp",
+            "alt": "联名概念款「抱星入梦」和「森林捉迷藏」",
+            "alt_en": "Starry Dreams and Forest Hide-and-Seek, two crossover concepts",
+            "width": 1680,
+            "height": 1440,
+            "caption": "两款联名概念分别把星星放在胸前、长耳朵移到头顶，给麦芽回角留出完整的轮廓。",
+            "caption_en": "The two crossover concepts place the star at chest level and the long ears on top of the head to keep the curled horns in view."
+          },
+          {
+            "url": "/works/yun-26/rain-materials.webp",
+            "alt": "小雨点的毛绒版与搪胶版",
+            "alt_en": "Raindrop in plush and vinyl",
+            "width": 1500,
+            "height": 1240
+          },
+          {
+            "url": "/works/yun-26/early-models.webp",
+            "alt": "云咩咩短脚造型的三套初稿和盲盒包装概念",
+            "alt_en": "Three early studies for the short-legged silhouette, shown with a packaging concept",
+            "width": 1672,
+            "height": 941,
+            "caption": "短脚羊的三套提案。左起为奶云垂耳、麦芽回角、芝麻折耳。中间这一只成了全系列的母版。",
+            "caption_en": "Three early studies, from left to right. Droopy Ears, Malt Curls and Folded Ear. The middle design became the basis for the collection."
+          },
+          {
+            "url": "/works/yun-26/malt-curls.webp",
+            "alt": "麦芽回角的正面与侧面，蜜糖色羊角、卷绒和灯芯绒背带裤",
+            "alt_en": "Malt Curls from two angles, with honey-coloured horns, curly fleece and corduroy overalls",
+            "width": 1600,
+            "height": 1455
+          },
+          {
+            "url": "/works/yun-26/cheek-study.webp",
+            "alt": "麦芽回角和晴天橘的脸颊白模、上色与侧光测试",
+            "alt_en": "Unpainted and colour studies of the cheeks under side lighting",
+            "width": 1540,
+            "height": 1424,
+            "caption": "先去掉颜色，转到侧光下看眼窝和脸颊的衔接。下排放大了眼睛下方最容易出现硬阴影的位置。",
+            "caption_en": "Side lighting on the unpainted faces reveals the curve below each eye. The bottom row shows the area most prone to a hard shadow."
+          },
+          {
+            "url": "/works/yun-26/sea-salt.webp",
+            "alt": "海盐泡泡的三个角度，眼睛和脸颊的细节",
+            "alt_en": "Three views of Sea Salt Bubbles with close-ups of the eyes and cheeks",
+            "width": 1600,
+            "height": 990
+          }
+        ]
+      },
+      "image": "/works/yun-26/yunmiemie-cover.webp",
+      "independent": true,
+      "discipline": "character"
+    },
+    {
+      "year": "2026",
+      "client": "KOOG DESIGN · 自主创作",
+      "client_en": "KOOG DESIGN · Independent project",
       "id": "spring-koi",
       "title": "锦鳞迎春",
       "title_en": "Spring Koi Lanterns",
       "category": "节日插画 / 元宵鱼灯",
       "category_en": "Illustration / Lantern Festival",
-      "description": "蝶尾龙睛一转身，三盏鱼灯也跟着游了过来。",
-      "description_en": "The butterfly-tailed goldfish turns, and three more lanterns follow.",
+      "description": "以元宵鱼灯为原型，设计四款锦鲤造型，绘制单幅海报、合游主画面与局部纹样图，并制作游动动画。",
+      "description_en": "We designed four fish lanterns for the Lantern Festival, illustrated individual posters and a group composition, and animated the fish in motion.",
       "detail_content": {
         "show_cover": false,
         "video": "/films/spring-koi-52f20d1f5fcb.mp4",
         "video_aspect": "9:16",
         "video_duration": "01:12",
-        "full_desc": "### 鱼灯怎么拐弯？\n\n第一稿的鱼肚子圆滚滚的。我把尾巴根儿收细，让鱼身弯过来。正面看，蝶尾龙睛的长尾一展开，像一双蝴蝶翅膀。等它转过身，鱼鳍下的小穗子才慢悠悠地跟上。\n\n### 把星光画进鱼鳞里\n\n粉梅游鲤身上，桃花粉挨着薄荷青，再压一笔深蓝，粉色就亮了。青锦鱼灯藏着团花，月纹锦鲤披着一弯弯小月亮。顺着鱼鳞一排排点下去，小白点游到尾巴上，绕成了一朵云。",
-        "full_desc_en": "### How does a fish lantern turn?\n\nMy first sketch had a perfectly round belly. I narrowed the base of the tail so the fish could bend into a turn. Seen head-on, the telescope goldfish spreads its tail like a pair of butterfly wings. The little tassels under its fins trail behind.\n\n### Starlight on the scales\n\nA stroke of deep blue brings out the peach pink against the mint green of the Plum Blossom Carp. The Jade Lantern carries a floral medallion, and the Moon Carp wears rows of little crescents. I followed the scales with white dots, curling them into a cloud at the tail.",
+        "full_desc": "第一稿的鱼腹很圆，转弯时显得僵。我们收窄尾根，把蝶尾龙睛的两片长鳍向外打开。合游海报里，另外三尾鱼顺着尾鳍的弧线游向不同方向，四个轮廓各自留出空隙。\n\n单幅海报把视线拉近。粉梅游鲤用深蓝衬出桃粉和薄荷青，青锦鱼灯与月纹锦鲤分别把团花和弯月嵌进鳞片。做动效时，鱼身先转，尾鳍随后舒展，细穗最后才摆回来。",
+        "full_desc_en": "Our first fish had a round belly that made its turns look stiff. We narrowed the base of the tail and opened the butterfly goldfish’s long fins. In the group poster, the other fish follow those curves in different directions, leaving space between the silhouettes.\n\nThe individual posters bring the scale patterns closer. Deep blue sets off pink and mint on one fish, while flowers and crescents distinguish two others. In motion, the body leads the turn, the tail opens and the tassels swing back last.",
         "images": [
           {
             "url": "/works/koi-26/quartet.webp",
@@ -235,11 +334,11 @@
       "title_en": "Warm Snow Town",
       "category": "角色设计 / 3D",
       "category_en": "3D Character Design",
-      "description": "我们为暖雪镇设计了 13 只小羊和 10 位圣诞伙伴。",
-      "description_en": "We created 13 sheep and 10 Christmas friends for Warm Snow Town.",
+      "description": "为暖雪镇建立一套三维角色设定，完成 13 只小羊、10 位圣诞伙伴的造型设计，以及主角转面图、表情表和群像海报。",
+      "description_en": "For Warm Snow Town, we designed 13 sheep and 10 Christmas companions in 3D, with a turnaround and expression sheet for the lead, and a poster for the full cast.",
       "detail_content": {
-        "full_desc": "### 一群小羊里，怎么找到主角？\n\n找戴蓝帽子的喜喜。它的羊毛从粉色渐变到橘色，身上绕着一圈彩灯，转过身也认得出来。\n\n### 画插画、做动画时，怎么保持同一个样子？\n\n我们画出喜喜的正面、侧面和背面，还整理了常用表情。换动作时，帽子歪向哪边、铃铛挂多高，都有图可对照。",
-        "full_desc_en": "### How do you spot the lead sheep?\n\nLook for Xixi’s blue hat. The pink fleece fades to orange, and a string of lights wraps all the way around, so you can spot Xixi even from behind.\n\n### How do the characters stay consistent in print and animation?\n\nWe drew Xixi from the front, side and back, along with a sheet of expressions. Artists can check details like the tilt of the hat and the height of the bell in each pose.",
+        "full_desc": "二十多个角色围住雪橇，最容易被遮住的是衣服。我们把主角喜喜的识别点移到头顶，用蓝帽子衬出粉橘渐变的卷毛，再用一圈小彩灯勾出身体。即使前排挡住半个身子，仍能从人群里找到它。\n\n转面图把帽子的倾角、铃铛的位置和背面的毛色交代清楚。再把常用表情排成一组，给后续插画和动作设计留下一份可以直接对照的造型稿。",
+        "full_desc_en": "With more than twenty characters gathered around a sleigh, costumes easily disappear behind the front row. We gave Xixi a blue hat against pink and orange curls, then traced the body with coloured lights. The hat remains visible even when the body is partly hidden.\n\nFront, side and back views record the hat angle, bell position and changes in coat colour. A separate set of expressions gives illustrators and animators a consistent reference.",
         "images": [
           {
             "url": "/works/editions-26/warm-snow-01.webp",
@@ -284,15 +383,15 @@
       "title_en": "Six Rams in Spring",
       "category": "角色设计 / 新春礼品",
       "category_en": "Character Design & New Year Gifts",
-      "description": "六只小羊各穿一种花纹，结伴跑上新春礼盒。",
-      "description_en": "Six rams carry six patterns onto red envelopes, tea tins and pastry boxes.",
+      "description": "为新春礼品设计六款生肖羊和配套纹样，将角色延展到红包、贺卡盒、糕点礼盒、手提袋、茶罐和糖盒。",
+      "description_en": "We designed six zodiac rams and matching patterns for red envelopes, greeting card boxes, pastry boxes, bags, tea tins and candy boxes.",
       "detail_content": {
         "show_cover": false,
         "video": "/films/six-rams-v17-c0c86cc0f48c.mp4",
         "video_aspect": "9:16",
         "video_duration": "00:48",
-        "full_desc": "### 只看尾巴，能认出是哪只羊吗？\n\n桃粉羊的尾巴像一朵小花，橘红羊的像一片叶子。六只羊都有圆滚滚的身子和小小的蹄子。我们把区别藏在眼神、铃铛和尾巴里。\n\n### 羊身上的花纹从哪儿来？\n\n桃粉羊配钱币纹，湖蓝羊配菱格纹，橘红羊配海棠纹。藤紫、青绿和明黄三只，分别穿上鱼鳞纹、回纹和如意云纹。把六只羊排在一起，再各挑一只，分别印上红包、贺卡盒、糕点礼盒、手提袋、茶罐和糖盒。",
-        "full_desc_en": "### Can you tell them apart by their tails?\n\nThe peach ram has a little flower for a tail. The orange one has a leaf. All six have round bodies and tiny hooves, so we gave each a distinct expression, bell and tail.\n\n### What patterns do they wear?\n\nCoins for peach, diamonds for blue and crabapple blossoms for orange. The purple, green and yellow rams wear fish scales, a key fret and auspicious clouds. Each ram also has a place of its own on an envelope, a card box, a pastry box, a gift bag, a tea tin or a candy box.",
+        "full_desc": "六只羊共用圆身、小蹄和一条上扬的背线。桃粉羊配钱币纹，湖蓝羊配菱格纹，橘红羊配海棠纹。把色彩拿掉，花瓣形和叶片形的尾巴也能帮人分清角色。\n\n礼盒主画面把六只羊排成一组，单个包装则选一只做主角。茶罐上的字沿罐身排成弧线，红包把祝词放在羊角上方，给细长的画幅留出阅读顺序。",
+        "full_desc_en": "The six rams share round bodies, small hooves and an upward curve along the back. Coin, diamond and crabapple motifs distinguish the pink, blue and orange designs. Petal and leaf tails keep them distinct even without colour.\n\nThe gift collection brings the cast together, while each individual pack features a single ram. Type follows the curve of the tea tin. On narrow red envelopes, the greeting sits just above the horns.",
         "images": [
           {
             "url": "/works/dingwei-26/six-rams-gifts.webp",
@@ -358,11 +457,11 @@
       "title_en": "Nine Sons of the Dragon",
       "category": "神话插画",
       "category_en": "Mythological Illustration",
-      "description": "把九位龙子各自的故事，画进它们随身的器物里。",
-      "description_en": "Each of the nine dragon sons comes with an object that tells his story.",
+      "description": "围绕「龙生九子」绘制九款神话角色，完成单体造型、器物配对、角色图鉴与群像海报。",
+      "description_en": "We illustrated the nine sons of the dragon, pairing each character with a distinctive object for a visual guide and a group poster.",
       "detail_content": {
-        "full_desc": "### 怎么让人记住九位龙子？\n\n囚牛爱音乐，我们让它拉起琴。蒲牢趴在钟上，赑屃背起石碑。看动作和手边的器物，就能把它们分清。\n\n### 单独用一只，也能看出是同一套吗？\n\n九只都用深色线条勾边，鬃毛卷成云纹。整组可做一张图鉴，单只配上名字，就能做成一套收藏卡。",
-        "full_desc_en": "### What makes each dragon memorable?\n\nQiuniu plays a bowed instrument, Pulao perches on a bell and Bixi carries a stone tablet. Each pose gives a clue to the dragon’s story.\n\n### How could the series work on individual cards?\n\nDark outlines and cloud-shaped curls tie the nine dragons together. They can share an illustrated guide or appear one by one on collectible cards.",
+        "full_desc": "角色的姿势从器物开始定。囚牛拉琴，前爪要顺着琴弓打开。蒲牢伏在钟上，身体贴着钟沿弯下去。赑屃背负石碑，重心压低，四肢向外撑开。\n\n图鉴把九种姿态分格排开，方便看清轮廓。海报则借石碑和钟的高低差把角色叠成一组，沿用同样的深色勾线和云卷鬃毛，让繁密的细节有序地连在一起。",
+        "full_desc_en": "Each pose began with an object. Qiuniu reaches along a bow to play a stringed instrument. Pulao curves around the rim of a bell. Bixi braces its legs beneath a stone tablet.\n\nThe guide gives each silhouette its own space. On the poster, the different heights of the tablet and bell help stack the figures into one composition. Dark outlines and cloud-shaped manes tie the intricate details together.",
         "images": [
           {
             "url": "/works/editions-26/dragon-collection.webp",
@@ -386,14 +485,14 @@
       "title_en": "Black Rams · Eight New Year Wishes",
       "category": "民俗插画 / 红包封面",
       "category_en": "Folk Illustration & Digital Red Envelopes",
-      "description": "黑羊驮着福字葫芦跃进团花，八句新春祝福各有一个动作。",
-      "description_en": "A ram leaps into a floral medallion with a lucky gourd. Each wish has its own gesture.",
+      "description": "以黑羊为主角，设计八张新春祝福海报，并将每一款改编成三秒钟的微信红包封面动画。",
+      "description_en": "We designed eight New Year posters around a black ram and adapted each into a three-second animation for WeChat red envelopes.",
       "detail_content": {
         "show_cover": false,
         "video": "/films/black-ram-cb2c530085a1.mp4",
         "video_aspect": "3:4",
-        "full_desc": "### 黑羊背上驮着什么？\n\n第一只驮着写了「福」的葫芦，四蹄腾空。到了「年年有余」，背上换成一尾跃出水面的锦鲤。画「团团圆圆」时，让羊扭过头，正好看见背上的一碗汤圆。\n\n### 八句祝福怎样放进一朵花里？\n\n每张海报取一句四字祝词，沿团花四角各放一个字。中间留给黑羊，身上的花、角上的彩纹和蹄尖都用亮色点出来。做成微信红包封面后，每句祝福有三秒钟，刚好让小羊迈步、回头，或一跃迎春。",
-        "full_desc_en": "### What is the ram carrying?\n\nThe first ram leaps with a gourd bearing the character for good fortune. For Abundance, a carp springs out of the waves on its back. In Together Again, the ram turns to look at a bowl of tangyuan, the round dumplings shared at family reunions.\n\n### How does a wish fit inside a flower?\n\nEach of the eight posters places the four characters of a wish around a floral medallion. A black ram takes the centre, with bright accents on its coat, horns and hooves. On WeChat red envelopes, each wish lasts three seconds, long enough for a step, a glance back or a leap into spring.",
+        "full_desc": "大面积的黑色先把羊的轮廓立住，再用鲜色点亮羊角、蹄尖和背上的纹样。八张海报沿用同一圈团花，四个字分守四角，中心的空间留给动作和驮物。\n\n做红包动效时，一句祝福只安排一个主要动作。「年年有余」把动势交给跃起的锦鲤，「团团圆圆」让羊回头看背上的汤圆。三秒里，画面里的字始终有固定的位置。",
+        "full_desc_en": "A solid black silhouette anchors each design. Bright accents pick out the horns, hooves and patterns on the back. The same floral border frames all eight posters, with the four characters of each wish set around the central action.\n\nEach animation has one main gesture. A carp leaps in Abundance. In Together Again, the ram looks back at a bowl of rice dumplings. The lettering stays in place throughout the three seconds.",
         "images": [
           {
             "url": "/works/dingwei-26/black-ram-01.webp",
@@ -468,13 +567,13 @@
       "collaboration": true,
       "category": "品牌插画 / 小红书短片",
       "category_en": "Brand Illustration / Xiaohongshu Film",
-      "description": "从一朵杭白菊，画到一只冬日礼盒。",
-      "description_en": "A winter gift box begins with a single chrysanthemum.",
+      "description": "为怡宝「四季团花」冬季主题绘制杭白菊纹样，将图案应用到礼盒、纸袋和信封贴上，并制作一支 65 秒的小红书短片。",
+      "description_en": "For C’estbon’s winter campaign, we drew a chrysanthemum motif, applied it to a box, bag and envelope seal, and produced a 65-second Xiaohongshu film.",
       "detail_content": {
         "show_cover": false,
         "video": "/films/winter-blooms-863e8c8c1eb7.mp4",
-        "full_desc": "### 花蕊的金色从哪儿来？\n\n玉白的花瓣配青绿的叶子，还差一点暖色。我们从杯里的菊花茶取了灵感，把浅金色点在花心和菱形边框上。\n\n### 短片里能看到什么？\n\n65 秒里，从画第一条线、试配色，到把团花印在信封贴、纸袋和礼盒上，能看到一朵花如何变成一套纸品。",
-        "full_desc_en": "### Where did the gold come from?\n\nThe ivory petals and jade leaves needed a touch of warmth. The colour of chrysanthemum tea inspired the fine gold accents on the flower and its diamond border.\n\n### What does the film show?\n\nIn 65 seconds, the drawing moves from a first line through colour tests to an envelope seal, a paper bag and a gift box.",
+        "full_desc": "杭白菊的花瓣细而密，缩成封口贴容易糊在一起。我们把花瓣归成几层，外圈用青绿叶片撑开轮廓，花心和菱形边框取了菊花茶的浅金色。\n\n短片从真实花朵的特写开始，接到线稿、配色和纸品展示。镜头从小小的信封贴移到整只纸袋和礼盒，同一朵团花在三种尺度上的变化就能看清。",
+        "full_desc_en": "The fine petals of a Hangzhou chrysanthemum can merge at the size of an envelope seal. We grouped them in layers, defined the outer shape with green leaves and took the pale gold of the centre and diamond border from chrysanthemum tea.\n\nThe film opens on a real bloom, then follows the drawing and colour studies through to the stationery. Moving from a small seal to a bag and box shows the same motif at three scales.",
         "images": [
           {
             "url": "/works/beijing-26/winter-bloom.webp",
@@ -510,11 +609,11 @@
       "title_en": "Good Things Roll In",
       "category": "包装设计 / 新春文创",
       "category_en": "Packaging & Gifts",
-      "description": "羊年礼盒里装着六款小包装，每款都送上一句新年祝福。",
-      "description_en": "Six little packs carry six New Year wishes inside a Year of the Sheep gift box.",
+      "description": "「好事卷卷来」是一套羊年礼盒包装设计，包含外盒、六款独立小包装和六款配套红包。",
+      "description_en": "Good Things Roll In is a Year of the Sheep packaging collection with an outer gift box, six individual packs and six matching red envelopes.",
       "detail_content": {
-        "full_desc": "### 为什么叫「好事卷卷来」？\n\n小羊的金角卷成一个圈，旁边的云朵也跟着打卷。我们把这道弧线从盒盖一直画到红包上。\n\n### 打开盒子，怎么挑一份送给朋友？\n\n招财、平安、如意等六种祝福各有自己的颜色和小羊。小包装和红包按颜色配成对，拆开送也各自完整。",
-        "full_desc_en": "### Where did the idea for the curls come from?\n\nThe golden horns curl into a spiral, and the clouds follow the same curve. We carried that line from the lid to the red envelopes.\n\n### How can the gifts be shared?\n\nEach wish, from prosperity to peace, has its own color and sheep. A matching envelope turns each small pack into a gift of its own.",
+        "full_desc": "先从羊角上取一段卷曲的弧线，沿着它画出云朵和尾巴。大红盒盖上，这条线把主角和品名围在一起。缩到小包装时，只保留一只羊和一句祝福，先让人看清「招财」或「如意」。\n\n打开礼盒，六种底色把不同祝福分开。每个红包都沿用对应小包装的配色和羊纹，拆开单独送人，也能配成完整的一对。",
+        "full_desc_en": "The curl of a horn inspired the clouds and tails. On the red lid, that curve frames the name and character. Each small pack gives a single ram and a short wish, such as prosperity or good fortune, room to stand out.\n\nInside the box, six background colours separate the wishes. Each envelope repeats the colour and motif of its matching pack, so the two still work as a pair when given separately.",
         "images": [
           {
             "url": "/works/editions-26/spring-box-opening.webp",
@@ -553,11 +652,11 @@
     {
       "title": "ORÉ3 珠宝品牌字标",
       "year": "2025",
-      "description": "为海外珐琅珠宝品牌 ORÉ3 设计字标，并适配电脑和手机上的店铺页面。",
+      "description": "为珐琅珠宝品牌 ORÉ3 定制拉丁字标，完成正色、反白和移动端小尺寸应用，并提出随盒卡片方案。",
       "client": "珠宝品牌 ORÉ3",
       "detail_content": {
-        "full_desc": "### 珠宝的细致感，怎么放进几个字母里？\n\n我们把 O 的上沿收得很细，左右两侧留得饱满。É 上方那一撇稍微加重，缩到手机页眉上也看得清。\n\n### 字标在店铺里怎么用？\n\n从[官网首页](https://ore3jewelry.com/)到[粉鲸吊坠商品页](https://ore3jewelry.com/products/whale-clownfish-enamel-pendant)，黑色字标都放在页眉正中，左右留给菜单和购物袋。我们还做了一版随盒卡片提案。页面和商品图来自 ORÉ3 官网。",
-        "full_desc_en": "### How does the lettering reflect the jewelry?\n\nThe O tapers to a fine line at the top, with fuller curves on the sides. A slightly heavier accent keeps the É legible in a small mobile header.\n\n### Where does the wordmark appear?\n\nOn the [homepage](https://ore3jewelry.com/) and [whale pendant page](https://ore3jewelry.com/products/whale-clownfish-enamel-pendant), the black wordmark sits between the menu and the shopping bag. We also proposed a box insert. Store and product images are from ORÉ3.",
+        "full_desc": "字标的粗细对比集中在 O 上。上沿收细，两侧留足分量，让弧线带出珐琅首饰的精巧感。缩到手机页眉时，É 上的重音符号容易消失，我们把这一笔单独加重。\n\n在[官网首页](https://ore3jewelry.com/)和[粉鲸吊坠商品页](https://ore3jewelry.com/products/whale-clownfish-enamel-pendant)上，字标居中，两侧留给菜单和购物袋。随盒卡片提案把海底插画放在正面，背面只留字标。页面与商品照片来自 ORÉ3 官网。",
+        "full_desc_en": "The O carries the strongest contrast, with a fine upper curve and fuller sides. At mobile header size the accent over the É nearly disappeared, so we gave that stroke extra weight.\n\nOn the [storefront](https://ore3jewelry.com/) and [whale pendant page](https://ore3jewelry.com/products/whale-clownfish-enamel-pendant), the mark sits between the menu and shopping bag. The proposed insert pairs an underwater illustration on the front with the wordmark alone on the back. Store pages and product photography are from ORÉ3.",
         "images": [
           {
             "url": "/works/editions-26/ore3-signature.webp",
@@ -602,7 +701,7 @@
       "title_en": "ORÉ3 · Jewelry Wordmark",
       "category_en": "Brand Identity / E-commerce",
       "client_en": "ORÉ3 Jewelry",
-      "description_en": "We designed the ORÉ3 wordmark for the enamel jewelry brand’s online store.",
+      "description_en": "We drew a custom wordmark for ORÉ3 enamel jewelry, with positive, reversed and small-screen versions, and proposed a box insert.",
       "discipline": "branding",
       "collaboration": true
     },
@@ -613,8 +712,8 @@
       "id": "happiness-market",
       "title": "2026 幸福城市论坛 · 幸福好物集",
       "title_en": "Happy Cities Forum 2026 · Happiness Market",
-      "description": "我们与新华社《瞭望东方周刊》合作，设计了幸福好物集主视觉和现场背板。",
-      "description_en": "We designed the market artwork and backdrop with Xinhua’s Oriental Outlook.",
+      "description": "与新华社《瞭望东方周刊》合作，为「幸福好物集」设计主视觉、宣传海报和开集背板，并提出入口及互动展陈方案。",
+      "description_en": "Working with Oriental Outlook at Xinhua News Agency, we designed the Happiness Market identity, poster and opening backdrop, and proposed an entrance and visitor installations.",
       "category": "主视觉设计 / 活动展陈",
       "category_en": "Visual Identity / Exhibition Design",
       "detail_content": {
@@ -710,8 +809,8 @@
             "caption_en": "Wish wall · Concept rendering"
           }
         ],
-        "full_desc": "### 为什么用购物袋做主角？\n\n逛市集，总想带一点这座城的记忆回家。我们在袋子里放进相机、书册和一颗爱心，把心跳线画成城市的天际线。\n\n### 从海报到现场，画面怎么排？\n\n海报上把「好物相逢，幸福开市！」排成两行。[开集现场](https://www.ccagm.org.cn/hang-ye-dong-tai/members-info/10456.html)的三面背板更宽，我们把购物袋和「幸福开市！」放在正中，两侧分开展示市集名称和主题。",
-        "full_desc_en": "### Why a shopping bag?\n\nWe wanted visitors to take a little of the city home. A camera, a book and a heart peek out of the bag. The heartbeat doubles as a skyline.\n\n### How did the poster translate to the event?\n\nThe poster stacks the greeting in two lines. On the [three-panel backdrop](https://www.ccagm.org.cn/hang-ye-dong-tai/members-info/10456.html), the bag and opening message take the center, with the market name and welcome on either side.",
+        "full_desc": "市集的主图形是一只购物袋。相机、书册和爱心从袋口露出来，心跳线连成城市天际线。海报把「好物相逢，幸福开市！」分成两行，旁边的立方体留给参展品牌。\n\n到了[开集现场](https://www.ccagm.org.cn/hang-ye-dong-tai/members-info/10456.html)，宽幅背板有两道折角。我们把购物袋和「幸福开市」留在正面，名称与口号分到两翼，合影时主画面仍然完整。入口、拍照墙和许愿墙的概念稿沿用同一组粉紫飘带和爱心轮廓。",
+        "full_desc_en": "A camera, a book and a heart peek out of the shopping bag at the centre of the identity. A heartbeat line becomes a skyline. The poster sets the slogan on two lines and gives exhibitors their own faces on the surrounding cubes.\n\nFor the [opening ceremony](https://www.ccagm.org.cn/hang-ye-dong-tai/members-info/10456.html), we kept the bag and opening message on the front panel of a folded backdrop. The name and slogan sit on the wings, keeping the central image intact in group photos. The entrance, photo wall and wish wall concepts repeat the pink and violet ribbons and heart motif.",
         "show_cover": false
       },
       "image": "/works/editions-26/happiness-market-cover.webp",
@@ -729,13 +828,13 @@
       "category_en": "Exhibition Identity / Event Graphics",
       "client": "哔哩哔哩 bilibili",
       "client_en": "bilibili",
-      "description": "为百联 ZX 造趣场的《镇魂街》十五周年「破界之焰」纪念展设计海报、门贴和证件。",
-      "description_en": "Posters, glass door graphics and passes for the 15th anniversary exhibition at Bailian ZX in Shanghai.",
+      "description": "为《镇魂街》十五周年「破界之焰」纪念展设计横竖版海报、入口门贴和两类现场证件。",
+      "description_en": "We designed landscape and portrait posters, entrance graphics and two types of passes for the 15th anniversary exhibition of Rakshasa Street.",
       "image": "/works/events/anniversary-cover.webp",
       "detail_content": {
         "show_cover": false,
-        "full_desc": "### 横竖两张海报怎么排？\n\n竖版把展名放在街景上方，人物从底部出场，烟花之间正好留给展期。换到商场横屏，左边放展讯，右边让人物并肩站开。\n\n### 在展厅入口能看到什么？\n\n我们把群像拆到几扇玻璃门上，让观众穿过画面走进展厅。嘉宾证和工作证沿用街景，用红、白两种字区分。\n\n[查看《镇魂街》动画官方现场回顾](https://www.bilibili.com/opus/1062008170926309413)",
-        "full_desc_en": "### How does the poster change on a wide display?\n\nOn the tall poster, fireworks frame the dates above the cast. The wider layout puts the title and dates on the left and gives the characters the full right side.\n\n### Where else does the artwork appear?\n\nWe split the cast across the glass doors so visitors could walk through the scene. Red and white lettering distinguish guest passes from staff badges.\n\n[See the official exhibition recap](https://www.bilibili.com/opus/1062008170926309413)",
+        "full_desc": "百联 ZX 造趣场的横屏够宽，角色可以在右侧并肩展开，左侧单独排展名、日期和地址。竖版海报把群像收在下方，展期放进烟火之间的空隙。\n\n在[展厅入口](https://www.bilibili.com/opus/1062008170926309413)，三组人物分布在玻璃门的左、中、右，门缝避开人物面部。嘉宾证与工作证共用暗红街景和墨色笔触，分别用红字和白字标明身份。",
+        "full_desc_en": "On the wide screens at Bailian ZX in Shanghai, the cast spreads across the right side, leaving the left for the title, dates and address. On the portrait poster, the characters gather at the foot of the page and the dates sit between bursts of light.\n\nAt the [exhibition entrance](https://www.bilibili.com/opus/1062008170926309413), three groups of figures span the glass doors, with their faces clear of the seams. Both passes use the same dark red streetscape and ink strokes, with red lettering for guests and white for staff.",
         "images": [
           {
             "url": "/works/events/anniversary-wide.webp",
@@ -782,9 +881,9 @@
       "client": "KOOG DESIGN · 原创IP",
       "year": "2026",
       "image": "/works/editions-26/tangtouya-ip-cover.webp",
-      "description": "从抱着咖啡打起精神，到张开翅膀给人拥抱，烫头鸭替你回消息。",
+      "description": "为原创角色烫头鸭设计聊天表情，围绕日常问候、打起精神、兴趣爱好和过冬场景画了四组插画。",
       "detail_content": {
-        "full_desc": "### 缩到聊天框里，怎么认出烫头鸭？\n\n我们保留一头黑卷毛、头顶三撮白毛和两团橙色腮红。哪怕只从门后探出半张脸，也能看出是它。\n\n### 一只鸭能画出多少种日常？\n\n我们按聊天时会遇到的情景来画。问候、道谢和拥抱放进「生活记」，拼豆、织毛线和观鸟另做了一套「兴趣班」。",
+        "full_desc": "聊天框里的表情只占很小一块，烫头鸭的头顶三撮卷毛、橙色腮红和扁嘴都用大色块和粗轮廓来画。躲在门后只露半张脸，卷毛和嘴角也要露出来。\n\n「生活记」里，翅膀合在胸前是道谢，两只鸭子靠在一起是拥抱。到了「兴趣班」，视线跟着道具走，拼豆时低头盯着格板，观鸟时眼睛越过望远镜，看向枝头。",
         "images": [
           {
             "url": "/works/ip-20261031/tangtouya-cover.jpg",
@@ -822,12 +921,12 @@
             "height": 1190
           }
         ],
-        "full_desc_en": "### What makes the duck easy to spot in a chat?\n\nBlack curls, three white tufts and bright orange cheeks give it away, even when only half a face peeks around a door.\n\n### How are the sticker sets organized?\n\nGreetings, thank-yous and hugs belong to the everyday set. A second collection follows the duck through bead crafts, knitting and birdwatching."
+        "full_desc_en": "At chat size, only a few features stand out. Bold outlines and blocks of colour define Tangtouya’s three curls, orange cheeks and flat bill. Even when the duck peeks round a door, the curls and the corner of its bill stay in view.\n\nIn the everyday set, folded wings say thank you and two ducks lean in for a hug. In the hobbies set, the gaze follows the props. The duck looks down at a bead board, then peers over its binoculars at a bird on a branch."
       },
       "title_en": "Tangtouya · Character Design",
       "category_en": "Character Design / Stickers",
       "client_en": "KOOG DESIGN · Original IP",
-      "description_en": "A coffee for a slow morning, a hug for a friend. These duck stickers say it for you.",
+      "description_en": "We designed four sticker sets for our original character Tangtouya, covering greetings, pick-me-ups, hobbies and winter days.",
       "independent": true,
       "discipline": "character"
     },
@@ -838,13 +937,13 @@
       "id": "twelve-rams",
       "title": "羊纹十二式",
       "title_en": "Twelve Ram Motifs",
-      "description": "我们画了十二款羊纹，有的适合铺满长条包装，有的刚好围成圆形封签。",
-      "description_en": "Twelve ram motifs range from a long running leap to a circular seal.",
+      "description": "这套生肖插画收录十二款羊纹，分别尝试横向展开、左右对称和首尾相接的构图，供包装选用。",
+      "description_en": "This collection of twelve zodiac motifs explores elongated, symmetrical and circular ram designs for packaging.",
       "category": "纹样设计 / 生肖插画",
       "category_en": "Pattern Design / Zodiac Illustration",
       "detail_content": {
-        "full_desc": "### 纹样怎么跟着羊的动作走？\n\n「赤云奔春」的四蹄向前后伸展，云纹也沿着羊背向后卷。「碧海卧波」的羊伏下来，水纹就贴着身体横向铺开。\n\n### 包装上怎么选图案？\n\n长条腰封可以用奔羊，让云纹顺着盒身延伸。圆形封签可以选「抱月团羊」，羊角、背和尾巴刚好连成一圈。",
-        "full_desc_en": "### How does the pattern follow the pose?\n\nClouds stream back along a running ram’s spine. On the resting ram, bands of water spread low and wide.\n\n### Which motifs would work on packaging?\n\nThe running ram fits a long paper band. For a circular seal, the curled ram’s horns, back and tail already form a ring.",
+        "full_desc": "羊身的长短和朝向决定了纹样的走向。「赤云奔春」把前后蹄拉开，云头顺着羊背向后卷。「碧海卧波」收起四蹄，几层浪纹沿着腹部横向铺开。\n\n长条腰封适合放奔羊，背上的卷云还可以沿盒身延伸。圆形封签则选「抱月团羊」，角尖、背脊和尾巴连成一圈，边缘不必再加一道外框。",
+        "full_desc_en": "The length and angle of each body guide the pattern. On the running red ram, the legs stretch apart and clouds curl back along the spine. The resting blue ram tucks its legs in, making room for waves to spread across its belly.\n\nThe running ram would suit a long paper band, with the clouds extending around the box. For a round seal, the curled ram’s horns, back and tail form a circle that needs no extra border.",
         "images": [
           {
             "url": "/works/editions-26/twelve-rams-gallop.webp",
@@ -908,9 +1007,9 @@
       "client": "KOOG DESIGN · 自主创作",
       "year": "2026",
       "image": "/works/editions-26/museum-showstoppers-cover.webp",
-      "description": "我们把博物馆里的器物画成了会走路、会做表情的角色。",
+      "description": "从中外博物馆的藏品取形，设计器物角色、馆藏对照图和表情插画。",
       "detail_content": {
-        "full_desc": "### 添了表情，怎么认出原来的藏品？\n\n先保留器物最有特点的外形。陶鹰鼎抬起一只脚，还是那副敦实的身板。妇好鸮尊睁大眼睛，刚好用上原来的圆眼纹。\n\n### 这些角色适合用在哪里？\n\n单幅配上藏品名，可以做成认识文物的小卡。把击鼓说唱俑的大笑单独拿出来，也适合做聊天表情。这组作品由 KOOG 独立创作，未经馆方委托。",
+        "full_desc": "陶鹰鼎抬起一只脚，背上的器口仍然清晰可见。妇好鸮尊原有的圆眼纹直接成了角色的眼睛。我们把动作放在器物轮廓之外，让最能辨认出处的细节留在原位。\n\n馆藏篇在每幅插画下分两行标出器物和藏馆，方便对照。表情篇把九个角色排在一起，同样大小的画幅里，击鼓说唱俑张嘴大笑，沉思罗汉垂眼静坐。\n\n本系列为 KOOG 自主创作，未经馆方委托。",
         "images": [
           {
             "url": "/works/ip-20261031/museum-cover.jpg",
@@ -969,12 +1068,12 @@
             "height": 1740
           }
         ],
-        "full_desc_en": "### How do the objects stay recognizable?\n\nThe eagle vessel keeps its sturdy shape as it lifts a foot. The owl vessel’s circular markings become a pair of wide eyes.\n\n### Where could the characters appear?\n\nEach portrait could be paired with its object name on a learning card. The laughing drummer could also make a chat sticker. KOOG developed this series independently of the museums."
+        "full_desc_en": "The earthenware eagle lifts a foot while the opening on its back stays in view. On the Fu Hao owl vessel, circular markings become wide eyes. We extended gestures beyond the silhouettes to keep the identifying features in place.\n\nEach collection portrait carries two lines of type naming the object and its museum. The expression sheets put nine characters at the same scale, from a drummer roaring with laughter to a seated arhat with downcast eyes.\n\nKOOG developed the series independently, without a museum commission."
       },
       "title_en": "Museum Showstoppers · Collection-Inspired Characters",
       "category_en": "Character Design / Museum Collections",
       "client_en": "KOOG DESIGN · Independent project",
-      "description_en": "Museum objects come to life in this independent character series.",
+      "description_en": "We turned objects from museum collections into a cast of characters, an illustrated guide and a series of expressions.",
       "independent": true,
       "discipline": "character"
     },
@@ -989,13 +1088,13 @@
       "category_en": "Event Graphics / Screens and Print",
       "client": "上海百联 ZX 造趣场",
       "client_en": "Bailian ZX Shanghai",
-      "description": "把夏日海滩主题延展到商场屏幕、小程序入口和一张可以带走的集章卡。",
-      "description_en": "A seaside theme for mall screens, a mini-program and a stamp card to take home.",
+      "description": "为上海百联 ZX 造趣场的暑期特别季延展海滩主题视觉，设计商场屏幕画面、小程序入口图和 A5 集章卡。",
+      "description_en": "We adapted the beach theme of Bailian ZX Shanghai’s Summer Festival for mall displays, a mini-program entry graphic and an A5 stamp card.",
       "image": "/works/events/zx-summer-cover.webp",
       "detail_content": {
         "show_cover": false,
-        "full_desc": "### 路过商场，最先要看清什么？\n\n横屏把日期和楼层放在中间，人物靠右。入口竖屏留更多空间给活动名，让人从走廊远处也能认出来。\n\n### 拿在手里的集章卡怎么排？\n\n正面写清参与规则，背面留出六个盖章的位置。海浪和蓝色标题从屏幕一路跟到纸上。",
-        "full_desc_en": "### What should be legible from the corridor?\n\nThe wide screen puts the date and location in the middle, with the character on the right. The vertical display gives the event name more space.\n\n### How does the card work?\n\nInstructions go on the front and six spaces for stamps on the back. The waves and blue lettering carry over from the displays.",
+        "full_desc": "横屏上，活动名、日期和楼层从左向右排开，人物靠右，为展讯留出整片蓝天。入口竖屏拉开标题与人物的高低差。小程序入口缩小后，活动名和角色仍占据画面的大半。\n\n集章卡把参与说明和盖章区分到正反两面。背面的六个章位留白，时间和地点集中在上方蓝色区域，海浪和标题沿用屏幕上的画法。",
+        "full_desc_en": "On the wide display, the festival name, dates and floor number run across the blue sky, with the character on the right. The entrance screen staggers the title and figure vertically. At mini-program size, the event name and character take priority.\n\nWe separated instructions from stamp spaces by using both sides of the card. Six spaces on the back sit below a blue band carrying the time and location. The waves and lettering echo the screen graphics.",
         "images": [
           {
             "url": "/works/events/zx-summer-display.webp",
@@ -1049,9 +1148,9 @@
       "client": "KOOG STUDIO · 自主研究",
       "year": "2025",
       "image": "/works/editions-26/1-cover.webp",
-      "description": "以传统鱼灯为原型，画出灯光透过层层鳞片的样子。",
+      "description": "围绕传统鱼灯的透光效果，完成单盏、双灯和七灯群像三种构图的节庆插画研究。",
       "detail_content": {
-        "full_desc": "### 怎样画出鱼灯的光？\n\n我们先用 AI 试了几种构图和配色，再分层调整每盏灯的位置。灯杆顶端最亮，越靠近鱼尾，鳞片透出的光就越柔。\n\n### 单盏和成组的画面怎么用？\n\n单盏能看清卷纹和半透明的鳞片，适合做节日小卡。七盏鱼灯高低错开，能在横幅上排成一支巡游队伍。",
+        "full_desc": "鱼腹靠近灯杆的位置留出一片暖白，沿着鱼身向外，鳞片逐层染上橙红或青绿。鳞缘比鳞心深，叠在一起的地方仍能分清每一片的弧度。\n\n单盏构图让背鳍上的卷纹和薄透的鱼尾完整展开。两盏并排时把尾鳍错开，七盏合在一幅里则让鱼头左右相向，几处亮光从上到下连成巡游的队伍。",
         "images": [
           {
             "url": "/works/work1.jpg",
@@ -1089,12 +1188,12 @@
             "height": 1200
           }
         ],
-        "full_desc_en": "### How did you create the glow?\n\nWe used AI to explore layouts and colors, then positioned each lantern on a separate layer. The light is strongest at the top of the pole and softens toward the tail.\n\n### How could the illustrations be used?\n\nA single lantern shows off the translucent scales on a greeting card. Seven lanterns at different heights can form a procession across a banner."
+        "full_desc_en": "A patch of warm white marks the point where the pole meets the belly. The scales gradually take on orange and red or jade green farther from the light. Darker rims keep the curves legible where the scales overlap.\n\nThe single studies give the curled dorsal markings and translucent tails room to unfold. In the pair, the tails sit at different heights. Across the seven-lantern composition, fish turn towards one another and pools of light lead the eye down the procession."
       },
       "title_en": "Fish Lanterns · Heritage Visual Study",
       "category_en": "AI Illustration / Folk Lanterns",
       "client_en": "KOOG STUDIO · Internal Research",
-      "description_en": "A study of how light shines through the scales of traditional fish lanterns.",
+      "description_en": "This illustration study explores the glow of traditional fish lanterns in three arrangements, from a single lantern to a pair and a group of seven.",
       "independent": true,
       "discipline": "illustration"
     },
@@ -1109,12 +1208,12 @@
       "client": "中国香港（地区）商会",
       "client_en": "Hong Kong Chamber of Commerce in China",
       "collaboration": true,
-      "description": "一艘小帆船沿着光带向前，串起同一天的分享会和交流会。",
-      "description_en": "A sailboat follows a ribbon of light across two event backdrops in Beijing.",
+      "description": "为在北京举行的京港分享会和交流会设计两款会场背板，以帆船和蓝紫色光带贯穿两场活动。",
+      "description_en": "We designed two stage backdrops for a Beijing–Hong Kong talk and exchange session in Beijing, linked by a sailboat and ribbons of blue and violet light.",
       "detail_content": {
         "show_cover": false,
-        "full_desc": "### 两场活动，画面怎么区分？\n\n分享会和交流会用同一片蓝紫色海面，分别排入场次名称和主办方标志。两块背板并排看，能一眼认出它们属于同一天的活动。\n\n### 为什么把帆船放在右下角？\n\n舞台中间留给讲话和合影的人。我们把长标题放在上方，帆船和光带沿画面两侧展开。\n\n[查看驻京办的活动现场照片](https://www.bjo.gov.hk/sc/press/activities/20260824.html)",
-        "full_desc_en": "### How do the two sessions fit together?\n\nThe talk and the exchange session share the same blue and violet harbour. The session titles and organisers’ marks change for each backdrop.\n\n### Why put the sailboat on the right?\n\nSpeakers and guests stand in the middle. We placed the long title high on the screen and carried the ribbons of light around the edges.\n\n[See the Beijing Office’s event photographs](https://www.bjo.gov.hk/en/press/activities/20260824.html)",
+        "full_desc": "两块背板都把长标题分成两行，白字落在上方较深的蓝紫色区域。光带从左下方贴着底边穿过，到了帆船所在的右侧才扬起，给台上发言和合影留出空间。\n\n分享会把两家主办方的标志分置左右上角。交流会只保留一处主办方标志，名称和日期紧跟标题下方，场次信息在[现场照片](https://www.bjo.gov.hk/sc/press/activities/20260824.html)里也便于辨认。",
+        "full_desc_en": "Both backdrops set the long title in two white lines against deep blue and violet. A ribbon of light traces the lower edge and rises beside the sailboat on the right, keeping the centre clear for speakers and group photographs.\n\nFor the talk, the two organisers’ marks occupy opposite upper corners. The exchange session has a single organiser, with its name and the date directly below the title. The session details remain legible in the [event photographs](https://www.bjo.gov.hk/en/press/activities/20260824.html).",
         "images": [
           {
             "url": "/works/beijing-26/dialogue-talk.webp",
@@ -1147,11 +1246,11 @@
       "title_en": "Christmas in a Flurry",
       "category": "角色设计 / 动态设计",
       "category_en": "Character Design & Motion",
-      "description": "十二只气球羊的圣诞合照，做成了横幅、竖版海报和六款手机壁纸。",
-      "description_en": "Twelve balloon sheep appear on a Christmas banner, poster and six phone wallpapers.",
+      "description": "为十二只气球羊设计圣诞合影，分别排成横幅、竖版海报，并延展出六款手机壁纸。",
+      "description_en": "We composed a Christmas group portrait of twelve balloon sheep for a banner and a poster, then adapted the cast for six phone wallpapers.",
       "detail_content": {
-        "full_desc": "### 这么多角色，先看哪一只？\n\n红色的番茄羊站在正中，蓝羊角正好伸到彩灯下。其他小羊从四面探出头，像是抢着挤进一张合照。\n\n### 横幅和竖版怎么换？\n\n横幅把队伍往两边铺开，竖版让小羊前后叠起来。两版都把中间那张笑脸留完整。",
-        "full_desc_en": "### Where does the eye land first?\n\nThe red sheep takes the center, with blue horns just below the lights. The others lean in from every edge as if trying to make it into the photo.\n\n### What changes between formats?\n\nThe sheep spread out across the banner and overlap in rows on the poster. The smile in the middle stays in full view.",
+        "full_desc": "红色番茄羊站在画面中央，一侧戴着圣诞帽，另一侧露出蓝色卷角。周围的小羊可以只露半张脸，正中的眼睛和笑脸则要留全，让密集的合照有一个清楚的焦点。\n\n横幅把羊群往两侧展开，竖海报让近处的羊从下沿探头。六张壁纸分成合影、水晶球和松林三组。水晶球上方特意留出一片红色或深蓝色的夜空，刚好容下手机时钟。",
+        "full_desc_en": "The red tomato sheep anchors the group, with blue horns peeking out on either side of its Christmas hat. Other faces can slip off the edges, while the eyes and smile at the centre stay fully visible.\n\nThe flock spreads sideways across the banner. On the poster, sheep in the foreground pop up from below. The six wallpapers come in three pairs featuring the whole flock, a snow globe and a Christmas tree. A stretch of red or midnight blue sky above the globe leaves room for the phone clock.",
         "images": [
           {
             "url": "/works/editions-26/snow-play-01.webp",
@@ -1191,13 +1290,13 @@
       "category_en": "Graphic Design / Brochure Covers",
       "client": "中国银行 × bilibili",
       "client_en": "Bank of China × bilibili",
-      "description": "为中国银行与哔哩哔哩的 2233 联名借记卡设计双折页封面。",
-      "description_en": "Cover design for the Bank of China and bilibili 2233 debit card brochure.",
+      "description": "为中国银行与哔哩哔哩的 2233 联名借记卡设计双折页封面，围绕花枝和弹幕提出两种版式。",
+      "description_en": "We designed two cover treatments for the Bank of China and bilibili 2233 debit card brochure, one built around flowers and the other around scrolling comments.",
       "image": "/works/events/2233-cover.webp",
       "detail_content": {
         "show_cover": false,
-        "full_desc": "### 拿起折页，第一眼看哪里？\n\n卡面放在画面中间。花枝顺着两边往上长，把视线带到联名卡的名字。\n\n### 为什么试了两种标题？\n\n一版用端正的标题配花枝，呼应卡面插画。另一版换成手写字，把几句短文案排成弹幕，像打开了 B 站的视频。\n\n[在中国银行查看联名卡](https://www.boc.cn/bcservice/bc2/202609/t20260922_25693703.html)",
-        "full_desc_en": "### What anchors the cover?\n\nThe card sits in the middle. Flowering branches on both sides lead the eye up to the name.\n\n### Why try two types of lettering?\n\nA formal title echoes the floral illustration. For the other version we paired brush lettering with short comments that recall bilibili’s scrolling video chat.\n\n[View the card at Bank of China](https://www.boc.cn/bcservice/bc2/202609/t20260922_25693703.html)",
+        "full_desc": "两套方案都把[联名借记卡](https://www.boc.cn/bcservice/bc2/202609/t20260922_25693703.html)放在封面中央，保留完整卡面。花枝版从卡面插画中取出青绿和浅粉，沿两侧布置花叶，把视线引向上方端正的两行卡名。\n\n弹幕版把卡名换成手写字，短句装进不同颜色的细长色条。色条集中在卡片下方，左右错开，既能读出每句话，也留出了人物插画的空间。",
+        "full_desc_en": "Both covers show the [full debit card](https://www.boc.cn/bcservice/bc2/202609/t20260922_25693703.html) at the centre. The floral version picks up the illustration’s teal and pale pink. Branches climb the margins towards two lines of formal lettering above.\n\nThe second version switches to brush lettering. Short comments sit in narrow strips of colour, staggered below the card like bilibili’s scrolling video chat. Each line remains readable and the illustrated figures stay clear.",
         "images": [
           {
             "url": "/works/events/2233-leaflet.webp",
@@ -1234,13 +1333,13 @@
       "category_en": "Event Graphics / Sports Posters",
       "client": "北京财富金融中心",
       "client_en": "Fortune Financial Center, Beijing",
-      "description": "把海边的蓝天、海浪和球台放在一起，给北京财富金融中心的夏日乒乓赛画了三张海报。",
-      "description_en": "Three summer table tennis posters for Fortune Financial Center in Beijing.",
+      "description": "为北京财富金融中心夏日乒乓赛设计三张赛事海报，分别呈现海滨主题、趣味挑战和正式比赛信息。",
+      "description_en": "We designed three summer table tennis posters for Beijing’s Fortune Financial Center, covering the seaside theme, a skills challenge and the main tournament.",
       "image": "/works/events/ffc-pingpong-cover.webp",
       "detail_content": {
         "show_cover": false,
-        "full_desc": "### 球台怎么变成了海边？\n\n把球台的白线一直画到海平线，球拍和白球留在近处。远看是夏天的海边，走近才看见球已经落到桌上。\n\n### 报名信息放在哪里？\n\n横版把时间和地点排在左边，右边留给球拍。竖版顺着球的运动方向，把信息分成几行。",
-        "full_desc_en": "### How does a court become a beach?\n\nThe white lines of the table run towards the horizon. The paddle and ball sit close to the viewer, with the sea behind them.\n\n### Where do the event details go?\n\nOn the wide poster, dates and location sit to the left of the paddle. On the tall version, short lines of text follow the ball across the page.",
+        "full_desc": "主题海报把球台的白线延伸到海平线，近处摆一支半透明的青绿色球拍。白球落在深蓝色块上，远处的橙色落日也画成圆形，沿着海岸线呼应近处的球。\n\n挑战赛横版给左侧文字留出整块浅底，橙色条带标出日期。正式赛竖版把参赛对象、场地和比赛日分行排列，球拍移到右下角，避免和报名信息重叠。",
+        "full_desc_en": "On the main poster, white table markings run towards the horizon. A translucent teal paddle and white ball sit against deep blue in the foreground. An orange sun setting over the coast echoes the shape of the ball.\n\nThe wide challenge poster reserves a pale area on the left for details and highlights dates in orange. The tournament poster stacks eligibility, venue and dates vertically. Moving the paddle to the lower right keeps the information clear.",
         "images": [
           {
             "url": "/works/events/ffc-pingpong-cover.webp",
@@ -1273,13 +1372,13 @@
       "id": "headdresses",
       "title": "民族头饰",
       "title_en": "Headdresses in Portrait",
-      "description": "我们用人物肖像和简化的图案，分别表现民族头饰的细节与轮廓。",
-      "description_en": "Two takes on traditional headdresses, from portraits to bold shapes.",
+      "description": "这组民族头饰插画以正面和侧面肖像呈现佩戴细节，另用十六幅色带图形归纳头饰轮廓。",
+      "description_en": "The series pairs front and side portraits showing how traditional headdresses are worn with sixteen studies of their silhouettes in bands of colour.",
       "category": "人物插画",
       "category_en": "Portrait Illustration",
       "detail_content": {
-        "full_desc": "### 十六幅肖像为什么有正面也有侧面？\n\n正面能看清额饰两边的垂珠。画到花簪，就把脸转过去一点，露出耳后的发髻。\n\n### 抽象版留下了什么？\n\n脸部留白，让色带勾出头巾的折角和帽檐的弧线。缩成小图也容易分辨。",
-        "full_desc_en": "### Why mix front and side views in the sixteen portraits?\n\nA front view shows the symmetry of the beadwork. A slight turn reveals a flower pin tucked into a bun.\n\n### What stays in the abstract version?\n\nBands of color trace a folded scarf or a curved brim around a blank face. Each silhouette is distinct even at thumbnail size.",
+        "full_desc": "肖像的角度跟着头饰最有特点的部分来选。正面像把额饰放在中轴线上，两侧垂珠的长短一目了然。画花簪时让人物侧过脸，露出发髻和簪子穿过的位置。\n\n另一组把五官留白，只靠色带的宽窄和转折画出头巾、帽檐与发饰。十六幅并排时，即使缩小到看不清珠饰，仍能分辨各自的轮廓。",
+        "full_desc_en": "The most distinctive detail of each headdress determines the angle of the portrait. A front view centres the forehead ornament and shows how far the beads hang on either side. A turn of the head reveals where a flower pin slips into the bun.\n\nIn the second set, faces are left blank. Ribbons of colour change width and direction to describe folded scarves, brims and hair ornaments. The sixteen silhouettes remain distinct even when the beadwork is too small to see.",
         "images": [
           {
             "url": "/works/editions-26/headdresses-01.webp",
@@ -1323,11 +1422,11 @@
       "title_en": "City Stamps of China",
       "category": "图形设计 / 城市插画",
       "category_en": "Graphic Design / City Illustration",
-      "description": "为九座城市各设计两款异形纪念章。",
-      "description_en": "Two custom stamp designs for each of nine Chinese cities.",
+      "description": "为九座中国城市各设计两枚异形纪念章，一枚画地标，另一枚取材于当地物产、动物或交通工具。",
+      "description_en": "We designed two souvenir stamps for each of nine Chinese cities, pairing a landmark with a motif drawn from local produce, wildlife or transport.",
       "detail_content": {
-        "full_desc": "### 纪念章的外形怎么选？\n\n从当地人熟悉的东西里找轮廓。重庆选台阶和索道车厢，成都选折扇和熊猫。\n\n### 同一座城，两枚章怎么分工？\n\n杭州一枚用荷花框住西湖，一枚把茶园画进龙井茶叶。两枚可以配成一张集章卡。",
-        "full_desc_en": "### Where do the outlines come from?\n\nChongqing’s stamps follow the steps of a hillside street and the shape of a cable car. Chengdu gets an opera fan and a panda.\n\n### What does a pair show?\n\nA lotus frames Hangzhou’s West Lake. A Longjing tea leaf frames tea pickers in the hills. Both stamps could fit on one souvenir card.",
+        "full_desc": "每枚章的外形都是城市插画的一部分。重庆的街景沿台阶一层层抬高，另一枚把山城收进索道车厢。成都则用折扇的弧线和熊猫的圆耳朵，拉开两枚章的区别。\n\n杭州的荷花章把西湖放在花瓣之间，茶叶章顺着叶尖排入龙井茶园。两枚章的城市名分别用紫色和玫红色，和细密的风景线条分开，适合在集章卡上成对排列。",
+        "full_desc_en": "Each outline is part of the illustration. Chongqing’s streets climb a stepped edge on one stamp, while the city fits inside a cable car on the other. Chengdu pairs the arc of a folding fan with a panda’s round ears.\n\nIn Hangzhou, lotus petals frame West Lake and a tapering tea leaf encloses the Longjing terraces. Bold purple and pink lettering separates the city name from the fine landscape lines, allowing the pair to sit together on a stamp card.",
         "images": [
           {
             "url": "/works/editions-26/stamps-collection.webp",
@@ -1360,13 +1459,13 @@
       "category_en": "Event Identity / Wayfinding",
       "client": "上海大世界 × 蓝色宇宙",
       "client_en": "Shanghai Great World × uniBlue",
-      "description": "为上海大世界的「宇宙码头，奇趣幻游」设计活动海报、游玩地图和现场指示牌。",
-      "description_en": "Festival posters, a visitor map and signs for Shanghai Great World.",
+      "description": "为上海大世界元宇宙演艺娱乐节设计主视觉、横竖版海报、分层地图与现场导视。",
+      "description_en": "Festival identity, portrait and landscape posters, a floor guide and wayfinding signs for Shanghai Great World.",
       "image": "/works/events/great-world-metaverse-cover.webp",
       "detail_content": {
         "show_cover": false,
-        "full_desc": "### 怎样让人一眼认出上海大世界？\n\n我们把大世界的塔楼放在正中。粉色和蓝色的两座城市沿塔楼展开，竖排的活动名也顺着建筑往上走。\n\n### 进场后怎么找到想玩的项目？\n\n地图按楼层排开体验项目，标出入口和电梯。到了路口，跟着太空人旁边的箭头就能继续走。\n\n[查看活动邀请函与游玩导览](https://www.sohu.com/a/729564424_121124875)",
-        "full_desc_en": "### How do visitors recognise the venue?\n\nThe Great World tower divides two cityscapes, one pink and one blue. The vertical title follows the rise of the building.\n\n### How do people find the attractions?\n\nThe map groups experiences by floor and marks entrances and lifts. At each turn, an astronaut points visitors in the right direction.\n\n[View the festival invitation and guide](https://www.sohu.com/a/729564424_121124875)",
+        "full_desc": "「宇宙码头，奇趣幻游」的竖版海报以大世界塔楼为中轴，粉蓝两座未来城市向两侧展开，白色大字随塔身向上延伸。地铁横版则将活动名横排，留出位置标注时间和地址。\n\n游玩地图用三层错开的透视图标明入口、电梯和各层项目。现场把太空人画进箭头形指示牌，让观众沿途认得这位向导。\n\n[查看活动邀请函与游玩导览](https://www.sohu.com/a/729564424_121124875)",
+        "full_desc_en": "On the portrait poster, the tower of Shanghai Great World rises between two futuristic cityscapes in pink and blue. Bold white lettering follows the tower upwards. On the wide metro poster, the title runs horizontally to make room for the date, time and address.\n\nThree staggered floor plans show the entrance, lifts and attractions on each level. An astronaut appears on the arrow-shaped signs, giving visitors a familiar guide to look for along the way.\n\n[View the festival invitation and guide](https://www.sohu.com/a/729564424_121124875)",
         "images": [
           {
             "url": "/works/events/great-world-metaverse-1.webp",
@@ -1417,13 +1516,13 @@
       "category_en": "Event Identity / Wayfinding",
       "client": "哔哩哔哩 bilibili",
       "client_en": "bilibili",
-      "description": "为上海大世界的《镇魂街》观影活动设计入口背板、打卡地图和集章卡。",
-      "description_en": "An entrance backdrop, a visitor map and a stamp card for the fan screening at Shanghai Great World.",
+      "description": "为上海大世界的《镇魂街》粉丝节设计两处入口背板、打卡地图和集章卡。",
+      "description_en": "We designed two entrance backdrops, a visitor map and a stamp card for the Rakshasa Street Fan Festival at Shanghai Great World.",
       "image": "/works/events/fans-cover.webp",
       "detail_content": {
         "show_cover": false,
-        "full_desc": "### 观众从哪里开始逛？\n\n入口背板先用一圈火焰框住展名。领到地图后，沿着红线就能找到每个打卡点。\n\n### 集章卡怎么用？\n\n正面是活动名和参与说明，翻过来有八个留白的位置。每走完一站，就能给这张纪念卡添一枚印章。",
-        "full_desc_en": "### Where do visitors start?\n\nA ring of fire frames the title at the gate. On the handout, a red line connects the stops inside the venue.\n\n### How does the stamp card work?\n\nThe front gives the instructions. The reverse has eight spaces to collect stamps as visitors move through the festival.",
+        "full_desc": "上海大世界的两个入口，一处横长，一处竖窄。三号门横幅让角色一字排开，金色火焰围住下方的红色题字。一号门的竖幅收拢人物，把上方留给墨笔口号。\n\n随身地图用红、金两色区分打卡与兑换路线，沿线附上实景小图，方便对照场地。集章卡将参与说明放在正面，背面留出七个白格，把兑换提示排在最后一格旁。",
+        "full_desc_en": "On the wide backdrop at Gate 3, the cast stretches across the entrance, with gold flames framing the red title. The narrower layout at Gate 1 brings the characters together beneath a brush-lettered slogan.\n\nRed and gold lines on the pocket map distinguish the stamp trail from the route to the prize counter. Small photos help visitors recognise each stop. The card has instructions on the front and seven white spaces for stamps on the back, with a note on collecting prizes beside the final space.",
         "images": [
           {
             "url": "/works/events/fans-gate.webp",
@@ -1457,8 +1556,8 @@
             "url": "/works/events/fans-stamps-back.webp",
             "width": 1600,
             "height": 1200,
-            "alt": "互动集章卡背面，八个盖章位置",
-            "alt_en": "Eight stamp spaces on the reverse of the card"
+            "alt": "互动集章卡背面，七个章位分两排，上四下三",
+            "alt_en": "Seven stamp spaces on the back of the card, four above and three below"
           }
         ]
       }
@@ -1472,11 +1571,11 @@
       "title_en": "A Christmas Notebook",
       "category": "手绘插画 / 公众号长图",
       "category_en": "Illustration / WeChat Editorial",
-      "description": "用铅笔画了一本圣诞手账，分六段排成公众号长图。",
-      "description_en": "A six-part Christmas feature for WeChat, laid out like a pencil-drawn journal.",
+      "description": "绘制六段式圣诞手账长图，用彩铅插画和手写字编排公众号里的送礼游戏与祝福卡。",
+      "description_en": "An independent illustration and layout project for WeChat, presenting gift exchange games and greeting cards in six notebook-style sections.",
       "detail_content": {
-        "full_desc": "### 游戏规则多，手机上怎么读？\n\n每种送礼玩法独占一小段，开头用彩色编号和小标题，方便来回查找。\n\n### 手账末尾为什么留了三张小卡？\n\n圣诞帽、松树和水晶球各配一句祝福，读者可以截下喜欢的那张发给朋友。",
-        "full_desc_en": "### How can readers skim the rules on a phone?\n\nEach gift exchange game gets a short paragraph, a numbered heading in color and a drawing in the margin.\n\n### Why end with three little cards?\n\nA Santa hat, a tree and a snow globe each come with a greeting. Readers can screenshot a favorite and send it to a friend.",
+        "full_desc": "封面在绿格布上摊开一本线圈本，正文沿用暖白纸色和手写字，用红绿编号标出每种送礼游戏的起点，方便上下滑动时回查规则。\n\n礼盒、圣诞帽和长袜穿插在字行旁。讲完较长的玩法，驯鹿雪橇横跨整页，隔开后面的清单。末尾三张祝福卡各自留足边距，读者可以单独截取一张发给朋友。",
+        "full_desc_en": "An open spiral notebook sits on green gingham on the cover. Warm ivory paper and handwriting carry through the six sections, with red and green numbers to help readers find a game’s rules again as they scroll.\n\nPresents, Santa hats and stockings sit alongside the text. After a longer set of instructions, a reindeer sleigh spans the page before the checklist begins. Each of the three greetings at the end has enough space around it to be shared as a separate screenshot.",
         "images": [
           {
             "url": "/works/editions-26/winter-notes-opening.webp",
@@ -1533,13 +1632,13 @@
       "id": "museum-patterns",
       "title": "羊年九馆纹样",
       "title_en": "Year of the Ram · Nine Museum Patterns",
-      "description": "以九家博物馆的藏品为灵感，独立设计九款羊年纹样。",
-      "description_en": "An independent series of ram patterns inspired by nine museum collections.",
+      "description": "取材于九家博物馆收藏的羊形器物，独立设计九款方形纹样及配套的羊年竖版海报。",
+      "description_en": "Nine square patterns and accompanying Year of the Ram posters drawn from objects in nine museum collections.",
       "category": "文创插画 / 纹样设计",
       "category_en": "Museum-Inspired Illustration / Pattern Design",
       "detail_content": {
-        "full_desc": "### 怎么把器物画成方形纹样？\n\n先找羊首的位置。用菱形衬托四羊方尊的棱角，双羊尊则沿中线画出左右对称的两只羊。\n\n### 纹样适合用在哪里？\n\n方形图案可以直接放上礼盒盖。配上馆名和藏品名，又能做成一套方便对照的小卡。",
-        "full_desc_en": "### How does a vessel become a square pattern?\n\nThe ram heads guide the layout. A diamond echoes the corners of a square bronze vessel. Two back-to-back rams form a mirror image.\n\n### Where could the patterns appear?\n\nA square motif would fit a gift box lid. Adding the museum and object names would turn the series into a set of reference cards.",
+        "full_desc": "构图先看器物上羊首的朝向和间距。四羊方尊以菱形衬出转角，正面羊首居中，两侧露出侧脸。双羊尊沿中线展开，两只背向的羊恰好平分方形画面。\n\n竖版海报把中英文题名放在上方，馆名与藏品名列在下方，方便逐件对照。方形纹样自带彩色边框，单独取出也能完整铺在礼盒盖上。",
+        "full_desc_en": "The spacing and direction of the sculpted heads suggested a different composition for each square. A diamond echoes the corners of the Four-Ram Square Zun, framing a central head and two profiles. The two back-to-back rams of the Double-Ram Zun each occupy half the square.\n\nThe portrait posters carry Chinese and English titles at the top, with the museum and object names below for comparison. Each square has its own coloured border so it can also stand alone on a gift box lid.",
         "images": [
           {
             "url": "/works/editions-26/museum-patterns-01.webp",
@@ -1575,13 +1674,13 @@
       "id": "ram-fair",
       "title": "羊来赶集",
       "title_en": "Sheep at the New Year Fair",
-      "description": "九张年画风海报，画的是传说、器物和手艺里的羊。",
-      "description_en": "Nine New Year posters feature sheep and goats from legends, objects and folk crafts.",
+      "description": "从民间传说、器物与手艺中选取九个羊的形象，绘制年画风格的系列海报与合集封面。",
+      "description_en": "Nine illustrated posters and a collection cover inspired by Chinese New Year prints and depictions of sheep in folklore, objects and crafts.",
       "category": "民俗插画 / 海报设计",
       "category_en": "Folk Illustration / Posters",
       "detail_content": {
-        "full_desc": "### 草编羊怎么画出编织感？\n\n把红、黄、蓝、绿几股彩带交错穿插，从羊角编到身子，再用一条长辫把四蹄连起来。\n\n### 单张和合集怎么排？\n\n单张把题名和故事放在画下，适合细读。合集把九幅主图排在豆青色花纹上，一眼看全。",
-        "full_desc_en": "### How do you draw a woven goat?\n\nColored strips weave over and under each other from the horns to the body. A long braid joins all four hooves.\n\n### How do the individual posters and the cover differ?\n\nEach poster pairs a drawing with its title and story. All nine illustrations share a pale green floral background on the cover.",
+        "full_desc": "《苏武牧羊》用高举的长杖衬出人物身形，羊群贴在脚边。《花辫草羊》把红黄蓝绿四股彩带从羊角交织到身子，再以长辫串起四蹄。\n\n单张海报用浅色大字垫在插画背后，画下以细线隔开题名和故事。合集封面撤去大字，把九组形象按大小穿插在豆青色花纹上，呈现赶集的热闹。",
+        "full_desc_en": "In Su Wu Tending Sheep, a tall staff accentuates the standing figure, with sheep clustered at his feet. The braided straw sheep takes shape from interwoven red, yellow, blue and green bands that run from its horns down its body. A long plait connects its hooves.\n\nEach poster sets pale, oversized letters behind the illustration. A fine rule separates the image from the title and story below. On the collection cover, the letters give way to a pale green patterned ground, with all nine groups gathered at different scales like a crowd at a fair.",
         "images": [
           {
             "url": "/works/editions-26/ram-fair-01.webp",
@@ -1619,11 +1718,11 @@
       "title_en": "Faces of Hongshan",
       "category": "动物插画",
       "category_en": "Animal Illustration",
-      "description": "以红山的十二只明星动物为原型，独立创作角色插画。",
-      "description_en": "An independent series of portraits of twelve well-known animals at Hongshan Zoo.",
+      "description": "以红山动物园的十二只明星动物为原型，独立绘制蜡笔肖像，用夸张的色彩和各自的小物件表现性格。",
+      "description_en": "An independent series of twelve crayon portraits of Hongshan Zoo animals, each with a distinctive palette and personal accessories.",
       "detail_content": {
-        "full_desc": "### 颜色换了，还能认出是哪只动物吗？\n\n小熊猫脸脸的条纹尾巴换成橘红和薄荷绿，依旧高高翘起。杜杜脸边还围着一圈白毛。\n\n### 为什么给它们配不同的小物件？\n\n给水豚杏仁戴上小花帽，让水獭澜沧抱着贝壳。单独拿一只做贴纸，也能看出它的性格。",
-        "full_desc_en": "### What makes the animals recognizable in new colors?\n\nLianlian the red panda holds that striped tail high, now in orange and mint. Dudu the white-faced saki keeps a ring of white fur.\n\n### Why give each animal a prop?\n\nXingren the capybara wears a flowered hat. Lancang the otter holds a shell. Each could work on its own as a sticker.",
+        "full_desc": "白面僧面猴杜杜脸边保留一圈白毛，小熊猫脸脸高高翘起的尾巴换成橘红和薄荷绿，条纹顺着弧度一节节排开。\n\n封面放大脸脸，其他动物围在四周。内页改用三列四行，给每只动物留出相近的空间。水豚杏仁的小花帽、水獭澜沧怀里的贝壳，也都收在各自的轮廓里，方便单独做成贴纸。",
+        "full_desc_en": "Dudu, the white-faced saki, keeps a ring of white fur around the face. On Lianlian the red panda, stripes of orange-red and mint green follow the high arch of the tail.\n\nLianlian takes centre stage on the cover, surrounded by smaller animals. Inside, a grid of three columns and four rows gives each portrait equal space. Xingren the capybara’s flower hat and the shell in Lancang the otter’s arms stay close to the body so each portrait can work as a sticker on its own.",
         "images": [
           {
             "url": "/works/editions-26/zoo-collection.webp",
@@ -1645,13 +1744,13 @@
       "id": "four-guardians",
       "title": "瑞兽四象",
       "title_en": "The Four Guardians",
-      "description": "青龙、朱雀、白虎、玄武，各画成一张竖版海报。",
-      "description_en": "Four vertical posters depict the Azure Dragon, Vermilion Bird, White Tiger and Black Tortoise.",
+      "description": "为青龙、朱雀、白虎和玄武分别绘制竖版海报。四张沿用同一套版式，按瑞兽的身形安排留白和题字。",
+      "description_en": "We illustrated four posters for the Four Guardians, adapting the lettering and negative space of a shared layout to each silhouette.",
       "category": "民俗插画 / 海报",
       "category_en": "Folk Illustration / Posters",
       "detail_content": {
-        "full_desc": "### 朱雀的长尾怎么放进竖幅里？\n\n让尾羽顺着右侧往下垂，绕过下方的题字再向内卷。翅膀可以展开，尾巴也不必截短。\n\n### 四张并排，靠什么连成一套？\n\n上方是系列名，下方是瑞兽的名字。浅色底纹跟着身形变，青龙配花瓣，白虎配卷草。",
-        "full_desc_en": "### How does the long tail fit a vertical poster?\n\nThe feathers sweep down the right edge and curl around the title. That leaves room for both the outstretched wings and the full tail.\n\n### What ties the four posters together?\n\nThe series title sits at the top and each guardian’s name at the bottom. Pale petals frame the dragon, while curling leaves follow the tiger.",
+        "full_desc": "朱雀双翼在上方舒展，长尾顺右侧垂下，绕过题字向内卷。白虎四爪腾空，腹下留出一片空隙。玄武则让蛇身盘过龟甲，从背后探出头来。\n\n四张竖版海报统一在上方排系列名，下方用赤褐色书法题名。浅色底纹随姿态变化，花瓣衬出青龙的曲线，卷草沿着白虎跃起的方向铺开。",
+        "full_desc_en": "The Vermilion Bird spreads its wings across the top, its tail falling down the right edge and curling around the title. Open space beneath the White Tiger lifts all four paws off the ground. A snake coils around the Black Tortoise’s shell and peers out from behind it.\n\nAll four posters carry the series name at the top and the guardian’s name in reddish-brown calligraphy below. Pale petals trace the curves of the Azure Dragon, while scrolling foliage follows the White Tiger’s leap.",
         "images": [
           {
             "url": "/works/editions-26/four-guardians-opening.webp",
@@ -1695,11 +1794,11 @@
       "title_en": "Market Monsters",
       "category": "角色插画",
       "category_en": "Character Illustration",
-      "description": "给菜市场里的九样食材起了小名，画成一组蜡笔角色。",
-      "description_en": "Nine market finds get playful nicknames and crayon portraits.",
+      "description": "设计九个菜市场小怪兽，用蜡笔画出食材的形状，再从它们的姿势里找出谐音小名。",
+      "description_en": "Nine designed crayon characters based on market produce, with playful Chinese names drawn from their poses.",
       "detail_content": {
-        "full_desc": "### 它们的性格从哪儿来？\n\n茄子带点弯，伸手一让，成了「茄茄有礼」。三颗豌豆挤在一条荚里，就叫「挤挤豆」。\n\n### 画成小贴纸，哪些细节要留？\n\n莲藕肚皮上的一圈藕孔、香菇像伞一样的大菌盖，缩小后也要看得清。",
-        "full_desc_en": "### Where do the personalities come from?\n\nA bow makes the eggplant “After You, Aubergine.” Three peas squeezed into a pod become the “Pea Huddle.”\n\n### Which details would matter on a small sticker?\n\nThe lotus root wears its distinctive holes on its belly. The mushroom holds its wide cap like an umbrella.",
+        "full_desc": "顺着茄子的弧度画一个弯腰礼，伸手往旁边一让，便有了「茄茄有礼」。三颗豌豆共用一条窄窄的豆荚，挤成了「挤挤豆」。\n\n考虑到贴纸的大小，特意放大莲藕肚皮上的粉色圆孔，让香菇的大菌盖盖住小半个身子。封面用深紫衬亮黄绿标题，内页换成浅底九宫格，给伸出的手脚留足空隙。",
+        "full_desc_en": "An aubergine follows its natural curve into a bow, one arm extended in a polite ‘After you’. Three peas squeeze into a narrow pod to form the ‘Pea Huddle’. Their Chinese names play on the ingredients and their poses.\n\nTo keep the details legible at sticker size, we enlarged the pink holes on the lotus root’s belly and drew a mushroom cap that shelters much of its tiny body. The cover pairs lime lettering with deep purple. Inside, a pale three-by-three grid leaves room for outstretched limbs.",
         "images": [
           {
             "url": "/works/editions-26/veg-collection.webp",
@@ -1723,11 +1822,11 @@
       "title_en": "Rooftop Guardians of the Forbidden City",
       "category": "建筑插画 / 角色设计",
       "category_en": "Architectural Illustration / Character Design",
-      "description": "从龙到行什，给太和殿屋脊上的十只小兽各画一个神态。",
-      "description_en": "Ten beasts line the roof of the Hall of Supreme Harmony. Each has its own expression.",
+      "description": "取材于故宫太和殿屋脊，独立设计十只脊兽、骑凤仙人及大垂兽的角色插画和对照图。",
+      "description_en": "An independent series of twelve character illustrations and a reference sheet based on the roof ornaments of the Hall of Supreme Harmony in the Forbidden City.",
       "detail_content": {
-        "full_desc": "### 它们各有什么特点？\n\n龙昂着头，狮子眨了眨眼。给獬豸留一只角，给押鱼画一条高高翘起的尾巴，远看轮廓也能分清。\n\n### 整套插画里还有谁？\n\n十只小兽画完，我们又补上领头的骑凤仙人和守在末端的大垂兽。十二位排在一起，就像站回了屋脊上。",
-        "full_desc_en": "### How do you tell them apart?\n\nThe dragon lifts its head and the lion winks. The single horn of the xiezhi and the upturned tail of the yayu give each a distinct silhouette.\n\n### Who else joins the line?\n\nAfter drawing the ten beasts, we added the immortal riding a phoenix at the front and the large ridge guardian at the end. The full set brings all twelve figures together.",
+        "full_desc": "龙昂首，狮子眨眼，獬豸的独角和押鱼高翘的尾巴都伸出身体轮廓，缩小后仍能分辨。\n\n封面把十二位分成三队，每队四位，沿倾斜的脊线排开，呼应屋顶的坡度。内页撤去脊线，在浅底上分三列对齐，方便逐一比较角、尾巴和神态。",
+        "full_desc_en": "An immortal riding a phoenix leads the ten small ridge beasts, with a larger guardian at the rear. The dragon raises its head and the lion winks. The Xiezhi’s single horn and the Yayu’s upturned tail stand clear of their bodies even at small sizes.\n\nThe cover arranges the figures in three groups of four along diagonal ridges that echo the pitch of the roof. Inside, three columns on a pale ground make it easy to compare horns, tails and expressions.",
         "images": [
           {
             "url": "/works/editions-26/ridge-collection.webp",
@@ -1751,11 +1850,11 @@
       "title_en": "Animal Lamps",
       "category": "馆藏插画",
       "category_en": "Museum Illustration",
-      "description": "从馆藏动物灯取材，独立绘制九幅彩色插画。",
-      "description_en": "An independent series of nine animal lamp illustrations based on museum collections.",
+      "description": "独立绘制九盏馆藏动物灯的彩色插画与对照图，借鲜明色块标出动物、支架和灯盘的连接方式。",
+      "description_en": "Nine illustrated museum lamps and a comparison sheet, using colour to show how each animal supports its oil dish.",
       "detail_content": {
-        "full_desc": "### 哪些地方要照着原物画？\n\n先看灯盘怎么托。鹿灯靠弯曲的鹿角，朱雀灯靠鸟喙，卧狗灯的灯盘就安在背上。\n\n### 九盏灯放在一张图里，怎么让人看明白？\n\n我们用亮黄、湖蓝和玫红把灯盘、支架和动物分开。做成科普图卡时，读者可以顺着颜色找出每盏灯的构造。",
-        "full_desc_en": "### Which details stay true to the lamps?\n\nA dish rests on the deer’s antlers, another on the Vermilion Bird’s beak and a third on the reclining dog’s back.\n\n### How could the set help explain the lamps?\n\nYellow, blue and pink separate the dish, support and animal. On an illustrated learning card, readers could follow the colors to see how each lamp works.",
+        "full_desc": "同样是托起灯盘，鹿灯用弯曲的鹿角，朱雀灯用鸟喙，卧狗灯则把灯盘稳稳安在背上。深色勾线配合亮黄、湖蓝和玫红，分清盘沿、支架与身体的交界。\n\n深蓝封面将鹿灯置于中央的拱形框内，另外八盏分列两边，逐一标名。内页用浅底九宫格把九盏灯并排展示，便于比较各处承托的细节。",
+        "full_desc_en": "Curved antlers cradle one dish, the Vermilion Bird holds another in its beak, and a third rests on a reclining dog’s back. Dark outlines and blocks of yellow, blue and pink distinguish the rim, support and animal.\n\nThe deep blue cover places the deer lamp inside a central arch, flanked by four labelled lamps on each side. A pale three-by-three grid inside puts the different supports side by side for a closer look.",
         "images": [
           {
             "url": "/works/editions-26/lamp-collection.webp",
@@ -1779,11 +1878,11 @@
       "title_en": "At the Gate",
       "category": "民俗插画 / 角色设计",
       "category_en": "Folk Illustration / Character Design",
-      "description": "六位门神的角色设计，从手里的物件和站姿画起。",
-      "description_en": "Six door guardians, each distinguished by a pose and a signature object.",
+      "description": "把六位民俗门神画成三对，按照两扇门合拢时的位置，设计各自的站姿、手势和随身物件。",
+      "description_en": "We designed six door guardians in three pairs, arranging their poses and props around the meeting line of two doors.",
       "detail_content": {
-        "full_desc": "### 两位门神并排，怎么一眼分清？\n\n神荼举着开花的桃枝，郁垒挽着一圈苇索。把手臂向外伸，物件就不会藏进宽袖里。\n\n### 成对使用时怎么排？\n\n两位门神分别放在门的两边，手里的桃枝和苇索都朝外伸。缩小印成一对年节门贴，也能看清各自的标记。",
-        "full_desc_en": "### How do you tell two guardians apart?\n\nShentu raises a flowering peach branch. Yulei carries a coil of reed rope. Both hold them clear of their wide sleeves.\n\n### How would a pair work on a doorway?\n\nThe peach branch and reed rope extend outward on opposite sides of the door. Each would still be easy to spot on a pair of small New Year decals.",
+        "full_desc": "神荼举起开花的桃枝，郁垒挽着一圈苇索。两人的手臂向外舒展，桃花和绳圈都露在宽袖之外，缩到小幅门贴的尺寸也能看清。\n\n封面把六位门神排成上下两行，浅桃色底纹衬出红绿衣袍。内页按两列排成三对，中间留一道空隙，模拟两扇门合拢时的间隔。",
+        "full_desc_en": "Each pose begins with the space needed for the objects in the guardian’s hands. Shentu raises a flowering peach branch and Yulei carries a loop of reed rope. Their arms extend outwards, keeping the blossoms and rope clear of their wide sleeves even at the scale of a small door print.\n\nThe cover arranges the six guardians in two rows against a pale peach pattern that sets off their red and green robes. Inside, the figures form three pairs in two columns. A narrow gap down the middle echoes the join between closed double doors.",
         "images": [
           {
             "url": "/works/editions-26/door-collection.webp",
@@ -1807,13 +1906,13 @@
       "title_en": "HKCCC · Mid-Autumn Festival",
       "category": "公众号海报 / 动效设计",
       "category_en": "WeChat Poster / Motion Design",
-      "description": "我们为香港商会的公众号设计了一张会动的中秋海报。桂花枝轻轻摇，蝴蝶从月亮前飞过。",
-      "description_en": "For the Chamber’s WeChat account, we designed a Mid-Autumn greeting with swaying osmanthus branches and butterflies crossing the moon.",
+      "description": "为中国香港（地区）商会设计中秋静态海报和动态贺图，公众号采用了蓝底桂花的月夜方案。",
+      "description_en": "A Mid-Autumn poster and animated greeting for the Hong Kong Chamber of Commerce in China. The Chamber selected the blue moonlit design for WeChat.",
       "detail_content": {
         "show_cover": false,
         "video": "/films/moon-07e39e81ef31.mp4",
-        "full_desc": "### 手机上先看到什么？\n\n我们把满月放在画面上方，「月满中秋」四个字分列两边。顺着桂花枝往下看，就能读到祝福和商会署名。\n\n### 为什么选蓝色？\n\n蓝底衬着浅色的桂花，像月光落在枝头。我们也试过紫色，商会公众号最终采用了蓝色版。",
-        "full_desc_en": "### What catches the eye on a phone?\n\nThe full moon sits near the top, framed by four Chinese characters. The flowering branches lead down to the greeting and the Chamber’s signature.\n\n### Why blue?\n\nPale osmanthus blossoms against blue look like branches lit by moonlight. We also explored violet. The Chamber chose blue for WeChat.",
+        "full_desc": "手机竖幅上，满月占据画面上方，「月满」与「中秋」分列左右。桂花枝从月前斜伸下来，把视线引向下方的祝福语和商会署名。\n\n紫色方案用点状飞行轨迹串起中间的留白。公众号选用的蓝色版加深夜空，衬出枝头浅色的桂花。动态版里花枝轻摇，蝴蝶飞过月面，题字和署名保持静止，方便阅读。",
+        "full_desc_en": "In the portrait layout for phones, the four characters of the title sit in pairs on either side of a full moon. An osmanthus branch crosses the moon and draws the eye down to the greeting and the Chamber’s name.\n\nIn the violet proposal, a dotted flight path crosses the open centre. The blue version chosen for WeChat deepens the night sky to bring out the pale blossoms. In the animation, the branches sway and a butterfly crosses the moon while the lettering stays still for easy reading.",
         "images": [
           {
             "url": "/works/beijing-26/moon-blue.webp",
@@ -1846,13 +1945,13 @@
       "id": "clay-zodiac",
       "title": "泥泥生肖",
       "title_en": "Clay Zodiac",
-      "description": "把彩绘泥玩具的样子画成生肖群像和单幅小像。",
-      "description_en": "Painted clay toys inspire this group portrait of zodiac animals and a series of solo illustrations.",
+      "description": "从彩绘泥玩具里提取造型和用色，绘制生肖群像，并为小马、小羊和小鼠分别设计单幅肖像。",
+      "description_en": "Painted clay toys inspired this zodiac group portrait and individual illustrations of the horse, ram and mouse.",
       "category": "民俗插画 / 生肖",
       "category_en": "Folk Illustration / Zodiac",
       "detail_content": {
-        "full_desc": "### 哪些地方借鉴了泥玩具？\n\n圆脑袋、短腿和厚实的身子都像手捏出来的。黑色底子上，几笔红黄绿就很鲜亮。\n\n### 单幅小像适合怎么用？\n\n鼠耳里套彩环，羊角上绕短线，马鬃里排三角。每只动物都有自己的花纹，单独印在生肖贺卡上也认得出。",
-        "full_desc_en": "### What comes from clay toys?\n\nRound heads, short legs and sturdy bodies give the animals a hand-shaped look. Red, yellow and green stand out against black.\n\n### Where could the individual portraits appear?\n\nRings fill the mouse’s ears, stripes curl around the ram’s horns and triangles line the mane. Each portrait could stand on its own on a zodiac greeting card.",
+        "full_desc": "泥玩具拿在手里的那点分量，画到纸上要靠轮廓来表现。把腿收短，头和身子都画得饱满，四肢和躯干连成一整块黑色，只在蹄脚之间留出小缺口。\n\n彩绘的笔触跟着身体的形状走。鼠耳里的圆环一层套一层，羊角上的短线顺着弯度排列，马鬃则用一排三角形收边。缩回群像里，这些色块还能帮人分清每只动物。",
+        "full_desc_en": "To give the drawings the heft of a clay toy, we shortened the legs and rounded out the head and body. The limbs and torso form a solid black silhouette, with small gaps between the feet.\n\nThe painted marks follow the anatomy. Rings nest inside the mouse’s ears, stripes wrap around the ram’s horns and triangles edge the horse’s mane. These patches of color distinguish the animals even at the smaller scale of the group portrait.",
         "images": [
           {
             "url": "/works/editions-26/clay-zodiac-01.webp",
@@ -1887,11 +1986,11 @@
       "client": "KOOG DESIGN · 自有产品",
       "year": "2026",
       "image": "/works/showcase/contentai.webp",
-      "description": "从找选题到写完一篇文章，我们为 ContentAI 设计了电脑和手机上的创作界面。",
+      "description": "为工作室自有产品 ContentAI 设计桌面和手机端的创作流程，涵盖热点浏览、正文编辑和标题比选。",
       "detail_content": {
         "show_cover": false,
-        "full_desc": "### 电脑上怎么边看选题边写稿？\n\n看中一条热点，就能从卡片上点「创作」。进入编辑页，左边选写作风格，右边写正文。我们把常用入口收进左侧的半透明工具栏，给文章留出更多空间。\n\n### 手机版改了什么？\n\n我们把工具栏移到底部，方便拇指切换。热点一条条往下排，选好题目再看写作选项。文章写好后，可以在同一屏比较几个标题。\n\n[打开 ContentAI 创作中心](https://www.contentai.com.cn/create)",
-        "full_desc_en": "### How do writers go from a topic to a draft?\n\nEach topic has a Create button. In the editor, writers choose a style on the left and draft on the right. A narrow, translucent toolbar keeps the main tools nearby and leaves more room for the article.\n\n### What changes on a phone?\n\nNavigation moves to the bottom, within reach of a thumb. Topics stack in a single column. Once the draft is ready, writers can compare headline options on one screen.\n\n[Open ContentAI](https://www.contai.vip/create)",
+        "full_desc": "早期首页把热榜和创作入口并排放。后来给每条热点卡片加上「创作」，让作者在选中题材的地方直接起稿。桌面编辑器分成两栏，左边调整写作选项，右边给正文留出连续的阅读空间。\n\n手机上把选题和写作选项分步呈现，常用导航移到拇指够得着的底部。标题建议集中在同一屏，方便逐条比较。中英文界面分别处理了标题换行，深浅两套配色沿用同样的信息层级。\n\n[打开 ContentAI 创作中心](https://www.contentai.com.cn/create)",
+        "full_desc_en": "An early homepage placed trending topics beside a writing prompt. Adding a Create button to each topic card let writers start a draft where they found the idea. The desktop editor keeps writing options on the left and an uninterrupted column of text on the right.\n\nOn phones, topic selection and writing options become separate steps, with navigation at the bottom within thumb’s reach. Headline options share one screen for comparison. We adjusted wrapping for Chinese and English titles and kept the same visual hierarchy in light and dark modes.\n\n[Open ContentAI](https://www.contai.vip/create)",
         "images": [
           {
             "url": "/works/showcase/trends.webp",
@@ -1952,7 +2051,7 @@
       "title_en": "ContentAI · Writing Workspace",
       "category_en": "Web & Interaction Design",
       "client_en": "KOOG DESIGN · In-house product",
-      "description_en": "We designed ContentAI for desktop and mobile, from the first search for a topic to the finished article.",
+      "description_en": "For our in-house product ContentAI, we designed the desktop and mobile experience for finding topics, drafting articles and comparing headlines.",
       "discipline": "web",
       "independent": true
     },
@@ -1963,9 +2062,9 @@
       "client": "个人创作",
       "year": "2025",
       "image": "/works/editions-26/2-cover.webp",
-      "description": "借汉代拓片的线条和石纹，画一张以马为主角的十二生肖图。",
+      "description": "以汉代拓片为参照，绘制十二生肖竖版插画，用十一幅小像围出一幅侧面马首。",
       "detail_content": {
-        "full_desc": "### 拓片的质感怎么保留下来？\n\n刻线有粗有细，边缘保留细小的缺口，露出纸底。\n\n### 整幅画和局部可以怎么用？\n\n整幅画可以做生肖海报。把中央的马头单独取出来，颈侧的朱红和青绿卷纹刚好能装饰一张新年贺卡。",
+        "full_desc": "马首和长颈占了画面中央，鼻尖向左，颈背向右拱起。其余十一只动物沿上方和两侧排列，左边的头像顺着马嘴下方的空隙往里收，让主角和边饰咬合在一起。\n\n刻线有意留出粗细和断续，纸底从缺口里露出来。整幅以赭红为主，青绿色只落在马颈和面部的卷纹上，把视线从四周的小像引回中央。",
         "images": [
           {
             "url": "/works/work2.jpg",
@@ -1975,12 +2074,12 @@
             "height": 1500
           }
         ],
-        "full_desc_en": "### What gives the drawing the texture of a rubbing?\n\nThe carved lines vary in weight. Small gaps along their edges let the paper show through.\n\n### How could the illustration be used?\n\nThe complete zodiac would work as a poster. The central horse and its red and green scrollwork could stand alone on a New Year card."
+        "full_desc_en": "The muzzle points left and the neck arches right. Eleven smaller heads follow the top and sides of the print, tucking into the space below the muzzle so that the border fits the central figure.\n\nLines vary in width and break in places to let the paper show through. Against a field of red ochre, blue-green scrolls on the horse’s face and neck draw the eye back from the smaller portraits."
       },
       "title_en": "Han Dynasty Rubbings Reimagined",
       "category_en": "Digital Art / Zodiac Illustration",
       "client_en": "Personal Project",
-      "description_en": "A horse leads the zodiac in a print inspired by Han dynasty rubbings.",
+      "description_en": "This vertical zodiac illustration adapts the marks of Han dynasty rubbings into twelve animal portraits arranged around a horse in profile.",
       "independent": true,
       "discipline": "illustration"
     },
@@ -1991,9 +2090,9 @@
       "client": "文创初创公司",
       "year": "2025",
       "image": "/works/work3.jpg",
-      "description": "一组以马首为主角的新春贺图，配成可以单独送出的竖版贺卡。",
+      "description": "为文创品牌设计马年新春视觉，以马首图形为核心，延展出一系列竖版贺卡。",
       "detail_content": {
-        "full_desc": "### 瑞马的形象靠什么辨认？\n\n竖起的双耳、修长的鼻梁和弯曲的鬃毛，正面和侧面都保留这三个特征。\n\n### 一组贺图怎样各有变化？\n\n正面的马头配对称云纹，侧面的鬃毛画成彩色弧线。整组贺图都以红色为主，配上新年祝词。",
+        "full_desc": "为让不同角度的马首都有相似的神态，整组贺卡都保留竖起的双耳、细长的鼻梁和弯曲的鬃毛。画正面时，细线沿着鼻梁向两侧分开，额间的圆饰和花瓣落在同一条中轴上。\n\n侧面的构图把重心移到一边，给展开的彩色鬃毛留出空间。红色从卡片上方向下渐淡，祝词排在底部较浅的位置，避开最密的线条。",
         "images": [
           {
             "url": "/works/editions-26/legacy-horse-cards.webp",
@@ -2010,12 +2109,12 @@
             "height": 1620
           }
         ],
-        "full_desc_en": "### What makes the horse recognizable?\n\nUpright ears, a long nose and a curved mane carry through from front views to profiles.\n\n### How do the greetings vary?\n\nSymmetrical clouds frame the forehead in front views. In profile, the mane opens into arcs of color. Shades of red and New Year greetings tie the series together."
+        "full_desc_en": "To keep the horse recognizable from different angles, we retained its upright ears, long nose and curved mane. In the front view, fine lines fan out from the bridge of the nose. A forehead ornament and rings of petals share a central axis.\n\nThe profile compositions shift the head to one side to make room for the mane. Red fades to a lighter shade toward the foot of the card, giving the greeting a clear space away from the linework."
       },
       "title_en": "Auspicious Horse · Zodiac Brand Identity",
       "category_en": "Brand Identity / New Year Cards",
       "client_en": "Culture & Creative Startup",
-      "description_en": "A series of New Year greetings and illustrated cards for the Year of the Horse.",
+      "description_en": "A horse-head motif anchors this Lunar New Year identity and series of illustrated greeting cards for a cultural brand.",
       "discipline": "branding"
     },
     {
@@ -2025,9 +2124,9 @@
       "client": "文创产品公司",
       "year": "2025",
       "image": "/works/十二生肖1.jpg",
-      "description": "十二生肖各有一张海报，合在一起，蛇年主角站在正中。",
+      "description": "为文创产品设计十二生肖插画，完成一张以蛇为主角的群像和十二张单生肖海报。",
       "detail_content": {
-        "full_desc": "### 为什么把蛇画得这么大？\n\n蛇身弯成 S 形，宽处能画下花叶，弯口又能给旁边的动物留位置。\n\n### 单张海报怎么排？\n\n我们把生肖名放在左上角，画面中间只留一只动物。鼠耳、牛角和兔子的长耳朵都能舒展开，十二张并排也能一眼找到自己的生肖。",
+        "full_desc": "群像里先定蛇身的两道弯。宽阔的黑色蛇身托住彩色花叶，弯口安放相邻的生肖。外围动物有站有坐，轮廓相互穿插，尽量少让黑色连成一片。\n\n拆成单张海报后，生肖名统一放在左上角的黄色圆标里。每只动物按自己的宽窄重新安排位置，鼠耳向上撑开，牛角向两侧展开，系列并排时各有不同的外轮廓。",
         "images": [
           {
             "url": "/works/editions-26/legacy-zodiac-rat.webp",
@@ -2114,22 +2213,22 @@
             "height": 1500
           }
         ],
-        "full_desc_en": "### Why give the snake so much space?\n\nThe broad S shape leaves room for flowers on the snake’s body and for other animals along its curves.\n\n### How does each animal get its own poster?\n\nThe name sits in the upper left, leaving the center free for the animal. Mouse ears, ox horns and rabbit ears have room to stand out across the set."
+        "full_desc_en": "Two bends in the snake’s body determined the group composition. Its broad black silhouette carries flowers and leaves, while neighboring animals fit into the curves. Seated and standing poses keep the dark shapes distinct.\n\nEach solo poster carries the animal’s name in a yellow circle at the upper left. We adjusted the composition to each silhouette, leaving room above for the mouse’s ears and to either side for the ox’s horns."
       },
       "title_en": "The Twelve Zodiac · Folk Illustrations",
       "category_en": "AI Illustration / Zodiac Posters",
       "client_en": "Cultural Product Company",
-      "description_en": "Twelve zodiac posters come together around the Year of the Snake.",
+      "description_en": "For a cultural product line, we illustrated a Year of the Snake group portrait and a set of twelve individual zodiac posters.",
       "discipline": "illustration"
     },
     {
       "id": "6",
       "year": "2024",
       "image": "/works/fjvdkjfdk.jpg",
-      "description": "六只小怪兽，借了民间布老虎的大眼睛和花额头。",
+      "description": "为文创街区设计六个小怪兽角色和系列海报，造型取自民间布老虎的彩眉、大眼和阔嘴。",
       "detail_content": {
-        "full_desc": "### 怪兽的表情怎么设计？\n\n圆牙排得整齐，笑起来很憨。换成上下交错的尖牙，同样一张大嘴就多了几分淘气。\n\n### 六只小怪兽怎么做成系列海报？\n\n我们把标题放在同一位置，把中间留给每只怪兽最特别的地方。彩角、花耳朵和一圈尖刺，隔着几步也看得清。",
-        "full_desc_en": "### How do the expressions change?\n\nEven rows of rounded teeth make a goofy grin. Interlocking fangs give the same wide mouth a mischievous look.\n\n### How do the six posters work as a set?\n\nThe title stays in place while each silhouette fills the center. Colorful horns, flower-shaped ears and sharp spikes stand out from across the room.",
+        "full_desc": "这组六张脸，表情的差别主要画在牙齿上。圆牙紧挨着排成一行，嘴角稍稍上提，笑得憨厚。上下两排尖牙交错，中间露出一道黑缝，同样的大嘴就显得有点凶。\n\n海报把中英文标题固定在上沿，角色四周留白。第三只眼、火焰纹和彩角分别占据头顶最醒目的位置，几张海报并排时，先看轮廓就能分出角色。",
+        "full_desc_en": "Teeth do much of the expressive work. A row of rounded teeth and slightly raised corners make a gentle grin. Two rows of interlocking fangs with a sliver of black between them give the same broad mouth a fiercer look.\n\nThe Chinese and English titles stay along the top, leaving white space around each figure. A third eye, a flame crest or a pair of bright horns gives each head a distinct outline when the posters hang together.",
         "images": [
           {
             "url": "/works/editions-26/legacy-folk-1.webp",
@@ -2188,7 +2287,7 @@
       "title_en": "Little Folk Monsters",
       "category_en": "AI Illustration / Character Design",
       "client_en": "Cultural & Creative District",
-      "description_en": "Six little monsters borrow their wide eyes and decorated brows from traditional Chinese cloth tigers.",
+      "description_en": "For a cultural district, we created six monster characters and a poster series inspired by the painted brows, wide eyes and broad mouths of traditional Chinese cloth tigers.",
       "discipline": "character"
     },
     {
@@ -2197,16 +2296,16 @@
       "title": "马年纪念邮票设计",
       "category": "平面设计 / 纪念邮票",
       "year": "2025",
-      "description": "十二枚马年纪念邮票设计稿，画出马扬蹄、转身和奔跑的姿态。",
+      "description": "完成十二枚马年纪念邮票的图案设计与整版编排，在方寸画面里表现马的不同步态。",
       "detail_content": {
-        "full_desc": "### 邮票这么小，怎么画清马的动作？\n\n先用马背的弧线和四蹄的位置定姿势，再把卷纹放在肩头和后腿，腿脚之间留白。\n\n### 十二枚怎样组成一套？\n\n每枚都保留白底、齿边和「80 分」面值。马的朝向和主色逐枚变化，整版排成三列四行。",
-        "full_desc_en": "### How can a pose read at stamp size?\n\nThe curve of the back and the placement of the hooves define the pose. Scrolls accent the shoulders and haunches, leaving clear gaps between the legs.\n\n### What ties the set together?\n\nEach design has a white ground, perforated edges and an 80-fen mark. Colors and poses vary across the three columns and four rows."
+        "full_desc": "缩到邮票大小，四条腿很容易并在一起。画每一匹马时，先用背线确定身体的倾斜，再错开前后蹄的位置。肩头和后腿画满彩色卷纹，腿间的白底则尽量留足。\n\n整版按三列四行排列，白底、齿边与「80 分」面值贯穿全套。相邻两枚错开深浅色和奔跑方向，单看一枚能读出姿态，连起来看也有节奏。",
+        "full_desc_en": "At stamp size, four legs can easily merge. We used the curve of the back to set the angle of the body, then staggered the hooves. Colored scrolls fill the shoulders and haunches, leaving clear white gaps between the legs.\n\nThe sheet has three columns and four rows. Each stamp shares a white ground, perforated border and 80-fen mark. Changes in color and direction give the sheet a rhythm while keeping each pose legible on its own."
       },
       "client": "文创公司",
       "title_en": "Year of the Horse · Commemorative Stamp Design",
       "category_en": "Graphic Design / Postage Stamps",
       "client_en": "Cultural Product Company",
-      "description_en": "Twelve stamp concepts for the Year of the Horse show horses lifting a hoof, turning and galloping.",
+      "description_en": "We designed twelve commemorative stamp concepts for the Year of the Horse and arranged them on a single sheet, exploring how to show movement at a small scale.",
       "discipline": "craft"
     },
     {
@@ -2216,10 +2315,10 @@
       "category": "角色设计 / 非遗文创",
       "client": "文创公司",
       "year": "2025",
-      "description": "从云南屋脊上的瓦猫取材，设计了四只咧嘴露牙的守护猫。",
+      "description": "取材于云南屋脊上的瓦猫，设计四款大牙猫形象，绘制独立角色图和系列组合海报。",
       "detail_content": {
-        "full_desc": "### 瓦猫的哪个特点最值得保留？\n\n张开的大嘴。把它放大到占半张脸，白牙就成了大牙猫最醒目的标记。\n\n### 四只猫可以怎么用？\n\n方脸配尖牙，适合当守门的主角。圆眼睛配一排大门牙，神情更亲切。四只可以做一套贴纸，单独一只也适合放在包装上。",
-        "full_desc_en": "### Which feature comes straight from the roof cats?\n\nThe wide open mouth. It takes up half the face, making the white teeth the signature of Big-Tooth Cat.\n\n### Where could the four cats appear?\n\nSharp teeth give the square-faced cat a guard’s fierce look. Round eyes and big front teeth make a friendlier face. The four could form a sticker set or appear individually on packaging.",
+        "full_desc": "把瓦猫张开的嘴放大到接近半张脸，白牙成了四个角色共同的标记。方脸的猫张着两排三角尖牙，守门的气势最足。换成一排圆门牙，再把眼睛画圆，神情就亲近了许多。\n\n海报里四只猫排成两行，正面坐姿让脸形的差别一目了然。黑、红、白构成大色块，耳尖、额纹和尾巴上的几抹蓝色彼此呼应。",
+        "full_desc_en": "The open mouth takes up nearly half the face, making white teeth the signature of the set. Two rows of triangular fangs give the square-faced cat a formidable look. Rounded front teeth and circular eyes soften the expression.\n\nThe poster seats the four cats in two rows, all facing forward so their face shapes are easy to compare. Large areas of black, red and white leave blue as an accent on ears, forehead markings and tails.",
         "images": [
           {
             "url": "/works/editions-26/legacy-cat-1.webp",
@@ -2254,7 +2353,7 @@
       "title_en": "Big-Tooth Cat · Heritage-Inspired Characters",
       "category_en": "Character Design / Folk Art",
       "client_en": "Cultural Product Company",
-      "description_en": "Four grinning guardian cats inspired by the clay roof cats of Yunnan.",
+      "description_en": "Inspired by the clay cats that guard rooftops in Yunnan, we designed four Big-Tooth Cat characters, individual portraits and a group poster.",
       "discipline": "character"
     },
     {
@@ -2266,11 +2365,11 @@
       "title_en": "Animal Roll Call",
       "category": "插画 / 视觉研究",
       "category_en": "Illustration & Visual Studies",
-      "description": "十六只小动物各占一格，排成一张手绘动物图谱。",
-      "description_en": "Sixteen hand-drawn animals line up for a group portrait.",
+      "description": "手绘十六个动物角色，编排成一张四行四列的图谱，练习用简单的五官区分性格。",
+      "description_en": "This hand-drawn chart brings sixteen animal characters into a four-by-four grid, exploring how a few facial marks can suggest personality.",
       "detail_content": {
-        "full_desc": "### 怎样让动物有自己的脾气？\n\n从眼神下手。小兔压低眉毛瞪着前面，橘猫的两只眼睛却各看一边。\n\n### 这张图适合怎么用？\n\n十六只动物各占一格，放在一起可以做儿童认知海报。把方格拆开，就能做成一套动物配对卡。",
-        "full_desc_en": "### What gives each animal a personality?\n\nStart with the eyes. The rabbit scowls beneath lowered brows, while the orange cat looks in two directions at once.\n\n### How could the chart be used?\n\nThe full grid could help children learn animal names on a poster. Each square could also become a card in a matching game.",
+        "full_desc": "每个格子能容纳的细节很少，眼睛稍微动一点，表情就变了。兔子的眉毛往下压，目光直直瞪向前方。橘猫的两颗瞳孔却各偏向一边，配上端正的坐姿，显得有些走神。\n\n排图时给长耳朵和翘尾巴各留出余地，格子之间只靠白纸隔开。轮廓保留手绘时的抖动，局部色块稍微越过边线，让规整的方阵看起来松快一些。",
+        "full_desc_en": "With little space for detail in each square, a slight shift of the eyes changes the expression. Lowered brows give the rabbit a glare. The orange cat sits upright, but its pupils drift apart in a distracted stare.\n\nWe left room for long ears and curling tails, using the white of the page to separate the animals. Uneven outlines and patches of color that stray past the edges loosen up the regular grid.",
         "images": [
           {
             "url": "/works/f4vf4d4.jpg",
@@ -2293,11 +2392,11 @@
       "title_en": "Tea by the Window",
       "category": "插画 / 视觉研究",
       "category_en": "Illustration & Visual Studies",
-      "description": "十六幅茶主题插画，用不同的花窗框出一壶茶和窗外的景色。",
-      "description_en": "Sixteen tea illustrations frame a kettle and a view through different garden windows.",
+      "description": "以花窗和提梁壶为题，绘制十六幅茶景插画，用窗格组织每一幅画的前后层次。",
+      "description_en": "In this series of sixteen tea illustrations, garden windows frame kettles with arched handles and set the depth of each scene.",
       "detail_content": {
-        "full_desc": "### 窗格、竹叶和山石之间，茶壶怎样突出？\n\n把壶身画成深色剪影，放在窗内最亮的地方。提梁中间留空，透出天光。\n\n### 十六幅画可以怎么用？\n\n每扇窗都能单独做一张茶卡。用在茶叶包装上，还可以用窗外的天色区分不同口味。",
-        "full_desc_en": "### How does the kettle stand out among the bamboo and rocks?\n\nIts dark silhouette sits against the brightest part of the window. The arch of the handle lets the sky show through.\n\n### How could the sixteen scenes be used?\n\nEach window could frame a tea card. On packaging, a different sky color could help people tell blends apart.",
+        "full_desc": "窗棂、竹叶和山石都有细密的线条，茶壶再画得细就容易混在里面。壶身压成一块深色，放在窗内最亮的地方，提梁中间透出一小片天光，缩小后也看得清壶形。\n\n十六幅画里，窗框在方形、八角形和曲线之间变化。壶与窗的高低关系也跟着调整，有时让竹叶从前景探入，有时让远处的亭子从提梁中间露出来。",
+        "full_desc_en": "Fine lines describe the lattice, bamboo and rocks. To keep the kettle distinct, we placed its dark silhouette against the brightest part of the view. A patch of sky inside the handle keeps the shape clear even at thumbnail size.\n\nSquare, octagonal and curved frames change the position of the kettle in each scene. In some views, bamboo enters from the foreground. In others, a distant pavilion peeks through the arch of the handle.",
         "images": [
           {
             "url": "/works/frame-152624.jpg",
@@ -2320,11 +2419,11 @@
       "title_en": "Horses in Shape and Pattern",
       "category": "插画 / 视觉研究",
       "category_en": "Illustration & Visual Studies",
-      "description": "三组马的插画，从几何拼色画到云纹和飞燕。",
-      "description_en": "Three studies of horses, from geometric shapes to clouds and swallows.",
+      "description": "围绕马的造型完成三组插画研究，分别尝试几何拼色、单幅装饰构图和八匹马的纹样组合。",
+      "description_en": "Three illustration studies explore the horse through geometric shapes, a decorative composition and a group of eight patterned figures.",
       "detail_content": {
-        "full_desc": "### 几何马怎么拼出来？\n\n方块拼出身子，弧线画出鬃毛。调整几块长条的位置，马就从站立变成了抬蹄。\n\n### 传统纹样有哪两种用法？\n\n单幅里，卷云围成一圈，飞燕环绕红马。八匹马的组图里，花纹落在马身和鞍具上。",
-        "full_desc_en": "### How do the geometric horses take shape?\n\nBlocks form the body and curves shape the mane. Shifting a few rectangular pieces turns a standing horse into one lifting a hoof.\n\n### Where do the traditional patterns appear?\n\nIn the single print, curling clouds and swallows circle a red horse. In the group of eight, patterns decorate the horses’ coats and saddles.",
+        "full_desc": "几何组把马身拆成长方形、三角形和圆弧。腿部只用几根窄色条，稍稍改变角度和间距，就能看出哪一匹站着，哪一匹正要抬蹄。\n\n另外两组用同一个题材试了两种纹样布局。单幅里，云纹在红马身外围成圆，飞燕沿着外圈盘旋。画八匹马时，把纹样收进马身和鞍具，留出干净的背景来比较步态。",
+        "full_desc_en": "The geometric studies build the horse from rectangles, triangles and arcs. Narrow strips of color form the legs. Small shifts in angle and spacing distinguish a standing horse from one about to lift a hoof.\n\nThe other studies explore where ornament belongs. In the single print, clouds form a ring around a red horse, with swallows circling beyond. In the group of eight, patterns sit on the coats and saddles, leaving a quiet background against which to compare the poses.",
         "images": [
           {
             "url": "/works/frame-12522.jpg",
@@ -2368,11 +2467,11 @@
       "title_en": "Silks in Motion",
       "category": "插画 / 视觉研究",
       "category_en": "Illustration & Visual Studies",
-      "description": "一组戏曲人物插画，用彩色弧线画出水袖甩开的动作。",
-      "description_en": "Sweeping bands of color follow the flight of a Chinese opera performer’s sleeves.",
+      "description": "为戏曲旦角绘制系列人物插画，结合半身特写与全身构图，表现水袖从起势到甩开的轨迹。",
+      "description_en": "This series of Chinese opera illustrations uses close portraits and full-length views of dan roles to trace the sweep of long silk sleeves.",
       "detail_content": {
-        "full_desc": "### 人物身上保留了哪些戏曲特征？\n\n头面上的彩球、上挑的眼妆和指尖的手势都画得很清楚，衣褶则简化成大块颜色。\n\n### 特写和全身像各适合放在哪里？\n\n海报可以用特写，让人先看见眼神和头饰。竖版节目单可以放全身像，留出上下空间，把甩袖的动作画完整。",
-        "full_desc_en": "### Which details identify the performer?\n\nThe colorful pom-poms, upswept eye makeup and poised fingers are drawn in detail. Broad shapes of color suggest the folds of the costume.\n\n### Where would the two views work best?\n\nA close-up draws attention to the eyes and headdress on a poster. A tall program cover could show the full sweep of the sleeves.",
+        "full_desc": "半身像里，头面上的彩球、眼尾的挑线和指尖的手势都画得细。衣褶只留几块大色面，让视线从人物的眼神移到手腕，再顺着袖口看出去。\n\n画全身时，把水袖拉成长弧，宽处从身前横过，窄处绕到肩后。几条色带交叠时留出透色和空隙，分清前后，也让抬手和转身的方向更清楚。",
+        "full_desc_en": "In the closer views, detail concentrates on the headdress ornaments, upswept eye makeup and fingertips. Broad planes of color simplify the costume folds, leading the eye from the face to the wrist and out along the sleeve.\n\nIn the full-length compositions, wide arcs cross the figure and taper behind the shoulders. Gaps and translucent overlaps separate the ribbons of color and clarify the direction of a raised hand or a turn.",
         "images": [
           {
             "url": "/works/未命名项目-图层-1-2025-09-30t144100.152.png",
