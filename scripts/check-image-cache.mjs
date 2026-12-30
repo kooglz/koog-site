@@ -31,6 +31,24 @@ assert.ok(Object.keys(revisions).length, 'No versioned media found');
 assert.ok(!precache.some(entry => /(^|\/)admin\//.test(entry.url)), 'Admin editor must not be precached');
 
 const digest = (algorithm, bytes) => createHash(algorithm).update(bytes).digest('hex');
+// Apple launch PNGs are emitted by Vite, outside the public media catalogue.
+const html = readFileSync('dist/index.html', 'utf8');
+const launches = new Map();
+for (const [tag] of html.matchAll(/<link\b[^>]*rel="apple-touch-startup-image"[^>]*>/g)) {
+  const [, path, version] = tag.match(/href="[^"]*?\/(startup\/[^"]+\.png)\?v=([a-f0-9]{12})"/) || [];
+  assert.ok(path && !launches.has(path), `Missing or duplicate startup image: ${tag}`);
+  const png = readFileSync(`dist/${path}`);
+  assert.equal(version, digest('sha256', png).slice(0, 12), `Stale startup version: ${path}`);
+  const entry = precache.find(e => e.url === path);
+  assert.equal(entry?.revision, digest('md5', png), `Missing or stale startup precache: ${path}`);
+  launches.set(path, version);
+}
+assert.ok(launches.size, 'No Apple launch screens');
+for (const path of launches.keys()) {
+  const pair = path.replace(/-(light|dark)\.png$/, (_, scheme) => scheme === 'light' ? '-dark.png' : '-light.png');
+  assert.ok(pair !== path && launches.has(pair), `Missing launch theme: ${path}`);
+}
+console.log(`Verified ${launches.size} versioned, precached Apple launch screens.`);
 const normalize = url => {
   url = new URL(url);
   url.hash = '';

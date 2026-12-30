@@ -4,20 +4,25 @@ import { resolve } from 'path'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import { VitePWA } from 'vite-plugin-pwa'
+import { launchColors, launchScreens } from './scripts/launch-screens'
 import catalogue from './public/content/works.json'
 import sheets from './src/components/illustration-layers.json'
 import revisions from './src/generated/media-revisions.json'
 
 const base = process.env.GITHUB_PAGES === 'true' ? '/koog-site/' : '/';
 
-// Inline the complete mark before first paint, without a media or script request.
+// Inline both marks so the initial theme can paint without another request.
 function inlineOpening(): Plugin {
-  const file = resolve(__dirname, 'src/assets/koog-opening.svg');
+  const files = ['koog-opening.svg', 'koog-opening-light.svg'].map(name =>
+    resolve(__dirname, 'src/assets', name));
   return {
     name: 'inline-koog-opening',
-    buildStart() { this.addWatchFile(file); },
+    buildStart() {
+      for (const file of files) this.addWatchFile(file);
+    },
     transformIndexHtml(html) {
-      return html.replace('<!--koog-opening-->', () => readFileSync(file, 'utf8'));
+      return html.replace('<!--koog-opening-->', () =>
+        files.map(file => readFileSync(file, 'utf8')).join('\n'));
     },
   };
 }
@@ -84,6 +89,7 @@ export default defineConfig({
     adminEntry(),
     inlineOpening(),
     preloadHero(),
+    launchScreens(base),
     VitePWA({
       registerType: 'autoUpdate',
       includeAssets: [
@@ -99,8 +105,7 @@ export default defineConfig({
         name: 'KOOG DESIGN',
         short_name: 'KOOG',
         description: 'KOOG DESIGN - 创意设计工作室',
-        theme_color: '#000000',
-        background_color: '#000000',
+        ...launchColors,
         display: 'standalone',
         orientation: 'portrait',
         scope: '/',
