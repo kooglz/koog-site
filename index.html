@@ -2,38 +2,15 @@
 <html lang="zh-CN">
   <head>
     <meta charset="UTF-8" />
-    <meta name="color-scheme" content="light dark" />
-    <meta name="theme-color" content="#fafbfd" />
-    <!-- Match the native launch surface before the SVG, fonts or React arrive. -->
-    <style id="launch-canvas">
-      :root { --launch-bg: #fafbfd; background-color: var(--launch-bg); }
-      @media (prefers-color-scheme: dark) {
-        :root:not([data-theme]) { --launch-bg: #000000; }
-      }
-      :root[data-theme="dark"] { --launch-bg: #000000; }
-    </style>
     <script>
       // Apply saved preferences before first paint, including installed PWA launches.
       (() => {
         let theme, language;
         try { theme = localStorage.getItem('koog-theme'); language = localStorage.getItem('koog-language'); } catch {}
+        if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         const root = document.documentElement;
-        const tint = document.querySelector('meta[name="theme-color"]');
-        const apply = mode => {
-          root.dataset.theme = mode;
-          root.style.colorScheme = mode;
-          tint.content = mode === 'dark' ? '#000000' : '#fafbfd';
-        };
-        if (theme === 'light' || theme === 'dark') apply(theme);
-        else {
-          const system = matchMedia('(prefers-color-scheme: dark)');
-          const sync = () => apply(system.matches ? 'dark' : 'light');
-          sync();
-          // A new browsing context may receive its appearance after parsing the head.
-          requestAnimationFrame(() => {
-            if (document.getElementById('launch-canvas') && !document.querySelector('#splash-screen.hidden')) sync();
-          });
-        }
+        root.dataset.theme = theme;
+        root.style.colorScheme = theme;
         root.dataset.lang = language === 'en' ? 'en' : 'cn';
         root.lang = language === 'en' ? 'en' : 'zh-CN';
       })();
@@ -45,6 +22,7 @@
     <link rel="apple-touch-icon-precomposed" href="/apple-touch-icon-precomposed.png" />
     <link rel="mask-icon" href="/icons/maskable-icon-512x512.png" color="#000000" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#000000" />
     <meta name="description" content="KOOG DESIGN - 创意设计工作室" />
     
     <!-- Open Graph Meta Tags for Social Sharing -->
@@ -84,7 +62,7 @@
         width: 100vw;
         height: 100vh;
         height: 100dvh;
-        background-color: var(--launch-bg);
+        background: #000;
         display: flex;
         align-items: center;
         justify-content: center;
@@ -95,10 +73,8 @@
         opacity: 0;
         pointer-events: none;
       }
-      :root[data-theme="light"] #koog-opening,
-      :root:not([data-theme="light"]) #koog-dawn { display: none; }
-      /* Both marks use the centred 800 × 640 detail in the original 2160 × 3840 frame. */
-      #splash-screen > svg {
+      /* Match the centred 800 × 640 detail in the original 2160 × 3840 frame. */
+      #koog-opening {
         width: 29.63vw;
         max-width: 16.667vh;
         height: auto;
@@ -120,11 +96,7 @@
         // Keep a bounded exit even if the browser suppresses CSS animations.
         setTimeout(() => {
           splash.classList.add('hidden');
-          splash.dispatchEvent(new Event('koog:reveal'));
-          setTimeout(() => {
-            splash.remove();
-            document.getElementById('launch-canvas')?.remove();
-          }, reduced ? 0 : 500);
+          setTimeout(() => splash.remove(), reduced ? 0 : 500);
         }, reduced ? 350 : 1667);
 
         // Only identity callbacks need the editor's third-party widget on the public site.
