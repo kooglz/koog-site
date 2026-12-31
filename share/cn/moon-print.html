@@ -30,7 +30,14 @@
     <link rel="icon" type="image/png" sizes="180x180" href="https://kooglz.github.io/koog-site/share-images/moon-print.png?v=5a216e4df952">
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
-    <style id="launch-canvas">:root { background-color: #000; }</style>
+    <meta id="launch-scheme" name="color-scheme" content="dark" />
+    <style id="launch-canvas">
+      :root, body {
+        color-scheme: only dark !important;
+        background-color: #000 !important;
+        transition: none !important;
+      }
+    </style>
     <script>
       // Apply saved preferences before first paint, including installed PWA launches.
       (() => {
@@ -44,7 +51,6 @@
         if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         const root = document.documentElement;
         root.dataset.theme = theme;
-        root.style.colorScheme = theme;
         root.dataset.lang = language === 'en' ? 'en' : 'cn';
         root.lang = language === 'en' ? 'en' : 'zh-CN';
       })();
@@ -116,7 +122,7 @@
       /* Continue the native iOS first frame. Skip the 8% lead-in to the
          orbit, without replaying the star from zero or changing Safari. */
       @media (display-mode: standalone) {
-        #splash-screen { height: 100vh; }
+        #splash-screen { inset: 0; width: auto; height: auto; }
       }
       @media (display-mode: standalone) and (prefers-reduced-motion: no-preference) {
         #splash-screen #koog-opening .star { animation-name: none; }
@@ -134,54 +140,54 @@
             art.href = "/koog-site/works/yun-26/motion-yunmiemie-f0900d52726a.webp?v=f0900d52726a";
             document.head.append(art);
           }</script>
-    <script type="module" crossorigin src="/koog-site/assets/main-D9zyFgli.js"></script>
+    <script type="module" crossorigin src="/koog-site/assets/main-BKzyiBft.js"></script>
     <link rel="stylesheet" crossorigin href="/koog-site/assets/main-BxUO2SiH.css" data-app-css fetchpriority="high" media="print" onload="this.media='all'">
-    <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/640x1136-star-dark.png?v=ce4ad09c2509">
-    <link rel="apple-touch-startup-image" media="(device-width: 320px) and (device-height: 568px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/1136x640-star-dark.png?v=116408144f41">
-    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/750x1334-star-dark.png?v=cfe7131efacc">
-    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 667px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/1334x750-star-dark.png?v=443487cac5a9">
+    <link rel="apple-touch-startup-image" media="(device-width: 320px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/640x1136-star-dark.png?v=ce4ad09c2509">
+    <link rel="apple-touch-startup-image" media="(device-width: 320px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/1136x640-star-dark.png?v=116408144f41">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/750x1334-star-dark.png?v=cfe7131efacc">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/1334x750-star-dark.png?v=443487cac5a9">
     <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1242x2208-star-dark.png?v=32dbb0d8aa71">
     <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 736px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2208x1242-star-dark.png?v=ee5d239db54c">
-    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1125x2436-star-dark.png?v=7758185e2fb3">
-    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (device-height: 812px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2436x1125-star-dark.png?v=289f7c413a4d">
-    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/828x1792-star-dark.png?v=dd732aed7ef5">
-    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/1792x828-star-dark.png?v=687466902e1c">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1125x2436-star-dark.png?v=7758185e2fb3">
+    <link rel="apple-touch-startup-image" media="(device-width: 375px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2436x1125-star-dark.png?v=289f7c413a4d">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/828x1792-star-dark.png?v=dd732aed7ef5">
+    <link rel="apple-touch-startup-image" media="(device-width: 414px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/1792x828-star-dark.png?v=687466902e1c">
     <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1242x2688-star-dark.png?v=813b03f6450e">
     <link rel="apple-touch-startup-image" media="(device-width: 414px) and (device-height: 896px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2688x1242-star-dark.png?v=05c2160d7da9">
-    <link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1080x2340-star-dark.png?v=4f231c2b9abe">
-    <link rel="apple-touch-startup-image" media="(device-width: 360px) and (device-height: 780px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2340x1080-star-dark.png?v=0b5589e9787a">
-    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1170x2532-star-dark.png?v=73a1f3b30b25">
-    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (device-height: 844px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2532x1170-star-dark.png?v=02c61de3a860">
-    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1284x2778-star-dark.png?v=90f4e5f48cd8">
-    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (device-height: 926px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2778x1284-star-dark.png?v=052a0234e75d">
-    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1179x2556-star-dark.png?v=93297d689714">
-    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (device-height: 852px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2556x1179-star-dark.png?v=ccb45fa044f7">
-    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1290x2796-star-dark.png?v=4a34f757a386">
-    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (device-height: 932px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2796x1290-star-dark.png?v=ddfd29af7e18">
-    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1206x2622-star-dark.png?v=553c40b779a0">
-    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (device-height: 874px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2622x1206-star-dark.png?v=5dd81f305555">
-    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1320x2868-star-dark.png?v=b8ca2c794423">
-    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (device-height: 956px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2868x1320-star-dark.png?v=3b61066f9a9b">
-    <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1260x2736-star-dark.png?v=9814956f5f8e">
-    <link rel="apple-touch-startup-image" media="(device-width: 420px) and (device-height: 912px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2736x1260-star-dark.png?v=0b8063771c8d">
-    <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/1488x2266-star-dark.png?v=59a36608d5d8">
-    <link rel="apple-touch-startup-image" media="(device-width: 744px) and (device-height: 1133px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/2266x1488-star-dark.png?v=7cb30f2e7af4">
-    <link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/1536x2048-star-dark.png?v=8596d56fa7fe">
-    <link rel="apple-touch-startup-image" media="(device-width: 768px) and (device-height: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/2048x1536-star-dark.png?v=2a562d203916">
-    <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/1620x2160-star-dark.png?v=b65d13b66fc1">
-    <link rel="apple-touch-startup-image" media="(device-width: 810px) and (device-height: 1080px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/2160x1620-star-dark.png?v=f05602e6e580">
-    <link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/1640x2360-star-dark.png?v=af8a65d3e1ba">
-    <link rel="apple-touch-startup-image" media="(device-width: 820px) and (device-height: 1180px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/2360x1640-star-dark.png?v=8f5118041127">
+    <link rel="apple-touch-startup-image" media="(device-width: 360px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1080x2340-star-dark.png?v=4f231c2b9abe">
+    <link rel="apple-touch-startup-image" media="(device-width: 360px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2340x1080-star-dark.png?v=0b5589e9787a">
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1170x2532-star-dark.png?v=73a1f3b30b25">
+    <link rel="apple-touch-startup-image" media="(device-width: 390px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2532x1170-star-dark.png?v=02c61de3a860">
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1284x2778-star-dark.png?v=90f4e5f48cd8">
+    <link rel="apple-touch-startup-image" media="(device-width: 428px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2778x1284-star-dark.png?v=052a0234e75d">
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1179x2556-star-dark.png?v=93297d689714">
+    <link rel="apple-touch-startup-image" media="(device-width: 393px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2556x1179-star-dark.png?v=ccb45fa044f7">
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1290x2796-star-dark.png?v=4a34f757a386">
+    <link rel="apple-touch-startup-image" media="(device-width: 430px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2796x1290-star-dark.png?v=ddfd29af7e18">
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1206x2622-star-dark.png?v=553c40b779a0">
+    <link rel="apple-touch-startup-image" media="(device-width: 402px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2622x1206-star-dark.png?v=5dd81f305555">
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1320x2868-star-dark.png?v=b8ca2c794423">
+    <link rel="apple-touch-startup-image" media="(device-width: 440px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2868x1320-star-dark.png?v=3b61066f9a9b">
+    <link rel="apple-touch-startup-image" media="(device-width: 420px) and (-webkit-device-pixel-ratio: 3) and (orientation: portrait)" href="/koog-site/startup/1260x2736-star-dark.png?v=9814956f5f8e">
+    <link rel="apple-touch-startup-image" media="(device-width: 420px) and (-webkit-device-pixel-ratio: 3) and (orientation: landscape)" href="/koog-site/startup/2736x1260-star-dark.png?v=0b8063771c8d">
+    <link rel="apple-touch-startup-image" media="(device-width: 744px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/1488x2266-star-dark.png?v=59a36608d5d8">
+    <link rel="apple-touch-startup-image" media="(device-width: 744px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/2266x1488-star-dark.png?v=7cb30f2e7af4">
+    <link rel="apple-touch-startup-image" media="(device-width: 768px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/1536x2048-star-dark.png?v=8596d56fa7fe">
+    <link rel="apple-touch-startup-image" media="(device-width: 768px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/2048x1536-star-dark.png?v=2a562d203916">
+    <link rel="apple-touch-startup-image" media="(device-width: 810px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/1620x2160-star-dark.png?v=b65d13b66fc1">
+    <link rel="apple-touch-startup-image" media="(device-width: 810px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/2160x1620-star-dark.png?v=f05602e6e580">
+    <link rel="apple-touch-startup-image" media="(device-width: 820px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/1640x2360-star-dark.png?v=af8a65d3e1ba">
+    <link rel="apple-touch-startup-image" media="(device-width: 820px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/2360x1640-star-dark.png?v=8f5118041127">
     <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/1668x2224-star-dark.png?v=44bb73983e9d">
     <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1112px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/2224x1668-star-dark.png?v=a2fe62a2e126">
     <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/1668x2388-star-dark.png?v=a3fd6c126f0e">
     <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1194px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/2388x1668-star-dark.png?v=3ce2f14cbf7a">
     <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/1668x2420-star-dark.png?v=0d7a6a24a4aa">
     <link rel="apple-touch-startup-image" media="(device-width: 834px) and (device-height: 1210px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/2420x1668-star-dark.png?v=28ed70792f75">
-    <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/2048x2732-star-dark.png?v=411f42c16c11">
-    <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (device-height: 1366px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/2732x2048-star-dark.png?v=3ce463e65838">
-    <link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/2064x2752-star-dark.png?v=2b6d7eb76464">
-    <link rel="apple-touch-startup-image" media="(device-width: 1032px) and (device-height: 1376px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/2752x2064-star-dark.png?v=0c25f4b485e2">
+    <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/2048x2732-star-dark.png?v=411f42c16c11">
+    <link rel="apple-touch-startup-image" media="(device-width: 1024px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/2732x2048-star-dark.png?v=3ce463e65838">
+    <link rel="apple-touch-startup-image" media="(device-width: 1032px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/2064x2752-star-dark.png?v=2b6d7eb76464">
+    <link rel="apple-touch-startup-image" media="(device-width: 1032px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/2752x2064-star-dark.png?v=0c25f4b485e2">
   <link rel="manifest" href="/koog-site/manifest.webmanifest"></head>
   <body>
     <img data-share-cover hidden loading="lazy" alt="" width="512" height="512" src="https://kooglz.github.io/koog-site/share-images/moon-print.jpg?v=807c8105e582">
@@ -449,6 +455,7 @@
             setTimeout(reveal, 50);
             return;
           }
+          document.getElementById('launch-scheme')?.remove();
           document.getElementById('launch-canvas')?.remove();
           splash.classList.add('hidden');
           splash.dispatchEvent(new Event('koog:reveal'));
