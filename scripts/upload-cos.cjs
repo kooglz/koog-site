@@ -2,6 +2,7 @@ const COS = require('cos-nodejs-sdk-v5');
 const fs = require('fs');
 const path = require('path');
 const { createHash } = require('node:crypto');
+const { refresh } = require('./purge-cdn.cjs');
 
 // 检查环境变量
 const { SECRET_ID, SECRET_KEY, BUCKET, REGION } = process.env;
@@ -107,12 +108,18 @@ async function uploadFiles() {
   const files = getAllFiles(distPath).sort((a,b) => rank(a)-rank(b));
   console.log(`Found ${files.length} files to upload...`);
   const media = await listMedia();
+  const changedIcons = [];
 
   let successCount = 0;
   let retainedCount = 0;
   let failCount = 0;
 
   for (const filePath of files) {
+    // The worker also warms unversioned paths. Retire just the changed icon
+    // and launch URLs before publishing a shell that would cache old bytes.
+    if (rank(filePath) > 1 && changedIcons.length) {
+      while (changedIcons.length) await refresh(changedIcons.splice(0, 100));
+    }
     // 计算相对路径作为 Key
     const key = path.relative(distPath, filePath).replace(/\\/g, '/'); // Windows 路径兼容
     const mimeType = getMimeType(filePath);
@@ -153,6 +160,9 @@ async function uploadFiles() {
         });
       });
       console.log(`✅ Uploaded: ${key} (${mimeType})`);
+      if (/^(?:icons\/|startup\/|apple-touch-icon(?:-precomposed)?\.png$|favicon\.ico$|koog-glass\.svg$|new-logo\.png$)/.test(key)) {
+        changedIcons.push('/' + key);
+      }
       successCount++;
     } catch (err) {
       console.error(`❌ Failed: ${key}`, err);

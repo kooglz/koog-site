@@ -10,7 +10,7 @@ locale: zh_Hans
 site_url: https://www.koogdesign.top
 display_url: http://localhost:5173
 logo:
-  src: /new-logo.png
+  src: /new-logo.png?v=6482ac36c71b
   show_in_header: true
 media_processing:
   enabled: true

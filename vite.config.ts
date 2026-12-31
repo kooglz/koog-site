@@ -10,6 +10,7 @@ import sheets from './src/components/illustration-layers.json'
 import revisions from './src/generated/media-revisions.json'
 
 const base = process.env.GITHUB_PAGES === 'true' ? '/koog-site/' : '/';
+const iconUrl = (file: keyof typeof revisions) => base + file + '?v=' + revisions[file];
 
 // Inline the complete mark before first paint, without a media or script request.
 function inlineOpening(): Plugin {
@@ -24,7 +25,9 @@ function inlineOpening(): Plugin {
         const host = process.env.GITHUB_PAGES === 'true' ? 'https://kooglz.github.io' : 'https://www.koogdesign.top';
         return html
           .replace('<!--koog-opening-->', () => readFileSync(file, 'utf8'))
-          .replaceAll('https://www.koogdesign.top/' + share, host + base + share + '?v=' + revisions[share])
+          .replaceAll('https://www.koogdesign.top/' + share, host + iconUrl(share))
+          .replace(/href="\/(?:koog-site\/)?(icons\/[\w.-]+|apple-touch-icon(?:-precomposed)?\.png)"/g, (_, file) =>
+            'href="' + iconUrl(file) + '"')
           // Fetch the app CSS in parallel with the first paint of the inline SVG.
           .replace(/<link rel="stylesheet" crossorigin href="([^"]+\.css)">/g,
             '<link rel="stylesheet" crossorigin href="$1" data-app-css fetchpriority="high" media="print" onload="this.media=\'all\'">');
@@ -122,17 +125,17 @@ export default defineConfig({
         start_url: '/?v=1.1.1', // 已安装 PWA 的稳定启动入口，普通发布不修改
         icons: [
           {
-            src: '/icons/pwa-192x192.png',
+            src: iconUrl('icons/pwa-192x192.png'),
             sizes: '192x192',
             type: 'image/png',
           },
           {
-            src: '/icons/pwa-512x512.png',
+            src: iconUrl('icons/pwa-512x512.png'),
             sizes: '512x512',
             type: 'image/png',
           },
           {
-            src: '/icons/maskable-icon-512x512.png',
+            src: iconUrl('icons/maskable-icon-512x512.png'),
             sizes: '512x512',
             type: 'image/png',
             purpose: 'maskable',

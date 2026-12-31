@@ -1,5 +1,11 @@
 # KOOG 开场与导航标志
 
+## 黑银玻璃标志
+
+导航使用 `public/koog-glass.svg` 方形原稿，圆角由导航容器裁切。图标从同版的 `src/assets/koog-glass.png`（2048 × 2048）直接缩放。更新这两份原稿时，同步替换独立开场中 `#koog-opening` 的 SVG 和导航扫光的四条曲面路径，再从仓库根目录运行 `node scripts/generate-icons.mjs` 和 `npm run build`。
+
+PWA、Apple 触摸图标、后台与首页分享使用同版黑银图。原稿的 K 和光环在可遮罩图标的安全圆内，保留满版玻璃背景。Safari 固定标签使用同轮廓的单色 SVG。作品分享继续使用各自的封面。iOS 启动图由构建脚本从开场星芒生成。
+
 ## 原片与动效
 
 原片 `public/logo-animation.mp4` 为 2160 × 3840、30 fps 的单一固定镜头，共 50 帧，音轨静音。下面的时间从第 0 帧算起。观察来自原片，右栏记录这次网页重绘的做法。原始制作工程和缓动曲线未知。

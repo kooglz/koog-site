@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="-23 -102 840 840" role="img" aria-label="KOOG">
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="2048" height="2048" viewBox="-23 -102 840 840" role="img" aria-label="KOOG">
   <defs>
     <radialGradient id="glass" cx=".22" cy="-.15" r="1.2">
       <stop stop-color="#6a717a"/><stop offset=".29" stop-color="#24262b"/>
@@ -33,8 +33,8 @@
     <radialGradient id="light-2" xlink:href="#soft" gradientTransform="translate(487 131) rotate(-32) scale(151 65)"/>
     <radialGradient id="light-3" xlink:href="#soft" gradientTransform="translate(502 482) rotate(46) scale(145 69)"/>
     <path id="face-top" d="M237 338 C442 211 410 85 274 90 L237 338Z"/>
-    <path id="face-left" d="M237 338 Q263 322 284 305 C308 308 345 319 350 330 C357 343 359 375 358 400 C358 494 285 533 207 536Z"/>
-    <path id="face-wing" d="M480 305 Q478 274 501 244 L620 90 C446 80 393 151 395 230 Q394 274 405 283 C417 293 451 301 480 305Z"/>
+    <path id="face-left" d="M237 338 Q263 322 284 305 C349 317 365 346 356 418 C346.25 496 280 533.2 207 536Z"/>
+    <path id="face-wing" d="M480 305 Q478 274 501 244 L620 90 C471.6 81.47 411 132 398 197 C385 262 405 292 480 305Z"/>
     <path id="face-foot" d="M480 305 Q479 333 497 359 L601 536 C512 536 457 531 423 484 C392 437 396 350 461 305Z"/>
     <radialGradient id="glow">
       <stop stop-color="white" stop-opacity=".77"/><stop offset=".52" stop-color="#c0d2ed" stop-opacity=".25"/>
@@ -45,7 +45,7 @@
     </filter>
     <path id="koog-orbit" d="M245 289 C99 380 93 455 260 423 C363 406 495 343 560 298 C685 213 674 157 556 174 C708 150 692 220 560 301 C478 355 363 406 260 428 C59 467 92 385 245 289Z"/>
   </defs>
-  <rect x="-23" y="-102" width="840" height="840" rx="252" fill="url(#glass)"/>
+  <rect x="-23" y="-102" width="840" height="840" fill="url(#glass)"/>
   <g>
     <use xlink:href="#face-top" fill="url(#koog-top)"/>
     <use xlink:href="#face-top" fill="url(#light-0)"/>
@@ -57,7 +57,7 @@
     <use xlink:href="#face-foot" fill="url(#light-3)"/>
   </g>
   <circle cx="380" cy="305" r="108" fill="url(#glow)" opacity=".68"/>
-  <path fill="white" d="M284 305 C345 295 377 288 398 197 C395 234 393 272 405 283 Q418 294 480 305 C398 315 380 327 356 418 C358 382 359 348 350 330 Q343 317 284 305Z"/>
+  <path fill="white" d="M284 305 C345 295 377 288 398 197 C385 262 405 292 480 305 C398 315 380 327 356 418 C365 346 349 317 284 305Z"/>
   <use xlink:href="#koog-orbit" fill="#e1eeff" filter="url(#reflection)" opacity=".84"/>
   <use xlink:href="#koog-orbit" fill="white" stroke="white" stroke-width="4" stroke-linejoin="round"/>
 </svg>

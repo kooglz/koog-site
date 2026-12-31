@@ -60,6 +60,30 @@ assert.equal(manifest.background_color, '#000000');
 assert.equal(manifest.theme_color, '#000000');
 assert.equal(manifest.start_url, '/?v=1.1.1');
 assert.equal(manifest.id, 'koogdesign-v1');
+const basePath = html.includes('href="/koog-site/manifest.webmanifest"') ? '/koog-site/' : '/';
+const iconUrl = path => basePath + path + '?v=' + revisions[path];
+for (const path of ['icons/favicon-16x16.png', 'icons/favicon-32x32.png', 'icons/favicon.ico',
+  'apple-touch-icon.png', 'apple-touch-icon-precomposed.png', 'icons/pinned-tab.svg']) {
+  assert.ok(html.includes('href="' + iconUrl(path) + '"'), 'Stale browser icon: ' + path);
+}
+for (const [path, size, purpose] of [
+  ['icons/pwa-192x192.png', 192, 'any'], [logo, 512, 'any'], ['icons/maskable-icon-512x512.png', 512, 'maskable'],
+]) {
+  const icon = manifest.icons.find(item => item.src === iconUrl(path));
+  assert.equal(icon?.sizes, size + 'x' + size, 'Missing or stale manifest icon: ' + path);
+  assert.equal(icon.purpose || 'any', purpose);
+  const image = await sharp('dist/' + path).metadata();
+  assert.ok(image.width === size && image.height === size && !image.hasAlpha, 'Invalid PWA icon: ' + path);
+}
+const glass = readFileSync('dist/koog-glass.svg', 'utf8');
+const light = readFileSync('src/components/NavLogoLight.tsx', 'utf8');
+const pinned = readFileSync('dist/icons/pinned-tab.svg', 'utf8');
+const faces = [...glass.matchAll(/<path id="face-[^"]+" d="([^"]+)"/g)].map(m => m[1]);
+assert.equal(faces.length, 4);
+assert.ok(faces.every(d => light.includes(d)), 'Navigation glint differs from the KOOG mark');
+const star = glass.match(/<path fill="white" d="([^"]+)"/)?.[1];
+assert.ok(star && [...faces, star].every(d => html.includes(d) && pinned.includes(d)),
+  'Opening or pinned tab differs from the KOOG mark');
 console.log(`Verified ${launches.size} versioned, precached black launch screens.`);
 for (const base of ['https://cache-check.invalid/', 'https://cache-check.invalid/koog-site/']) {
   const entries = new Map(precache.map(entry => [new URL(entry.url, base).href, entry]));

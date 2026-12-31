@@ -26,7 +26,7 @@ async function call(action,params) {
     request.setTimeout(25000,()=>request.destroy());request.end(payload);
   });
 }
-(async()=>{
+async function refreshEntrypoints() {
   const paths=['/','/index.html','/sw.js','/sw-upgrade.js','/manifest.webmanifest','/registerSW.js','/content/works.json','/content/site.json','/admin/','/admin/index.html','/admin/config.yml','/admin/studio.js?v=20261101-1','/admin/studio.css?v=20261101-1','/admin/preview.css?v=20261101-1'];
   const {start_url} = JSON.parse(readFileSync('dist/manifest.webmanifest','utf8'));
   if (start_url?.startsWith('/?') && !paths.includes(start_url)) paths.push(start_url);
@@ -37,7 +37,9 @@ async function call(action,params) {
   }
   // Each request must fit the status query below, including for larger portfolios.
   for (let i=0; i<paths.length; i+=100) await refresh(paths.slice(i, i+100));
-})().catch(error=>{console.error(error.message);process.exitCode=1;});
+}
+if (require.main === module) refreshEntrypoints().catch(error=>{console.error(error.message);process.exitCode=1;});
+module.exports = { refresh };
 async function refresh(paths) {
   const result=await call('PurgeUrlsCache',{Urls:paths.map(path=>'https://www.koogdesign.top'+path)});
   console.log(`Tencent CDN purge submitted: ${paths.length} entrypoints. Task ${result.TaskId}`);

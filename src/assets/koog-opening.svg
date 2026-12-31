@@ -178,8 +178,8 @@
       <feMerge><feMergeNode in="soft"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
     <path id="koog-a" d="M237 338 C442 211 410 85 274 90 L237 338Z"/>
-    <path id="koog-b" d="M237 338 Q263 322 284 305 C308 308 345 319 350 330 C357 343 359 375 358 400 C358 494 285 533 207 536Z"/>
-    <path id="koog-c" d="M480 305 Q478 274 501 244 L620 90 C446 80 393 151 395 230 Q394 274 405 283 C417 293 451 301 480 305Z"/>
+    <path id="koog-b" d="M237 338 Q263 322 284 305 C349 317 365 346 356 418 C346.25 496 280 533.2 207 536Z"/>
+    <path id="koog-c" d="M480 305 Q478 274 501 244 L620 90 C471.6 81.47 411 132 398 197 C385 262 405 292 480 305Z"/>
     <path id="koog-d" d="M480 305 Q479 333 497 359 L601 536 C512 536 457 531 423 484 C392 437 396 350 461 305Z"/>
     <clipPath id="koog-silhouette">
       <use xlink:href="#koog-a"/><use xlink:href="#koog-b"/><use xlink:href="#koog-c"/><use xlink:href="#koog-d"/>
@@ -226,7 +226,7 @@
   </g>
   <g class="star">
     <circle class="spark" cx="380" cy="304" r="128" fill="url(#koog-halo)"/>
-    <path fill="#eee" stroke="#fff" stroke-width=".65" d="M284 305 C345 295 377 288 398 197 C395 234 393 272 405 283 Q418 294 479 305 C398 315 380 327 356 418 C358 382 359 348 350 330 Q343 317 284 305Z"/>
+    <path fill="#eee" stroke="#fff" stroke-width=".65" d="M284 305 C345 295 377 288 398 197 C385 262 405 292 480 305 C398 315 380 327 356 418 C365 346 349 317 284 305Z"/>
   </g>
   <g filter="url(#koog-lumen)">
     <path class="back" fill="none" stroke="url(#koog-backlight)" stroke-width="1.2" d="M245 289 Q414 193 556 174"/>
