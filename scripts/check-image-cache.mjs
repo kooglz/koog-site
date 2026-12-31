@@ -26,6 +26,7 @@ for (const [tag] of html.matchAll(/<link\b[^>]*rel="apple-touch-startup-image"[^
   assert.equal(version, digest('sha256', png).slice(0, 12), `Stale startup version: ${path}`);
   const entry = precache.find(e => e.url === path);
   assert.equal(entry?.revision, digest('md5', png), `Missing or stale startup precache: ${path}`);
+  assert.equal(entry.version, version, `Missing startup fetch version: ${path}`);
   const width = png.readUInt32BE(16), height = png.readUInt32BE(20);
   assert.equal(path, `startup/${width}x${height}-star-dark.png`);
   const media = tag.match(/media="([^"]+)"/)?.[1];
@@ -97,6 +98,9 @@ for (const base of ['https://cache-check.invalid/', 'https://cache-check.invalid
     requested.searchParams.set('v', version);
     const entry = entries.get(new URL(path, base).href);
     assert.ok(entry, `Versioned image misses precache: ${requested}`);
+    if (/^(?:icons\/|apple-touch-icon|favicon\.ico$|koog-glass\.svg$|new-logo\.png$)/.test(path)) {
+      assert.equal(entry.version, version, 'Missing icon fetch version: ' + path);
+    }
     if (entry.revision !== null) assert.equal(entry.revision, digest('md5', built), `Stale precache revision: ${path}`);
   }
 }

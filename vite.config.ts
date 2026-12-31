@@ -104,14 +104,8 @@ export default defineConfig({
       strategies: 'injectManifest',
       srcDir: 'scripts',
       filename: 'sw.js',
-      includeAssets: [
-        'favicon.ico', 
-        'apple-touch-icon.png', 
-        'apple-touch-icon-precomposed.png',
-        'icons/*.png', 
-        'icons/*.ico',
-        'og-share.jpg'
-      ],
+      // globPatterns includes all icons. Extra entries would duplicate unversioned paths.
+      includeManifestIcons: false,
       manifest: {
         id: 'koogdesign-v1', // 保留已安装 PWA 的稳定身份
         name: 'KOOG DESIGN',
@@ -145,6 +139,15 @@ export default defineConfig({
       injectManifest: {
         rollupFormat: 'iife',
         globIgnores: ['**/admin/**', '**/*.mp4'],
+        // Keep Workbox's original keys. Fetch branding from the same CDN URLs
+        // as the page, including the launch PNGs emitted only during the build.
+        manifestTransforms: [entries => ({
+          manifest: entries.map(entry => {
+            if (!/^(?:icons\/|startup\/|apple-touch-icon|favicon\.ico$|koog-glass\.svg$|new-logo\.png$)/.test(entry.url)) return entry;
+            const version = createHash('sha256').update(readFileSync(resolve('dist', entry.url))).digest('hex').slice(0, 12);
+            return { ...entry, version };
+          }),
+        })],
         // Keep a separate offline entry. Live CMS requests with ?v= must always go to the network.
         additionalManifestEntries: [{
           url: 'content/works.json?offline=1',

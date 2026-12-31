@@ -85,7 +85,7 @@ export async function checkWorker(worker, scope, manifest, revisions) {
     if (/^assets\/.*\.(js|css)$/.test(path)) assert.ok(shell.has(key), 'Missing app bundle: '+path);
     if (!shell.has(key)) await cache.put(key, new Response('existing'));
   }
-  const path = Object.keys(revisions)[0];
+  const path = 'koog-glass.svg';
   const obsolete = absolute(path + '?__WB_REVISION__=prior-release');
   await cache.put(obsolete, new Response('superseded'));
   await dispatch('activate');
@@ -106,16 +106,18 @@ export async function checkWorker(worker, scope, manifest, revisions) {
   }
   // A missing revision is filled in the background, without fetching existing ones.
   // A visible image requested before the background pass is cached on demand.
-  const onDemand = Object.keys(revisions)[1];
+  const onDemand = 'apple-touch-icon.png';
   await cache.delete(expected.get(onDemand));
   const link = onDemand + '?v=' + revisions[onDemand];
   await request(link);
   assert.deepEqual(network, [absolute(link)]);
   await request(link);
   assert.equal(network.length, 0, 'New revision did not persist on first view');
+  const artwork = Object.keys(revisions).find(name => name.startsWith('works/'));
+  await cache.delete(expected.get(artwork));
   await cache.delete(expected.get(path));
   await dispatch('message', { data: { type: 'KOOG_WARM_MEDIA' } });
-  assert.deepEqual(network, [absolute(path)]);
+  assert.deepEqual(network.sort(), [absolute(artwork), absolute(path + '?v=' + revisions[path])].sort());
   assert.ok(await cache.match(expected.get(path)), 'Failed to resume media precache');
   for (const ext of ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg', 'ico', 'JPG']) {
     const url = absolute('works/new-upload.'+ext+'?v=content-hash');

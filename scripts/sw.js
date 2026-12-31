@@ -23,6 +23,24 @@ const all = new PrecacheController();
 all.addToCacheList(entries);
 self.addEventListener('activate', all.activate);
 
+const brandVersions = new Map(entries.filter(entry => entry.version).map(({ url, version }) =>
+  [new URL(url, self.registration.scope).href, version]));
+
+// Earlier background fetches could save an old CDN response under a new
+// revision. Only evict demonstrably mismatched icons, never valid offline data.
+async function checkLegacyIcons() {
+  const cache = await caches.open(all.strategy.cacheName);
+  for (const [url, version] of brandVersions) {
+    const key = all.getCacheKeyForURL(url);
+    const response = await cache.match(key);
+    if (!response?.url || response.url === url + '?v=' + version) continue;
+    const digest = await crypto.subtle.digest('SHA-256', await response.arrayBuffer());
+    const hash = Array.from(new Uint8Array(digest, 0, 6), byte => byte.toString(16).padStart(2, '0')).join('');
+    if (hash !== version) await cache.delete(key);
+  }
+}
+self.addEventListener('activate', event => event.waitUntil(checkLegacyIcons()));
+
 const options = { ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/] };
 registerRoute(new PrecacheRoute(shell, options));
 registerRoute(new NavigationRoute(shell.createHandlerBoundToURL('index.html'), {
@@ -48,7 +66,8 @@ async function warmMedia(event) {
   for (const [url, cacheKey] of all.getURLsToCacheKeys()) {
     if (cached.has(cacheKey) || shell.getCacheKeyForURL(url)) continue;
     try {
-      const request = new Request(url, { cache: 'reload', priority: 'low' });
+      const version = brandVersions.get(url);
+      const request = new Request(version ? url + '?v=' + version : url, { cache: 'reload', priority: 'low' });
       const [response] = await Promise.all(media.handleAll({ event, request, params: { cacheKey } }));
       if (response.status >= 500) break;
     } catch {
