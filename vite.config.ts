@@ -17,8 +17,18 @@ function inlineOpening(): Plugin {
   return {
     name: 'inline-koog-opening',
     buildStart() { this.addWatchFile(file); },
-    transformIndexHtml(html) {
-      return html.replace('<!--koog-opening-->', () => readFileSync(file, 'utf8'));
+    transformIndexHtml: {
+      order: 'post',
+      handler(html) {
+        const share = 'icons/pwa-512x512.png';
+        const host = process.env.GITHUB_PAGES === 'true' ? 'https://kooglz.github.io' : 'https://www.koogdesign.top';
+        return html
+          .replace('<!--koog-opening-->', () => readFileSync(file, 'utf8'))
+          .replaceAll('https://www.koogdesign.top/' + share, host + base + share + '?v=' + revisions[share])
+          // Fetch the app CSS in parallel with the first paint of the inline SVG.
+          .replace(/<link rel="stylesheet" crossorigin href="([^"]+\.css)">/g,
+            '<link rel="stylesheet" crossorigin href="$1" data-app-css fetchpriority="high" media="print" onload="this.media=\'all\'">');
+      },
     },
   };
 }

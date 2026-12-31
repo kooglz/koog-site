@@ -43,13 +43,13 @@ export function updatePreview(project: Project | null, language: Lang, siteTitle
   const title = project ? name + ' · KOOG DESIGN' : siteTitle;
   const description = project?.description || siteDescription;
   const path = project ? projectUrl(project.id, language) : absolute(sitePath);
-  const image = absolute(getAssetUrl(project ? 'share-images/' + project.id + '.jpg' : 'og-share.jpg'));
+  const image = absolute(getAssetUrl(project ? 'share-images/' + project.id + '.jpg' : 'icons/pwa-512x512.png'));
   const icon = absolute(getAssetUrl(project ? 'share-images/' + project.id + '.png' : 'apple-touch-icon.png'));
   document.title = title;
   for (const [key, value] of Object.entries({
     title, description, image, url:path, locale: language === 'en' ? 'en_US' : 'zh_CN',
-    type:project ? 'article' : 'website', 'image:alt':name, 'image:type':'image/jpeg',
-    'image:width':project ? '512' : '1200', 'image:height':project ? '512' : '630',
+    type:project ? 'article' : 'website', 'image:alt':name, 'image:type':project ? 'image/jpeg' : 'image/png',
+    'image:width':'512', 'image:height':'512',
   })) meta('property','og:'+key,value);
   for (const [key,value] of Object.entries({name:title, description, image})) meta('itemprop',key,value);
   for (const [key,value] of Object.entries({

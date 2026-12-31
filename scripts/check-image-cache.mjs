@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { runInNewContext } from 'node:vm';
+import sharp from 'sharp';
 
 const worker = readFileSync(process.argv[2] || 'dist/sw.js', 'utf8');
 const revisions = JSON.parse(readFileSync('src/generated/media-revisions.json', 'utf8'));
@@ -41,11 +42,23 @@ for (const [tag] of html.matchAll(/<link\b[^>]*rel="apple-touch-startup-image"[^
   assert.equal(version, digest('sha256', png).slice(0, 12), `Stale startup version: ${path}`);
   const entry = precache.find(e => e.url === path);
   assert.equal(entry?.revision, digest('md5', png), `Missing or stale startup precache: ${path}`);
+  const width = png.readUInt32BE(16), height = png.readUInt32BE(20);
+  assert.equal(path, `startup/${width}x${height}-star-dark.png`);
+  const sample = await sharp(png).resize(160,160,{fit:'fill'}).greyscale().raw().toBuffer();
+  assert.ok(sample[0] < 5 && sample.some(value => value > 140), `Missing startup star: ${path}`);
   launches.set(path, version);
 }
 assert.equal(launches.size, 46, 'Expected one black launch screen per device size and orientation');
 assert.ok([...launches.keys()].every(path => path.endsWith('-dark.png')), 'Unexpected light startup image');
 assert.ok(html.includes('id="koog-opening"') && !html.includes('id="koog-dawn"'), 'Unexpected launch animation');
+assert.match(html, /<link [^>]*data-app-css[^>]*media="print"/, 'App CSS must not block launch');
+const logo = 'icons/pwa-512x512.png';
+for (const attr of ['property="og:image"', 'name="twitter:image"', 'itemprop="image"', 'rel="image_src"']) {
+  const matches = [...html.matchAll(/<(?:meta|link)\b[^>]*>/g)].filter(([tag]) => tag.includes(attr));
+  assert.equal(matches.length, 1, `Unexpected home preview count for ${attr}`);
+  assert.ok(matches[0][0].includes('/'+logo+'?v='+revisions[logo]), `Expected black K for ${attr}`);
+}
+assert.ok(!html.includes('og-share.jpg'), 'Obsolete homepage cover');
 const manifest = JSON.parse(readFileSync('dist/manifest.webmanifest', 'utf8'));
 assert.equal(manifest.background_color, '#000000');
 assert.equal(manifest.theme_color, '#000000');

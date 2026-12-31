@@ -89,7 +89,7 @@ function pages() {
         '<link rel="icon" type="image/png" sizes="180x180" href="'+icon+'">',
       ];
       const html = shell
-        .replace(/<meta (?:property="og:[^"]+"|itemprop="[^"]+"|name="(?:twitter:(?:title|description|image)|apple-mobile-web-app-title|description)")[^>]*>/gi,'')
+        .replace(/<meta (?:property="og:[^"]+"|itemprop="[^"]+"|name="(?:twitter:(?:title|description|image(?::alt)?)|apple-mobile-web-app-title|description)")[^>]*>/gi,'')
         .replace(/<link rel="(?:icon|apple-touch-icon(?:-precomposed)?|mask-icon|image_src|canonical)"[^>]*>/gi,'')
         .replace('<html lang="zh-CN">','<html lang="'+(lang==='cn'?'zh-CN':'en')+'">')
         .replace(/<title>.*?<\/title>/,'')

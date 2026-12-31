@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto'
+import { readFileSync } from 'node:fs'
 import sharp from 'sharp'
 import type { HtmlTagDescriptor, Plugin } from 'vite'
 
@@ -13,8 +14,17 @@ const screens = [
   [1032, 1376, 2],
 ]
 
-// The first frame is empty. A one-bit solid palette keeps each file around
-// half a kilobyte and avoids flashing a second logo before the animated mark.
+// iOS displays a static PNG while WebKit starts. Render only the opening
+// star and its halo, at the exact size of the inline SVG in index.html.
+function firstFrame() {
+  const svg = readFileSync('src/assets/koog-opening.svg', 'utf8')
+  const halo = svg.match(/<radialGradient id="koog-halo"[\s\S]*?<\/radialGradient>/)?.[0]
+  const star = svg.match(/<g class="star">[\s\S]*?<\/g>/)?.[0]
+  if (!halo || !star) throw new Error('Opening SVG is missing the launch star or halo')
+  return Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 640">
+    <defs>${halo}</defs>${star}</svg>`)
+}
+
 export function launchScreens(base: string): Plugin {
   const files = new Map<string, Buffer>()
   const links: HtmlTagDescriptor[] = []
@@ -24,13 +34,17 @@ export function launchScreens(base: string): Plugin {
     configResolved(config) { build = config.command === 'build' },
     async buildStart() {
       if (!files.size) {
+        const frame = firstFrame()
         for (const [w, h, scale] of screens) {
           const device = `(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${scale})`
           for (const orientation of ['portrait', 'landscape']) {
             const [width, height] = orientation === 'portrait' ? [w * scale, h * scale] : [h * scale, w * scale]
-            const path = `startup/${width}x${height}-dark.png`
+            const path = `startup/${width}x${height}-star-dark.png`
+            const size = Math.round(Math.min(width * .2963, height * .16667))
+            const mark = await sharp(frame).resize(size).png().toBuffer()
             const data = await sharp({ create: { width, height, channels: 3, background: '#000000' } })
-              .png({ palette: true, colours: 2, dither: 0, compressionLevel: 9 }).toBuffer()
+              .composite([{input: mark, gravity: 'centre'}])
+              .png({ palette: true, colours: 32, dither: 0, compressionLevel: 9 }).toBuffer()
             files.set(path, data)
             const version = createHash('sha256').update(data).digest('hex').slice(0, 12)
             const media = `${device} and (orientation: ${orientation})`

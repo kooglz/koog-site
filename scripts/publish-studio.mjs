@@ -18,6 +18,19 @@ const read = args => execFileSync('git', [...gitOptions,...args], {encoding:'utf
 const run = (command,args) => execFileSync(command,command==='git' ? [...gitOptions,...args] : args,{stdio:'inherit'});
 try {
   if(read(['branch','--show-current'])!=='main') throw Error('请先切换到 main 分支，再同步网站。');
+  // Catch a read-only history or a stale checkout before generating media.
+  run('git',['fetch','origin','main','--tags']);
+  const behind = Number(read(['rev-list','--count','HEAD..origin/main']));
+  if (behind) {
+    if (read(['status','--porcelain'])) {
+      throw Error('GitHub 有新的提交，本地也有改动。请先在 GitHub Desktop 确认并同步，已保留本地文件。');
+    }
+    run('git',['merge','--ff-only','origin/main']);
+  }
+  if (process.argv.includes('--sync-only')) {
+    console.log('本地分支已包含 GitHub main 的最新提交，未触发发布。');
+    process.exit(0);
+  }
   run('npm',['run','lint']);
   run('npm',['run','build']);
   run('git',['diff','--check']);

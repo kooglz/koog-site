@@ -27,3 +27,7 @@ dist-ssr
 .playwright-cli/
 output/
 dev-dist/
+
+# Local artwork studies (never part of the site or an editor publish)
+/generated_images/
+/src/assets/koog-opening-light.svg
