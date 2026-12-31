@@ -19,6 +19,13 @@
         // canvas for standalone windows, including the status bar area.
         if (navigator.standalone) {
           document.querySelector('meta[name="viewport"]').content += ', viewport-fit=cover';
+          // The iPhone's first layout can be shorter than the launch image
+          // until the status bar inset settles. Keep the same centre throughout.
+          if (/iPhone|iPod/.test(navigator.userAgent)) {
+            const root = document.documentElement;
+            root.setAttribute('data-iphone-launch', '');
+            root.style.setProperty('--launch-height', Math.max(screen.width, screen.height) + 'px');
+          }
         }
         let theme, language;
         try { theme = localStorage.getItem('koog-theme'); language = localStorage.getItem('koog-language'); } catch {}
@@ -98,6 +105,15 @@
       @media (display-mode: standalone) {
         #splash-screen { inset: 0; width: auto; height: auto; }
       }
+      @media (orientation: portrait) {
+        [data-iphone-launch] #splash-screen {
+          top: 0;
+          bottom: auto;
+          height: var(--launch-height);
+        }
+      }
+      /* The underlying page can paint before the fixed layer covers the safe area. */
+      [data-iphone-launch] #splash-screen:not(.hidden) + #root { visibility: hidden; }
       @media (display-mode: standalone) and (prefers-reduced-motion: no-preference) {
         #splash-screen #koog-opening .star { animation-name: none; }
         #splash-screen #koog-opening [class]:not(.star):not(.spark) { animation-delay: -133ms; }
@@ -114,7 +130,7 @@
             art.href = "/koog-site/works/yun-26/motion-yunmiemie-f0900d52726a.webp?v=f0900d52726a";
             document.head.append(art);
           }</script>
-    <script type="module" crossorigin src="/koog-site/assets/main-BKzyiBft.js"></script>
+    <script type="module" crossorigin src="/koog-site/assets/main-DcMiy9th.js"></script>
     <link rel="stylesheet" crossorigin href="/koog-site/assets/main-BxUO2SiH.css" data-app-css fetchpriority="high" media="print" onload="this.media='all'">
     <link rel="apple-touch-startup-image" media="(device-width: 320px) and (-webkit-device-pixel-ratio: 2) and (orientation: portrait)" href="/koog-site/startup/640x1136-star-dark.png?v=ce4ad09c2509">
     <link rel="apple-touch-startup-image" media="(device-width: 320px) and (-webkit-device-pixel-ratio: 2) and (orientation: landscape)" href="/koog-site/startup/1136x640-star-dark.png?v=116408144f41">
@@ -432,7 +448,11 @@
           document.getElementById('launch-canvas')?.remove();
           splash.classList.add('hidden');
           splash.dispatchEvent(new Event('koog:reveal'));
-          setTimeout(() => splash.remove(), reduced ? 0 : 500);
+          setTimeout(() => {
+            splash.remove();
+            document.documentElement.removeAttribute('data-iphone-launch');
+            document.documentElement.style.removeProperty('--launch-height');
+          }, reduced ? 0 : 500);
         }
         setTimeout(reveal, duration);
 
