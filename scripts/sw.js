@@ -4,10 +4,10 @@ import { NavigationRoute, registerRoute } from 'workbox-routing';
 import { CacheFirst, NetworkOnly, StaleWhileRevalidate } from 'workbox-strategies';
 import { CacheableResponsePlugin } from 'workbox-cacheable-response';
 import { ExpirationPlugin } from 'workbox-expiration';
-import '../public/sw-upgrade.js';
 
 setCacheNameDetails({ prefix: 'koogdesign-v1.1.1' });
-self.skipWaiting();
+// Let existing clients finish before taking over. Older KOOG pages reload
+// on controllerchange, so forcing activation can restart a live opening.
 clientsClaim();
 cleanupOutdatedCaches();
 

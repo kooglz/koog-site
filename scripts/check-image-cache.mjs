@@ -44,7 +44,9 @@ for (const [tag] of html.matchAll(/<link\b[^>]*rel="apple-touch-startup-image"[^
 }
 assert.equal(launches.size, 46, 'Expected one black launch screen per device size and orientation');
 assert.ok([...launches.keys()].every(path => path.endsWith('-dark.png')), 'Unexpected light startup image');
-assert.ok(html.includes('id="koog-opening"') && !html.includes('id="koog-dawn"'), 'Unexpected launch animation');
+assert.equal(html.match(/id="splash-screen"/g)?.length, 1, 'Expected one splash screen');
+assert.equal(html.match(/id="koog-opening"/g)?.length, 1, 'Expected one KOOG opening');
+assert.ok(!html.includes('id="koog-dawn"'), 'Unexpected light launch animation');
 assert.match(html, /<link [^>]*data-app-css[^>]*media="print"/, 'App CSS must not block launch');
 const logo = 'icons/pwa-512x512.png';
 for (const attr of ['property="og:image"', 'name="twitter:image"', 'itemprop="image"', 'rel="image_src"']) {

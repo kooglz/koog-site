@@ -33,10 +33,16 @@ function workerProbe(worker, scope) {
     waitUntil(promise) { this.pending.push(promise); }
     respondWith(response) { this.response = response; }
   }
+  // A window running the previous release reloads when its controller changes.
+  const opening = {
+    url: new URL('?v=1.1.1', scope).href,
+    navigate() { assert.fail('Activation navigated an open page'); },
+  };
   const env = {
-    caches, location, registration: { scope }, URL, Request, Response, Headers,
-    FetchEvent, setTimeout, clearTimeout, console, clients: { claim() {}, async matchAll() { return []; } },
-    skipWaiting() {},
+    caches, location, registration: { scope, active: { state: 'activated' } },
+    URL, Request, Response, Headers, FetchEvent, setTimeout, clearTimeout, console,
+    clients: { claim() {}, async matchAll() { return [opening]; } },
+    skipWaiting() { assert.fail('Update took over a running opening'); },
     addEventListener(type, handler) { (listeners[type] ??= []).push(handler); },
     async fetch(request) {
       network.push(request.url);

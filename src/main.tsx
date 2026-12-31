@@ -6,34 +6,15 @@ import { registerSW } from 'virtual:pwa-register'
 
 if ('serviceWorker' in navigator) {
   const workers = navigator.serviceWorker;
-  let controller = workers.controller;
-  let reloading = false;
-  const reloadOnce = () => {
-    if (reloading) return;
-    reloading = true;
-    window.location.reload();
-  };
-  // A resumed standalone window can miss Workbox's "activated" event.
-  // Only a replacement controller should reload the page, never the first install.
-  const syncController = () => {
-    const next = workers.controller;
-    if (!next || next === controller) return;
-    const replaced = !!controller;
-    controller = next;
-    if (!replaced) return;
-    if (next.state === 'activated') reloadOnce();
-    else next.addEventListener('statechange', () => {
-      if (next.state === 'activated') reloadOnce();
-    }, { once: true });
-  };
-  workers.addEventListener('controllerchange', syncController);
-  workers.addEventListener('message', event => {
-    if (event.data?.type === 'KOOG_UPDATE_CAPABLE') event.ports[0]?.postMessage({ ready: true });
-  });
   const standalone = window.matchMedia('(display-mode: standalone)').matches ||
     !!(navigator as Navigator & { standalone?: boolean }).standalone;
   // A short standalone visit should be enough to save the next opening.
-  registerSW({ immediate: standalone || !!controller, onNeedReload: reloadOnce });
+  registerSW({
+    immediate: standalone || !!workers.controller,
+    // Override the plugin's default reload. The next navigation picks up
+    // the new shell without replaying the opening or losing the current page.
+    onNeedReload: () => {},
+  });
 
   // Use the active registration even when the launch was offline.
   void workers.ready.then(registration => {
@@ -51,8 +32,7 @@ if ('serviceWorker' in navigator) {
     let timer: number;
     const check = async () => {
       if (document.hidden || !navigator.onLine) return;
-      syncController();
-      if (checking || reloading || registration.installing) return;
+      if (checking || registration.installing || registration.waiting) return;
       checking = true;
       try {
         await registration.update();
