@@ -2,31 +2,14 @@
 import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
-import { runInNewContext } from 'node:vm';
+import { checkWorker } from './test-pwa-worker.mjs';
 import sharp from 'sharp';
 
 const worker = readFileSync(process.argv[2] || 'dist/sw.js', 'utf8');
 const revisions = JSON.parse(readFileSync('src/generated/media-revisions.json', 'utf8'));
-const routes = [];
-let precache, parameters;
-const policy = kind => class {
-  constructor(options = {}) { this.kind = kind; this.options = options; }
-};
-const workbox = {
-  setCacheNameDetails() {}, clientsClaim() {}, cleanupOutdatedCaches() {},
-  precacheAndRoute(entries, options) { precache = entries; parameters = options?.ignoreURLParametersMatching || []; },
-  registerRoute(match, handler) { routes.push({ match, handler }); },
-  createHandlerBoundToURL() { return () => {}; },
-  NavigationRoute: policy('NavigationRoute'),
-  CacheFirst: policy('CacheFirst'),
-  NetworkOnly: policy('NetworkOnly'),
-  StaleWhileRevalidate: policy('StaleWhileRevalidate'),
-  ExpirationPlugin: policy('ExpirationPlugin'),
-  CacheableResponsePlugin: policy('CacheableResponsePlugin'),
-};
-// Capture registration calls; no worker imports, fetches or install events execute.
-const define = (_dependencies, factory) => factory(workbox);
-runInNewContext(worker, { define, self: { define, skipWaiting() {} }, importScripts() {}, URL }, { timeout: 1000 });
+// injectManifest inserts a JSON array into the bundled worker after minification.
+const injected = worker.match(/\[\{"(?:revision|url)":.*?\}\]/)?.[0];
+const precache = injected && JSON.parse(injected);
 assert.ok(precache?.length, 'Generated worker has no precache manifest');
 assert.ok(Object.keys(revisions).length, 'No versioned media found');
 assert.ok(!precache.some(entry => /(^|\/)admin\//.test(entry.url)), 'Admin editor must not be precached');
@@ -35,6 +18,7 @@ const digest = (algorithm, bytes) => createHash(algorithm).update(bytes).digest(
 // Apple launch PNGs are emitted by Vite, outside the public media catalogue.
 const html = readFileSync('dist/index.html', 'utf8');
 const launches = new Map();
+const selectors = new Set();
 for (const [tag] of html.matchAll(/<link\b[^>]*rel="apple-touch-startup-image"[^>]*>/g)) {
   const [, path, version] = tag.match(/href="[^"]*?\/(startup\/[^"]+\.png)\?v=([a-f0-9]{12})"/) || [];
   assert.ok(path && !launches.has(path), `Missing or duplicate startup image: ${tag}`);
@@ -44,6 +28,16 @@ for (const [tag] of html.matchAll(/<link\b[^>]*rel="apple-touch-startup-image"[^
   assert.equal(entry?.revision, digest('md5', png), `Missing or stale startup precache: ${path}`);
   const width = png.readUInt32BE(16), height = png.readUInt32BE(20);
   assert.equal(path, `startup/${width}x${height}-star-dark.png`);
+  const media = tag.match(/media="([^"]+)"/)?.[1];
+  assert.ok(media && !selectors.has(media), `Missing or ambiguous launch selector: ${tag}`);
+  selectors.add(media);
+  const scale = Number(media.match(/-webkit-device-pixel-ratio: (\d+)/)?.[1]);
+  const deviceWidth = Math.min(width, height) / scale;
+  const deviceHeight = Math.max(width, height) / scale;
+  assert.ok(media.includes(`(device-width: ${deviceWidth}px)`));
+  assert.ok(media.includes(`(orientation: ${height > width ? 'portrait' : 'landscape'})`));
+  if (media.includes('device-height')) assert.ok(media.includes(`(device-height: ${deviceHeight}px)`));
+  if (deviceWidth === 440 && scale === 3) assert.ok(!media.includes('device-height'), 'iOS 27 launch height regression');
   const sample = await sharp(png).resize(160,160,{fit:'fill'}).greyscale().raw().toBuffer();
   assert.ok(sample[0] < 5 && sample.some(value => value > 140), `Missing startup star: ${path}`);
   launches.set(path, version);
@@ -62,17 +56,12 @@ assert.ok(!html.includes('og-share.jpg'), 'Obsolete homepage cover');
 const manifest = JSON.parse(readFileSync('dist/manifest.webmanifest', 'utf8'));
 assert.equal(manifest.background_color, '#000000');
 assert.equal(manifest.theme_color, '#000000');
+assert.equal(manifest.start_url, '/?v=1.1.1');
+assert.equal(manifest.id, 'koogdesign-v1');
 console.log(`Verified ${launches.size} versioned, precached black launch screens.`);
-const normalize = url => {
-  url = new URL(url);
-  url.hash = '';
-  for (const name of [...url.searchParams.keys()]) {
-    if (parameters.some(pattern => pattern.test(name))) url.searchParams.delete(name);
-  }
-  return url.href;
-};
 for (const base of ['https://cache-check.invalid/', 'https://cache-check.invalid/koog-site/']) {
   const entries = new Map(precache.map(entry => [new URL(entry.url, base).href, entry]));
+  await checkWorker(worker, base, precache, revisions);
   for (const [path, version] of Object.entries(revisions)) {
     const source = readFileSync(`public/${path}`);
     const built = readFileSync(`dist/${path}`);
@@ -80,20 +69,10 @@ for (const base of ['https://cache-check.invalid/', 'https://cache-check.invalid
     assert.ok(source.equals(built), `Published image differs from the versioned source: ${path}`);
     const requested = new URL(path, base);
     requested.searchParams.set('v', version);
-    const entry = entries.get(normalize(requested));
+    const entry = entries.get(new URL(path, base).href);
     assert.ok(entry, `Versioned image misses precache: ${requested}`);
     if (entry.revision !== null) assert.equal(entry.revision, digest('md5', built), `Stale precache revision: ${path}`);
   }
 }
 
-const routeFor = url => routes.find(({ match }) => typeof match === 'function'
-  ? match({ url, sameOrigin: true, request: { method: 'GET', destination: 'image' } })
-  : typeof match?.test === 'function' && match.test(url.href));
-for (const ext of ['jpg', 'jpeg', 'png', 'webp', 'gif', 'svg', 'ico', 'JPG']) {
-  const url = new URL(`https://cache-check.invalid/works/new-upload.${ext}?v=content-hash`);
-  const route = routeFor(url);
-  assert.equal(route?.handler?.kind, 'CacheFirst', `New ${ext} upload misses runtime image cache`);
-  assert.equal(route.handler.options.cacheName, 'images-cache', 'Existing runtime image cache must be reused');
-}
-assert.equal(routeFor(new URL('https://cache-check.invalid/admin/test.png?v=x'))?.handler?.kind, 'NetworkOnly', 'Admin requests must bypass image cache');
 console.log(`Image cache check passed: ${Object.keys(revisions).length} versioned media, root/subpath precache and new-upload CacheFirst routes.`);

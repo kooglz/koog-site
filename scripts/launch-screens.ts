@@ -36,7 +36,12 @@ export function launchScreens(base: string): Plugin {
       if (!files.size) {
         const frame = firstFrame()
         for (const [w, h, scale] of screens) {
-          const device = `(device-width: ${w}px) and (device-height: ${h}px) and (-webkit-device-pixel-ratio: ${scale})`
+          // iOS 27 can use the Safari viewport height when choosing a launch
+          // image (WebKit 326500). Only disambiguate shared width/scale pairs.
+          const ambiguous = screens.some(([width, height, ratio]) =>
+            width === w && ratio === scale && height !== h)
+          const heightQuery = ambiguous ? ` and (device-height: ${h}px)` : ''
+          const device = `(device-width: ${w}px)${heightQuery} and (-webkit-device-pixel-ratio: ${scale})`
           for (const orientation of ['portrait', 'landscape']) {
             const [width, height] = orientation === 'portrait' ? [w * scale, h * scale] : [h * scale, w * scale]
             const path = `startup/${width}x${height}-star-dark.png`

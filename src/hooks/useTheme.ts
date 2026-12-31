@@ -21,7 +21,6 @@ export function useTheme() {
   }, []);
   useLayoutEffect(() => {
     document.documentElement.dataset.theme = theme;
-    document.documentElement.style.colorScheme = theme;
     const tint = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]');
     if (!tint) return;
     const pageTint = () => { tint.content = theme === 'dark' ? '#111214' : '#ffffff'; };

@@ -170,30 +170,41 @@ const App: React.FC = () => {
       .then(data => setSiteSettings(data))
       .catch(err => console.error('Failed to load site settings:', err));
 
-    // 添加时间戳防止浏览器缓存 works.json
-    fetch(getAssetUrl(`content/works.json?v=${new Date().getTime()}`))
-      .catch(error => {
-        if (!navigator.serviceWorker?.controller) throw error;
-        return fetch(getAssetUrl('content/works.json?offline=1'));
-      })
-      .then(res => res.json())
-      .then(data => {
-        if (data.works) {
-          // 处理作品图片路径，确保兼容 GitHub Pages
-          const processedWorks = data.works.map((work: WorkItem) => ({
-            ...work,
-            image: work.image.startsWith('http') ? work.image : getAssetUrl(work.image)
-          }));
-          setAllWorks(processedWorks);
-        }
-        if (data.hero_images) {
-          // 处理轮播图路径
-          setHeroImages(data.hero_images.map((item: HeroSlide) => ({
-            ...item, image: getAssetUrl(item.image)
-          })));
-        }
-      })
-      .catch(err => console.error('Failed to load works:', err));
+    // On an installed home launch, show the local catalogue while the live
+    // request is pending. A late cache hit must never replace newer CMS data.
+    const controller = new AbortController();
+    let live = false;
+    let shown = '';
+    const loadWorks = async (offline: boolean) => {
+      const query = offline ? 'offline=1' : 'v=' + Date.now();
+      const response = await fetch(getAssetUrl('content/works.json?' + query), { signal: controller.signal });
+      if (!response.ok) throw new Error('Catalogue HTTP ' + response.status);
+      const text = await response.text();
+      if (controller.signal.aborted || (offline && live)) return;
+      const data = JSON.parse(text);
+      if (!Array.isArray(data.works)) throw new Error('Invalid catalogue');
+      if (!offline) live = true;
+      if (shown === text) return;
+      shown = text;
+      setAllWorks(data.works.map((work: WorkItem) => ({
+        ...work, image: getAssetUrl(work.image),
+      })));
+      if (data.hero_images) setHeroImages(data.hero_images.map((item: HeroSlide) => ({
+        ...item, image: getAssetUrl(item.image),
+      })));
+    };
+    const localFirst = navigator.serviceWorker?.controller && !location.hash && !sharedProject() &&
+      (matchMedia('(display-mode: standalone)').matches || (navigator as Navigator & { standalone?: boolean }).standalone);
+    const report = (error: unknown) => {
+      if (!controller.signal.aborted && !shown) console.error('Failed to load works:', error);
+    };
+    if (localFirst) void loadWorks(true).catch(report);
+    void loadWorks(false).catch(error => {
+      if (controller.signal.aborted || localFirst) return;
+      if (navigator.serviceWorker?.controller) return loadWorks(true).catch(report);
+      report(error);
+    });
+    return () => controller.abort();
   }, []);
 
   // 多语言配置

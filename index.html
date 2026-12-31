@@ -4,7 +4,14 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="theme-color" content="#000000" />
-    <style id="launch-canvas">:root { background-color: #000; }</style>
+    <meta id="launch-scheme" name="color-scheme" content="dark" />
+    <style id="launch-canvas">
+      :root, body {
+        color-scheme: only dark !important;
+        background-color: #000 !important;
+        transition: none !important;
+      }
+    </style>
     <script>
       // Apply saved preferences before first paint, including installed PWA launches.
       (() => {
@@ -18,7 +25,6 @@
         if (theme !== 'light' && theme !== 'dark') theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
         const root = document.documentElement;
         root.dataset.theme = theme;
-        root.style.colorScheme = theme;
         root.dataset.lang = language === 'en' ? 'en' : 'cn';
         root.lang = language === 'en' ? 'en' : 'zh-CN';
       })();
@@ -90,7 +96,7 @@
       /* Continue the native iOS first frame. Skip the 8% lead-in to the
          orbit, without replaying the star from zero or changing Safari. */
       @media (display-mode: standalone) {
-        #splash-screen { height: 100vh; }
+        #splash-screen { inset: 0; width: auto; height: auto; }
       }
       @media (display-mode: standalone) and (prefers-reduced-motion: no-preference) {
         #splash-screen #koog-opening .star { animation-name: none; }
@@ -121,6 +127,7 @@
             setTimeout(reveal, 50);
             return;
           }
+          document.getElementById('launch-scheme')?.remove();
           document.getElementById('launch-canvas')?.remove();
           splash.classList.add('hidden');
           splash.dispatchEvent(new Event('koog:reveal'));

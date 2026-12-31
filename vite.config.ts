@@ -98,6 +98,9 @@ export default defineConfig({
     launchScreens(base),
     VitePWA({
       registerType: 'autoUpdate',
+      strategies: 'injectManifest',
+      srcDir: 'scripts',
+      filename: 'sw.js',
       includeAssets: [
         'favicon.ico', 
         'apple-touch-icon.png', 
@@ -136,18 +139,9 @@ export default defineConfig({
           },
         ],
       },
-      workbox: {
-        importScripts: process.env.NODE_ENV === 'production' ? ['sw-upgrade.js'] : [],
-        navigateFallbackDenylist: [/\/admin(?:\/|$)/],
-        // Keep the legacy splash MP4 available to old pages without caching it on new installs.
+      injectManifest: {
+        rollupFormat: 'iife',
         globIgnores: ['**/admin/**', '**/*.mp4'],
-        cacheId: 'koogdesign-v1.1.1', // 复用现有缓存，普通发布只按文件 revision 更新
-        skipWaiting: true,
-        clientsClaim: true,
-        cleanupOutdatedCaches: true, // 自动清理旧缓存
-        // Artwork URLs use stable ?v=content-hash values. Reuse the same revisioned
-        // precache as the original URLs instead of downloading every image twice.
-        ignoreURLParametersMatching: [/^utm_/, /^fbclid$/, /^v$/],
         // Keep a separate offline entry. Live CMS requests with ?v= must always go to the network.
         additionalManifestEntries: [{
           url: 'content/works.json?offline=1',
@@ -157,101 +151,11 @@ export default defineConfig({
           '**/*.{js,css,html,ico,png,svg,woff2,mp4,jpg,jpeg,webp,gif}',
         ],
         maximumFileSizeToCacheInBytes: 50 * 1024 * 1024,
-        runtimeCaching: [
-          { urlPattern: /\/admin\//, handler: 'NetworkOnly' },
-          // Google Fonts CSS (Inter + Noto Sans SC)
-          {
-            urlPattern: /^https:\/\/fonts\.googleapis\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-css-cache',
-              expiration: {
-                maxEntries: 5,
-                maxAgeSeconds: 60 * 60 * 24 * 365, // 1年
-              },
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
-            },
-          },
-          // Google Fonts 字体文件 (woff2)
-          {
-            urlPattern: /^https:\/\/fonts\.gstatic\.com\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'google-fonts-woff2-cache',
-              expiration: {
-                maxEntries: 20,
-                maxAgeSeconds: 60 * 60 * 24 * 365, // 1年
-              },
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
-            },
-          },
-          {
-            urlPattern: /^https:\/\/identity\.netlify\.com\/.*/i,
-            handler: 'NetworkOnly',
-          },
-          {
-            // Match pathname: testing the complete URL misses ?v=... uploads.
-            urlPattern: ({ url }) => /\.(?:png|jpg|jpeg|svg|gif|webp|ico)$/i.test(url.pathname),
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'images-cache',
-              expiration: {
-                maxEntries: 100,
-                maxAgeSeconds: 60 * 60 * 24 * 30,
-              },
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
-            },
-          },
-          {
-            urlPattern: ({ url }) => /\.(?:js|css)$/i.test(url.pathname),
-            handler: 'StaleWhileRevalidate',
-            options: {
-              cacheName: 'static-resources',
-              expiration: {
-                maxEntries: 50,
-                maxAgeSeconds: 60 * 60 * 24 * 7,
-              },
-            },
-          },
-          {
-            urlPattern: /^https:\/\/.*\.cloudfront\.net\/.*/i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'cdn-cache',
-              expiration: {
-                maxEntries: 100,
-                maxAgeSeconds: 60 * 60 * 24 * 30,
-              },
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
-            },
-          },
-          // Cache PWA icons
-          {
-            urlPattern: /\/icons\//i,
-            handler: 'CacheFirst',
-            options: {
-              cacheName: 'icons-cache',
-              expiration: {
-                maxEntries: 20,
-                maxAgeSeconds: 60 * 60 * 24 * 365,
-              },
-              cacheableResponse: {
-                statuses: [0, 200],
-              },
-            },
-          },
-        ],
       },
       devOptions: {
         enabled: true,
+        type: 'module',
+        navigateFallback: 'index.html',
       },
     }),
   ],
