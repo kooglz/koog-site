@@ -53,7 +53,8 @@
             h('p',{className:'preview-meta'},`${get(w,'client')} · ${w.year||''}`))),
         h('div',{className:'preview-gallery'},(w.detail_content?.images||[]).map((img,index)=>h('figure',{key:index},h('img',{src:asset(img.url),alt:get(img,'alt')}),h('figcaption',{},get(img,'alt'))))))
         : h('article',{},h('p',{className:'preview-category'},data.hero?.[en?'tag_en':'tag_cn']),h('h1',{},data.hero?.[en?'title1_en':'title1_cn']),h('p',{className:'preview-desc'},data.hero?.[en?'desc_en':'desc_cn']),h('hr'),h('h2',{},data.footer?.[en?'cta_en':'cta_cn']),h('p',{},data.footer?.email),h('p',{},data.footer?.[en?'tagline_en':'tagline_cn']));
-      const canvas=h('div',{className:'preview-canvas'+(this.state.mobile?' is-mobile':'')},h('header',{className:'preview-brand'},h('img',{src:asset(data.logo||'/new-logo.png'),alt:'KOOG'}),'KOOG DESIGN'),project);
+      const logo=data.logo && data.logo!=='/koog-glass.svg' ? asset(data.logo) : document.querySelector('.studio-brand img').src;
+      const canvas=h('div',{className:'preview-canvas'+(this.state.mobile?' is-mobile':'')},h('header',{className:'preview-brand'},h('img',{src:logo,alt:'KOOG'}),'KOOG DESIGN'),project);
       return h('div',{className:'preview-studio'+(this.state.dark?' is-dark':'')},toolbar,selector,canvas);
     }
   });
